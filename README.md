@@ -20,17 +20,24 @@ Instructions will be added once the project structure is finalized.
 ## Objectives
 
 ### Phase 1: Board & Setup
+
+#### Board Specifications
 - [DONE] Board is represented as 8x8 matrix.
 - [DONE] Each square is accessible through standard chess notation (like "A8" or "E4") as input and converting them into matrix indices:
   - [DONE] Files: Vertical columns on the board, labeled from a to h.
   - [DONE] Ranks: Horizontal rows on the board, labeled from 1 to 8
-- Pieces can be placed on specific coordinates, has their representations (names).
+- [DONE] The board can be displayed visually in a readable 8x8 layout with rank and file labels.
+- [DONE] Squares clearly distinguish between being empty and occupied.
+- The board can be initialized to the standard starting layout with all 32 pieces in their correct positions (after the formalization of the pieces).
 
 ### Phase 2: Pieces & Movement
-- Abstract ‘Piece’ class with color and position.
-- Specific piece subclasses (Pawn, Rook) implement custom movement rules.
+- Pieces can be placed on and removed from specific coordinates, with distinct visual representations (names/symbols) for type and color.
+- Abstract "Piece" concept defining shared attributes such as color and position.
+- Specific piece types (Pawn, Rook, Knight, Bishop, Queen, King) define their own valid movement patterns.
+- Movement respects board boundaries and distinguishes between empty squares, friendly pieces, and opponent pieces (captures).
+- Sliding pieces (Rook, Bishop, Queen) cannot jump over other pieces blocking their path.
 
-## Tests
+## Tests (If you are working on some Phase, please add the tests here.)
 - ~~Chess board must have 8 rows.~~
 - ~~Chess board must have 8 columns.~~
 - ~~The "A7" will correspond to the [1,0] indices of the matrix.~~
@@ -41,4 +48,7 @@ Instructions will be added once the project structure is finalized.
 - ~~The "G7" will correspond to the [1,6] indices of the matrix.~~
 - ~~The "I8" will fail, return an error.~~
 - ~~The "A9" will fail, return an error.~~
-- If you are working on some Phase, please add the tests here.
+- ~~The empty board is displayable as with empty cells and rank/file labels.~~
+- ~~By default, all the empty board should be empty (demonstrated as dots).~~
+- ~~After running a method (e.g. E6.occupied()), the visual board should return E6 is occupied (by a notation X).~~
+- After running a method (e.g. E6.empty()), the visual board should return E6 is empty (again, by a notation dot).

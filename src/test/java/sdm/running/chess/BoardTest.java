@@ -1,0 +1,113 @@
+package sdm.running.chess;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class BoardTest {
+
+    private Board board;
+
+    @BeforeEach
+    void setUp() {
+        board = new Board();
+    }
+
+    @Test
+    void shouldDisplayEmptyBoardWithRankAndFileLabels() {
+        String expected =
+                "8 . . . . . . . .\n" +
+                        "7 . . . . . . . .\n" +
+                        "6 . . . . . . . .\n" +
+                        "5 . . . . . . . .\n" +
+                        "4 . . . . . . . .\n" +
+                        "3 . . . . . . . .\n" +
+                        "2 . . . . . . . .\n" +
+                        "1 . . . . . . . .\n" +
+                        "  a b c d e f g h";
+
+        assertEquals(expected, board.toString());
+    }
+
+    @Test
+    void shouldHaveEightRows() {
+        assertEquals(8, board.getRowCount(), "A standard chessboard must have 8 rows");
+    }
+
+    @Test
+    void shouldHaveEightColumns() {
+        assertEquals(8, board.getColumnCount(), "A standard chessboard must have 8 columns");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "A7, 1, 0",
+            "B8, 0, 1",
+            "D3, 5, 3",
+            "E6, 2, 4",
+            "C1, 7, 2",
+            "G7, 1, 6",
+    })
+    void testCoordinateConversion(String notation, int expectedRow, int expectedCol) {
+        int[] actualIndices = board.parseCoordinates(notation);
+        assertArrayEquals(new int[] {expectedRow, expectedCol}, actualIndices, "Failed for notation: " + notation);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings= {"I8", "A9"})
+    void testInvalidNotationsThrowException(String invalidNotation) {
+        assertThrows(IllegalArgumentException.class, () -> {
+            board.parseCoordinates(invalidNotation);
+        }, "Should have thrown an exception for invalid notation: " + invalidNotation);
+    }
+
+    @Test
+    void shouldTrackOccupiedStatusForE6() {
+        assertFalse(board.isOccupied("E6"), "E6 should start empty");
+        board.occupy("E6");
+        assertTrue(board.isOccupied("E6"), "E6 should be occupied after calling occupy");
+    }
+
+    @Test
+    void shouldDisplayXOnVisualBoardWhenE6IsOccupied() {
+        board.occupy("E6");
+
+        String expected =
+                "8 . . . . . . . .\n" +
+                        "7 . . . . . . . .\n" +
+                        "6 . . . . X . . .\n" +
+                        "5 . . . . . . . .\n" +
+                        "4 . . . . . . . .\n" +
+                        "3 . . . . . . . .\n" +
+                        "2 . . . . . . . .\n" +
+                        "1 . . . . . . . .\n" +
+                        "  a b c d e f g h";
+
+        assertEquals(expected, board.toString());
+    }
+
+    @Test
+    void shouldDisplayDotOnVisualBoardWhenE6IsEmptied() {
+        board.occupy("E6");
+        board.empty("E6");
+
+        assertFalse(board.isOccupied("E6"), "E6 should be empty after calling empty");
+
+        String expected =
+                "8 . . . . . . . .\n" +
+                        "7 . . . . . . . .\n" +
+                        "6 . . . . . . . .\n" +
+                        "5 . . . . . . . .\n" +
+                        "4 . . . . . . . .\n" +
+                        "3 . . . . . . . .\n" +
+                        "2 . . . . . . . .\n" +
+                        "1 . . . . . . . .\n" +
+                        "  a b c d e f g h";
+
+        assertEquals(expected, board.toString());
+    }
+}
