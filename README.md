@@ -51,4 +51,4 @@ Instructions will be added once the project structure is finalized.
 - ~~The empty board is displayable as with empty cells and rank/file labels.~~
 - ~~By default, all the empty board should be empty (demonstrated as dots).~~
 - ~~After running a method (e.g. E6.occupied()), the visual board should return E6 is occupied (by a notation X).~~
-- After running a method (e.g. E6.empty()), the visual board should return E6 is empty (again, by a notation dot).
+- ~~After running a method (e.g. E6.empty()), the visual board should return E6 is empty (again, by a notation dot).~~
