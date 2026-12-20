@@ -5,8 +5,8 @@
 - [ ] Initialize the project with Gradle and the Java plugin
 - [ ] Configure a modern, supported Java LTS version
 - [ ] Add and commit the Gradle Wrapper for reproducible builds
-- [ ] Organize production code in `src/main/java`
-- [ ] Organize test code in `src/test/java`
+- [ ] Organize production code in `../src/main/java`
+- [ ] Organize test code in `../src/test/java`
 - [ ] Configure `build`, `test`, and `run` Gradle tasks
 - [ ] Keep the build script readable and documented
 

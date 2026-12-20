@@ -22,6 +22,10 @@ public class Board {
         char file = notation.charAt(0);
         char rank = notation.charAt(1);
 
+        if (file < 'A' || file > 'H' || rank < '1' || rank > '8') {
+            throw new IllegalArgumentException("Invalid chess notation: " + notation);
+        }
+
         int col = file - 'A';
         int row = '8' - rank;
 
