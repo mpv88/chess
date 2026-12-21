@@ -1,33 +1,78 @@
-# TODO List
+# TODO list
 
-## Build Automation — Gradle
+> **PURPOSE:** This document tracks the practical development of the project, translating the high-level acceptance criteria defined in `REQUIREMENTS.md` into concrete development objectives and maintaining an overview of the behaviours covered by the tests.
+>
+> Unlike `REQUIREMENTS.md`, which defines the project's high-level requirements, this is a continuously evolving document, updated throughout development as new objectives and tests are identified.
+>
+> **STATUS:** `[TODO]` = not started; `[DOING]` = under development; `[DONE]` = implementation/tests completed.
 
-- [ ] Initialize the project with Gradle and the Java plugin
-- [ ] Configure a modern, supported Java LTS version
-- [ ] Add and commit the Gradle Wrapper for reproducible builds
-- [ ] Organize production code in `../src/main/java`
-- [ ] Organize test code in `../src/test/java`
-- [ ] Configure `build`, `test`, and `run` Gradle tasks
-- [ ] Keep the build script readable and documented
+# 1. Project setup & development practices
 
-## Test-Driven Development — JUnit
+## 1.1 Build automation
+- [DONE] Initialize the project with Gradle and the Java plugin.
+- [DONE] Configure a modern, supported Java LTS version.
+- [DONE] Add and commit the Gradle Wrapper for reproducible builds.
+- [DONE] Organize production code in `src/main/java`.
+- [DONE] Organize test code in `src/test/java`.
+- [DONE] Configure `build`, `test` and `run` Gradle tasks.
+- [DONE] Keep the build script readable and documented.
 
-- [ ] Add JUnit as the testing framework
-- [ ] Configure Gradle to execute JUnit tests
-- [ ] Write tests before implementing each chess rule
-- [ ] Cover normal behavior and edge cases
-- [ ] Test piece-specific movement rules
-- [ ] Test captures, check, checkmate, and stalemate
-- [ ] Test special moves: castling, en passant, and pawn promotion
-- [ ] Keep tests small, focused, readable, and independent
-- [ ] Use meaningful test names that describe the behavior being verified
-- [ ] Ensure the full test suite passes before merging changes
+## 1.2 Continuous integration
+- [DONE] Add a GitHub Actions workflow for Java with Gradle.
+- [DONE] Run the workflow on every push and pull request.
+- [DONE] Compile the project and execute all JUnit tests.
+- [DONE] Make CI fail if compilation or tests fail.
+- [TODO] Cache Gradle dependencies to speed up workflow runs.
+- [TODO] Review CI results before merging branches.
 
-## Continuous Integration — GitHub Actions
+## 1.3 Testing framework
+- [DONE] Add JUnit as the testing framework.
+- [DONE] Configure Gradle to execute JUnit tests.
+- [TODO] Consider AssertJ for more expressive assertions where appropriate.
+- [TODO] Introduce Mockito where mocking provides a genuine advantage.
+- [TODO] Consider mutation testing (PIT) where appropriate.
+- [TODO] Consider property-based testing (jqwik) where appropriate.
+- [TODO] Periodically run static analysis and the agentic AI skills for review.
 
-- [ ] Add a GitHub Actions workflow for Java with Gradle
-- [ ] Run the workflow on every push and pull request
-- [ ] Compile the project and execute all JUnit tests
-- [ ] Make CI fail if compilation, tests, or static checks fail
-- [ ] Cache Gradle dependencies to speed up workflow runs
-- [ ] Review CI results before merging branches
+# 2. Development objectives
+
+## Phase 1: Board & setup
+- [DONE] Represent the chessboard as an 8×8 matrix (AC1.1).
+- [DONE] Convert standard chess coordinates into matrix indices (AC1.2).
+- [DONE] Reject invalid coordinates (AC1.3).
+- [DONE] Display the board in a readable layout with rank and file labels (AC1.4).
+- [DONE] Visually distinguish empty and occupied squares (AC1.5).
+- [TODO] Allow pieces to be placed on and removed from specific coordinates (AC1.6).
+
+# 3. Test coverage
+
+## Phase 1: Board & setup
+
+### Board representation (AC1.1)
+- ~~The chessboard contains exactly 8 rows.~~
+- ~~Each row contains exactly 8 columns.~~
+
+### Coordinate system (AC1.2, AC1.3)
+- ~~Coordinate "A7" corresponds to matrix indices [1, 0].~~
+- ~~Coordinate "B8" corresponds to matrix indices [0, 1].~~
+- ~~Coordinate "D3" corresponds to matrix indices [5, 3].~~
+- ~~Coordinate "E6" corresponds to matrix indices [2, 4].~~
+- ~~Coordinate "C1" corresponds to matrix indices [7, 2].~~
+- ~~Coordinate "G7" corresponds to matrix indices [1, 6].~~
+- ~~Invalid coordinate "I8" is rejected with an error.~~
+- ~~Invalid coordinate "A9" is rejected with an error.~~
+
+### Board display (AC1.4, AC1.5)
+- ~~An empty board can be displayed with all eight ranks and files correctly labelled.~~
+- ~~All empty squares are represented by dots.~~
+- ~~An occupied square is represented by an "X" (e.g. E6).~~
+- ~~An empty square is represented by a dot (e.g. E6).~~
+
+---
+
+# Development notes
+- Acceptance criterion identifiers refer to `REQUIREMENTS.md`: set in advance, they should remain broadly stable.
+- Development objectives and corresponding test descriptions should be added incrementally as work progresses.
+- Test coverage entries describe behaviours verified by actual tests: should be updated alongside implementation.
+- A single development objective may require multiple tests, a single acceptance criterion may correspond to multiple development objectives.
+- Completed objectives and tests remain documented in this file.
