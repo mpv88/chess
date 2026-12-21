@@ -44,6 +44,10 @@
 - [DONE] Visually distinguish empty and occupied squares (AC1.5).
 - [TODO] Allow pieces to be placed on and removed from specific coordinates (AC1.6).
 
+## Phase 2: Pieces & state
+- [TODO] Model each chess piece with its type, color, and position (AC2.1).
+- [TODO] Render distinct visual representations for all six piece types: Pawn, Rook, Knight, Bishop, Queen, and King (AC2.2).
+
 # 3. Test coverage
 
 ## Phase 1: Board & setup
@@ -67,6 +71,24 @@
 - ~~All empty squares are represented by dots.~~
 - ~~An occupied square is represented by an "X" (e.g. E6).~~
 - ~~An empty square is represented by a dot (e.g. E6).~~
+
+## Phase 2: Pieces & state
+### Piece model (AC2.1)
+- ~~A piece stores a valid type (Pawn, Rook, Knight, Bishop, Queen, or King).~~
+- ~~A piece stores a valid color (white or black).~~
+- A piece stores its current board position (e.g., E4).
+- Invalid piece types or colors are rejected with an error.
+- Updating a piece's position updates its stored coordinate accurately.
+
+### Piece model (AC2.2)
+- Pawn renders as "P" (white) / "p" (black) (or "♙" / "♟").
+- Rook renders as "R" (white) / "r" (black) (or "♖" / "♜").
+- Knight renders as "N" (white) / "n" (black) (or "♘" / "♞").
+- Bishop renders as "B" (white) / "b" (black) (or "♗" / "♝").
+- Queen renders as "Q" (white) / "q" (black) (or "♕" / "♛").
+- King renders as "K" (white) / "k" (black) (or "♔" / "♚").
+- Rendering output for the set {Pawn, Rook, Knight, Bishop, Queen, King} produces 6 distinct symbols ("P", "R", "N", "B", "Q", "K" — or Unicode equivalents).
+- White and black outputs differ by case ("P" vs "p") or glyph polarity ("♙" vs "♟") while keeping the same piece-type symbol.
 
 ---
 
