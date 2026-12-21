@@ -31,8 +31,9 @@
 - [TODO] Consider AssertJ for more expressive assertions where appropriate.
 - [TODO] Introduce Mockito where mocking provides a genuine advantage.
 - [TODO] Consider mutation testing (PIT) where appropriate.
-- [TODO] Consider property-based testing (jqwik) where appropriate.
+- [DOING] Consider property-based testing (jqwik) where appropriate.
 - [TODO] Periodically run static analysis and the agentic AI skills for review.
+
 
 # 2. Development objectives
 
@@ -47,6 +48,7 @@
 ## Phase 2: Pieces & state
 - [TODO] Model each chess piece with its type, color, and position (AC2.1).
 - [TODO] Render distinct visual representations for all six piece types: Pawn, Rook, Knight, Bishop, Queen, and King (AC2.2).
+
 
 # 3. Test coverage
 
@@ -71,6 +73,11 @@
 - ~~All empty squares are represented by dots.~~
 - ~~An occupied square is represented by an "X" (e.g. E6).~~
 - ~~An empty square is represented by a dot (e.g. E6).~~
+
+### Property-based testing (AC1.2, AC1.3)
+- ~~Coordinates with an invalid file and valid rank are rejected.~~
+- ~~Coordinates with a valid file and invalid rank are rejected.~~
+- ~~Valid coordinates produce matrix indices within the board boundaries.~~
 
 ## Phase 2: Pieces & state
 ### Piece model (AC2.1)

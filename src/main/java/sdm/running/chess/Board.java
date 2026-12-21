@@ -58,7 +58,7 @@ public class Board {
             }
             sb.append("\n");
         }
-        sb.append("  a b c d e f g h");
+        sb.append("  A B C D E F G H");
         return sb.toString();
     }
 

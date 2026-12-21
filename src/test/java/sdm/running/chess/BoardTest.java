@@ -20,7 +20,7 @@ class BoardTest {
     @Test
     void shouldDisplayEmptyBoardWithRankAndFileLabels() {
         String expected =
-                "8 . . . . . . . .\n" +
+                        "8 . . . . . . . .\n" +
                         "7 . . . . . . . .\n" +
                         "6 . . . . . . . .\n" +
                         "5 . . . . . . . .\n" +
@@ -28,7 +28,7 @@ class BoardTest {
                         "3 . . . . . . . .\n" +
                         "2 . . . . . . . .\n" +
                         "1 . . . . . . . .\n" +
-                        "  a b c d e f g h";
+                        "  A B C D E F G H";
 
         assertEquals(expected, board.toString());
     }
@@ -52,24 +52,29 @@ class BoardTest {
             "C1, 7, 2",
             "G7, 1, 6",
     })
-    void testCoordinateConversion(String notation, int expectedRow, int expectedCol) {
+    void shouldConvertChessNotationIntoMatrixIndices(String notation, int expectedRow, int expectedCol) {
         int[] actualIndices = board.parseCoordinates(notation);
         assertArrayEquals(new int[] {expectedRow, expectedCol}, actualIndices, "Failed for notation: " + notation);
     }
 
     @ParameterizedTest
     @ValueSource(strings= {"I8", "A9"})
-    void testInvalidNotationsThrowException(String invalidNotation) {
+    void shouldThrowExceptionForInvalidNotations(String invalidNotation) {
         assertThrows(IllegalArgumentException.class, () -> {
             board.parseCoordinates(invalidNotation);
         }, "Should have thrown an exception for invalid notation: " + invalidNotation);
     }
 
     @Test
-    void shouldTrackOccupiedStatusForE6() {
-        assertFalse(board.isOccupied("E6"), "E6 should start empty");
+    void shouldStartWithEmptySquares() {
+        assertFalse(board.isOccupied("E6"));
+    }
+
+    @Test
+    void shouldMarkSquareAsOccupied() {
         board.occupy("E6");
-        assertTrue(board.isOccupied("E6"), "E6 should be occupied after calling occupy");
+
+        assertTrue(board.isOccupied("E6"));
     }
 
     @Test
@@ -77,7 +82,7 @@ class BoardTest {
         board.occupy("E6");
 
         String expected =
-                "8 . . . . . . . .\n" +
+                        "8 . . . . . . . .\n" +
                         "7 . . . . . . . .\n" +
                         "6 . . . . X . . .\n" +
                         "5 . . . . . . . .\n" +
@@ -85,9 +90,17 @@ class BoardTest {
                         "3 . . . . . . . .\n" +
                         "2 . . . . . . . .\n" +
                         "1 . . . . . . . .\n" +
-                        "  a b c d e f g h";
+                        "  A B C D E F G H";
 
         assertEquals(expected, board.toString());
+    }
+
+    @Test
+    void shouldMarkSquareAsEmptyWhenEmptied() {
+        board.occupy("E6");
+        board.empty("E6");
+
+        assertFalse(board.isOccupied("E6"), "E6 should be empty after calling empty");
     }
 
     @Test
@@ -95,10 +108,8 @@ class BoardTest {
         board.occupy("E6");
         board.empty("E6");
 
-        assertFalse(board.isOccupied("E6"), "E6 should be empty after calling empty");
-
         String expected =
-                "8 . . . . . . . .\n" +
+                        "8 . . . . . . . .\n" +
                         "7 . . . . . . . .\n" +
                         "6 . . . . . . . .\n" +
                         "5 . . . . . . . .\n" +
@@ -106,7 +117,7 @@ class BoardTest {
                         "3 . . . . . . . .\n" +
                         "2 . . . . . . . .\n" +
                         "1 . . . . . . . .\n" +
-                        "  a b c d e f g h";
+                        "  A B C D E F G H";
 
         assertEquals(expected, board.toString());
     }
