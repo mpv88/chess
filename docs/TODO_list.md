@@ -43,7 +43,7 @@
 - [DONE] Reject invalid coordinates (AC1.3).
 - [DONE] Display the board in a readable layout with rank and file labels (AC1.4).
 - [DONE] Visually distinguish empty and occupied squares (AC1.5).
-- [TODO] Allow pieces to be placed on and removed from specific coordinates (AC1.6).
+- [DONE] Allow pieces to be placed on and removed from specific coordinates (AC1.6).
 
 ## Phase 2: Pieces & state
 - [DOING] Model each chess piece with its type, color, and position (AC2.1).

@@ -121,4 +121,52 @@ class BoardTest {
 
         assertEquals(expected, board.toString());
     }
+
+    @Test
+    void shouldPlacePieceAtSpecifiedEmptyCoordinate() {
+        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        board.placePiece(piece, "E4");
+
+        assertEquals(piece, board.getPieceAt("E4"), "The piece should be placed at E4");
+    }
+
+    @Test
+    void shouldPlacePieceAtSpecifiedOccupiedCoordinate() {
+        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece anotherPiece = new Piece(PieceType.ROOK, PieceColor.BLACK);
+        board.placePiece(piece, "E4");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> board.placePiece(anotherPiece, "E4"),
+                "Should throw an exception when placing a piece on an occupied square");
+    }
+
+    @Test
+    void shouldRemovePieceFromSpecifiedCoordinate() {
+        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        board.placePiece(piece, "E4");
+        Piece removedPiece = board.removePiece("E4");
+
+        assertSame(piece, removedPiece, "The removed piece should be the same as the placed piece");
+    }
+
+    @Test
+    void shouldReturnNullWhenRemovingPieceFromEmptyCoordinate() {
+        Piece removedPiece = board.removePiece("E4");
+
+        assertNull(removedPiece, "Removing a piece from an empty square should return null");
+    }
+
+    @Test
+    void shouldReturnPieceAtSpecifiedCoordinate() {
+        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        board.placePiece(piece, "E4");
+
+        assertSame(piece, board.getPieceAt("E4"), "The piece at E4 should be the same instance as the placed piece");
+    }
+
+    @Test
+    void shouldReturnNullWhenRetrievingPieceFromEmptyCoordinate() {
+        assertNull(board.getPieceAt("E4"), "Retrieving a piece from an empty square should return null");
+    }
 }
