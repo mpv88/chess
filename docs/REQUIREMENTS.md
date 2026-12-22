@@ -10,15 +10,15 @@ The application must provide an 8×8 chessboard supporting standard chess notati
 - [DONE] AC1.3: Invalid coordinates are rejected.
 - [DONE] AC1.4: The board can be displayed in a readable layout with rank and file labels.
 - [DONE] AC1.5: Empty and occupied squares are visually distinguishable.
-- [PLANNED] AC1.6: Pieces can be placed on and removed from specific squares.
+- [DONE] AC1.6: The Board maintains piece positions by associating pieces with specific squares, allowing them to be placed, retrieved and removed.
 
 ## 2. Pieces and Initial Game Setup
 The application must represent all six chess piece types and correctly initialize a standard chess game.
 
-- [PLANNED] AC2.1: Each piece has a type, color and position.
-- [PLANNED] AC2.2: The six piece types (Pawn, Rook, Knight, Bishop, Queen and King) have distinct visual representations.
-- [PLANNED] AC2.3: A new game initializes the board with all 32 pieces in their correct starting positions.
-- [PLANNED] AC2.4: Each player starts with 16 pieces.
+- [DONE] AC2.1: Each piece has a type and a color.
+- [DONE] AC2.2: The six piece types (Pawn, Rook, Knight, Bishop, Queen and King) have distinct textual representations, distinguishing white and black pieces.
+- [PLANNED] AC2.3: Creating a new game initializes its board with all 32 pieces in their correct starting positions.
+- [PLANNED] AC2.4: Each side (White and Black) starts with 16 pieces.
 
 ## 3. Piece Movement
 Each piece must follow its corresponding movement rules, including captures and restrictions imposed by other pieces.

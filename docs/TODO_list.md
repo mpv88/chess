@@ -44,11 +44,12 @@
 - [DONE] Reject invalid coordinates (AC1.3).
 - [DONE] Display the board in a readable layout with rank and file labels (AC1.4).
 - [DONE] Visually distinguish empty and occupied squares (AC1.5).
-- [DONE] Allow pieces to be placed on and removed from specific coordinates (AC1.6).
+- [DONE] Manage piece positions on the Board, allowing pieces to be placed, retrieved and removed (AC1.6).
 
 ## Phase 2: Pieces & state
 - [DONE] Model each chess piece with its type and color, with its position determined by the Board (AC2.1).
 - [DONE] Provide distinct textual representations for all six piece types, distinguishing white and black pieces (AC2.2).
+- [TODO] Initialize a new game with all 32 pieces in their standard starting positions (AC2.3, AC2.4).
 
 
 # 3. Test coverage
@@ -69,11 +70,11 @@
 - ~~Invalid coordinate "I8" is rejected with an error.~~
 - ~~Invalid coordinate "A9" is rejected with an error.~~
 
-### Board display (AC1.4, AC1.5)
+### Board display (AC1.4, AC1.5, AC2.2)
 - ~~An empty board can be displayed with all eight ranks and files correctly labelled.~~
 - ~~All empty squares are represented by dots.~~
-- ~~An occupied square is represented by an "X" (e.g. E6).~~
-- ~~An empty square is represented by a dot (e.g. E6).~~
+- ~~An occupied square displays the symbol of the piece it contains (e.g. E6).~~
+- ~~White and black pieces are displayed using uppercase and lowercase symbols, respectively.~~
 
 ### Property-based testing (AC1.2, AC1.3)
 - ~~Coordinates with an invalid file and valid rank are rejected.~~
@@ -103,6 +104,17 @@
 - ~~A white Bishop is represented by "B", and a black Bishop by "b".~~
 - ~~A white Queen is represented by "Q", and a black Queen by "q".~~
 - ~~A white King is represented by "K", and a black King by "k".~~
+
+### Initial game setup (AC2.3, AC2.4)
+
+- A newly created game has a board (AC2.3).
+- The board of a newly created game contains exactly 32 pieces (AC2.3).
+- All pieces occupy their correct standard starting coordinates (AC2.3).
+- White has exactly 16 pieces (AC2.4).
+- Black has exactly 16 pieces (AC2.4).
+- All remaining squares are empty (AC2.3).
+
+
 
 ---
 
