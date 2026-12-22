@@ -23,11 +23,11 @@ The application must represent all six chess piece types and correctly initializ
 ## 3. Piece Movement
 Each piece must follow its corresponding movement rules, including captures and restrictions imposed by other pieces.
 
-- [PLANNED] AC3.1: White moves first, and each piece follows its respective movement rules.
-- [PLANNED] AC3.2: Movement respects board boundaries and the presence of friendly and opponent pieces.
-- [PLANNED] AC3.3: Sliding pieces (Rook, Bishop and Queen) cannot jump over other pieces.
-- [PLANNED] AC3.4: Knights can jump over other pieces.
-- [PLANNED] AC3.5: Pawns support their initial two-square advance, diagonal captures and promotion upon reaching the opposite end of the board.
+- [DOING] AC3.1: Each piece follows its respective movement rules.
+- [DOING] AC3.2: Movement respects board boundaries and the presence of friendly and opponent pieces.
+- [DOING] AC3.3: Sliding pieces (Rook, Bishop and Queen) cannot jump over other pieces.
+- [DOING] AC3.4: Knights can jump over other pieces.
+- [DOING] AC3.5: Pawns support their initial two-square advance, diagonal captures and promotion upon reaching the opposite end of the board.
 
 ## 4. Legal Moves and Chess Rules
 The application must enforce the rules of chess and prevent illegal moves.
@@ -40,7 +40,7 @@ The application must enforce the rules of chess and prevent illegal moves.
 ## 5. Game Progression and Termination
 The application must manage the progression of a chess match and correctly identify its possible outcomes.
 
-- [PLANNED] AC5.1: Players alternate turns.
+- [PLANNED] AC5.1: White moves first, and players alternate turns.
 - [PLANNED] AC5.2: The application recognizes check and checkmate.
 - [PLANNED] AC5.3: The game ends when a player is checkmated, declaring the opponent the winner.
 - [PLANNED] AC5.4: The application recognizes stalemate and other draw conditions according to the rules of chess.

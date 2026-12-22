@@ -51,6 +51,26 @@
 - [DONE] Provide distinct textual representations for all six piece types, distinguishing white and black pieces (AC2.2).
 - [DONE] Initialize a new game with all 32 pieces in their standard starting positions (AC2.3, AC2.4).
 
+## Phase 3: Piece movement
+
+1. **Establish the common movement abstraction**
+   - [TODO] Introduce a `Position` class to represent chessboard squares (AC3.1).
+   - [TODO] Refactor `Piece` into an abstract class and introduce the six concrete piece classes (AC3.1).
+   - [TODO] Define the common interface for calculating possible movements, receiving the `Board` and the piece's current position as arguments (AC3.1).
+
+2. **Introduce shared movement mechanisms**
+   - [TODO] Implement common mechanisms for evaluating destination squares, including board boundaries, occupancy and captures (AC3.2).
+   - [TODO] Implement a reusable mechanism for traversing directional paths, stopping when another piece blocks the way (AC3.2, AC3.3).
+   - [TODO] Establish the distinction between possible destination squares, including captures, and squares that are not reachable (AC3.2).
+
+3. **Implement individual piece movements**
+   - [TODO] Implement Rook movement (AC3.1, AC3.2, AC3.3).
+   - [TODO] Implement Bishop movement (AC3.1, AC3.2, AC3.3).
+   - [TODO] Implement Queen movement (AC3.1, AC3.2, AC3.3).
+   - [TODO] Implement Knight movement, allowing it to jump over other pieces (AC3.1, AC3.2, AC3.4).
+   - [TODO] Implement King movement (AC3.1, AC3.2).
+   - [TODO] Implement Pawn movement, including its initial two-square advance and diagonal captures (AC3.1, AC3.2, AC3.5).
+
 
 # 3. Test coverage
 
@@ -107,14 +127,23 @@
 
 ### Initial game setup (AC2.3, AC2.4)
 
-- ~~A newly created game has a board (AC2.3).~~
-- ~~The board of a newly created game contains exactly 32 pieces (AC2.3).~~
-- ~~All pieces occupy their correct standard starting coordinates (AC2.3).~~
-- ~~White has exactly 16 pieces (AC2.4).~~
-- ~~Black has exactly 16 pieces (AC2.4).~~
-- ~~All remaining squares are empty (AC2.3).~~
+- ~~A newly created game has a board.~~
+- ~~The board of a newly created game contains exactly 32 pieces.~~
+- ~~All pieces occupy their correct standard starting coordinates.~~
+- ~~White has exactly 16 pieces.~~
+- ~~Black has exactly 16 pieces.~~
+- ~~All remaining squares are empty.~~
 
+## Phase 3: Piece movement
 
+### Common movement abstraction (AC3.1)
+- A position correctly represents its row and column.
+- Invalid positions are rejected with an error.
+- Two positions representing the same square are considered equal.
+- Each of the six concrete piece types can be instantiated with a color.
+- Each concrete piece provides its own implementation of possible movement calculation.
+- Possible movements are calculated using the board and the piece's current position.
+- Calculating possible movements does not modify the board.
 
 ---
 
