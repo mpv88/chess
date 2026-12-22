@@ -72,14 +72,16 @@ class BoardTest {
 
     @Test
     void shouldMarkSquareAsOccupied() {
-        board.occupy("E6");
+        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        board.placePiece(piece, "E6");
 
         assertTrue(board.isOccupied("E6"));
     }
 
     @Test
     void shouldDisplayXOnVisualBoardWhenE6IsOccupied() {
-        board.occupy("E6");
+        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        board.placePiece(piece, "E6");
 
         String expected =
                         "8 . . . . . . . .\n" +
@@ -97,16 +99,18 @@ class BoardTest {
 
     @Test
     void shouldMarkSquareAsEmptyWhenEmptied() {
-        board.occupy("E6");
-        board.empty("E6");
+        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        board.placePiece(piece, "E6");
+        board.removePiece("E6");
 
         assertFalse(board.isOccupied("E6"), "E6 should be empty after calling empty");
     }
 
     @Test
     void shouldDisplayDotOnVisualBoardWhenE6IsEmptied() {
-        board.occupy("E6");
-        board.empty("E6");
+        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        board.placePiece(piece, "E6");
+        board.removePiece("E6");
 
         String expected =
                         "8 . . . . . . . .\n" +
@@ -127,11 +131,11 @@ class BoardTest {
         Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
         board.placePiece(piece, "E4");
 
-        assertEquals(piece, board.getPieceAt("E4"), "The piece should be placed at E4");
+        assertSame(piece, board.getPieceAt("E4"), "The piece should be placed at E4");
     }
 
     @Test
-    void shouldPlacePieceAtSpecifiedOccupiedCoordinate() {
+    void shouldRejectPlacingPieceAtOccupiedCoordinate() {
         Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
         Piece anotherPiece = new Piece(PieceType.ROOK, PieceColor.BLACK);
         board.placePiece(piece, "E4");
@@ -168,5 +172,12 @@ class BoardTest {
     @Test
     void shouldReturnNullWhenRetrievingPieceFromEmptyCoordinate() {
         assertNull(board.getPieceAt("E4"), "Retrieving a piece from an empty square should return null");
+    }
+
+    @Test
+    void shouldThrowExceptionWhenPlacingNullPiece() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            board.placePiece(null, "E4");
+        }, "Should throw an exception when trying to place a null piece");
     }
 }

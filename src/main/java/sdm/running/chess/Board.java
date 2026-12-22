@@ -3,7 +3,7 @@ package sdm.running.chess;
 public class Board {
     private static final int ROWS = 8;
     private static final int COLUMNS = 8;
-    private final boolean[][] occupied = new boolean[ROWS][COLUMNS];
+    private final Piece[][] pieces = new Piece[ROWS][COLUMNS];
 
     public int getRowCount() {
         return ROWS;
@@ -34,27 +34,44 @@ public class Board {
 
     public boolean isOccupied(String notation) {
         int[] indices = parseCoordinates(notation);
-        return occupied[indices[0]][indices[1]];
+        return pieces[indices[0]][indices[1]] != null;
     }
 
-    public void occupy(String notation) {
+    public void placePiece(Piece piece, String notation) {
+        if (piece == null) {
+            throw new IllegalArgumentException("Piece cannot be null");
+        }
+
         int[] indices = parseCoordinates(notation);
-        occupied[indices[0]][indices[1]] = true;
+        int row = indices[0];
+        int col = indices[1];
+
+        if (pieces[row][col] != null) {
+            throw new IllegalArgumentException("Square " + notation + " is already occupied");
+        }
+
+        pieces[row][col] = piece;
     }
 
-    public void empty(String notation) {
+    public Piece getPieceAt(String notation) {
         int[] indices = parseCoordinates(notation);
-        occupied[indices[0]][indices[1]] = false;
+        return pieces[indices[0]][indices[1]];
     }
 
-    /* demonstrate board */
+    public Piece removePiece(String notation) {
+        int[] indices = parseCoordinates(notation);
+        Piece piece = pieces[indices[0]][indices[1]];
+        pieces[indices[0]][indices[1]] = null;
+        return piece;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         for (int row = 0; row < ROWS; row++) {
             sb.append(ROWS - row);
             for (int col = 0; col < COLUMNS; col++) {
-                sb.append(occupied[row][col] ? " X" : " .");
+                sb.append(pieces[row][col] != null ? " X" : " .");
             }
             sb.append("\n");
         }

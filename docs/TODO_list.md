@@ -22,8 +22,9 @@
 - [DONE] Run the workflow on every push and pull request.
 - [DONE] Compile the project and execute all JUnit tests.
 - [DONE] Make CI fail if compilation or tests fail.
-- [TODO] Cache Gradle dependencies to speed up workflow runs.
-- [TODO] Review CI results before merging branches.
+- [DONE] Cache Gradle dependencies to speed up workflow runs.
+- [DONE] Enable Gradle configuration cache.
+- [DOING] Review CI results before merging branches.
 
 ## 1.3 Testing framework
 - [DONE] Add JUnit as the testing framework.
