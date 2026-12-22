@@ -47,8 +47,8 @@
 - [DONE] Allow pieces to be placed on and removed from specific coordinates (AC1.6).
 
 ## Phase 2: Pieces & state
-- [DOING] Model each chess piece with its type, color, and position (AC2.1).
-- [TODO] Render distinct visual representations for all six piece types: Pawn, Rook, Knight, Bishop, Queen, and King (AC2.2).
+- [DONE] Model each chess piece with its type and color, with its position determined by the Board (AC2.1).
+- [DOING] Provide distinct textual representations for all six piece types, distinguishing white and black pieces (AC2.2).
 
 
 # 3. Test coverage
@@ -80,21 +80,29 @@
 - ~~Coordinates with a valid file and invalid rank are rejected.~~
 - ~~Valid coordinates produce matrix indices within the board boundaries.~~
 
+### Board piece management (AC1.6)
+- ~~A piece can be placed on an empty coordinate.~~
+- ~~Placing a piece on an occupied coordinate is rejected.~~
+- ~~The piece at an occupied coordinate can be retrieved.~~
+- ~~Retrieving a piece from an empty coordinate returns null.~~
+- ~~Removing a piece returns the removed piece.~~
+- ~~Removing a piece from an empty coordinate returns null.~~
+- ~~Placing a null piece is rejected.~~
+
 ## Phase 2: Pieces & state
+
 ### Piece model (AC2.1)
 - ~~A piece stores its type (Pawn, Rook, Knight, Bishop, Queen, or King).~~
 - ~~A piece stores its color (white or black).~~
 - ~~Null piece types and colors are rejected with an error.~~
-- A piece stores its current board position (e.g., E4).
-- A piece's position can be updated to a different coordinate.
 
 ### Piece rendering (AC2.2)
-- Pawn renders as "P" (white) / "p" (black), or "♙" (white) / "♟" (black).
-- Rook renders as "R" (white) / "r" (black), or "♖" (white) / "♜" (black).
-- Knight renders as "N" (white) / "n" (black), or "♘" (white) / "♞" (black).
-- Bishop renders as "B" (white) / "b" (black), or "♗" (white) / "♝" (black).
-- Queen renders as "Q" (white) / "q" (black), or "♕" (white) / "♛" (black).
-- King renders as "K" (white) / "k" (black), or "♔" (white) / "♚" (black).
+- A white Pawn is represented by "P", and a black Pawn by "p".
+- A white Rook is represented by "R", and a black Rook by "r".
+- A white Knight is represented by "N", and a black Knight by "n".
+- A white Bishop is represented by "B", and a black Bishop by "b".
+- A white Queen is represented by "Q", and a black Queen by "q".
+- A white King is represented by "K", and a black King by "k".
 
 ---
 
