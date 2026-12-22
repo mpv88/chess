@@ -1,10 +1,20 @@
 package sdm.running.chess;
 
 public enum PieceType {
-    PAWN,
-    ROOK,
-    KNIGHT,
-    BISHOP,
-    QUEEN,
-    KING
+    PAWN("P"),
+    ROOK("R"),
+    KNIGHT("N"),
+    BISHOP("B"),
+    QUEEN("Q"),
+    KING("K");
+
+    private final String symbol;
+
+    PieceType(String symbol) {
+        this.symbol = symbol;
+    }
+
+    public String getSymbol() {
+        return symbol;
+    }
 }

@@ -48,7 +48,7 @@
 
 ## Phase 2: Pieces & state
 - [DONE] Model each chess piece with its type and color, with its position determined by the Board (AC2.1).
-- [DOING] Provide distinct textual representations for all six piece types, distinguishing white and black pieces (AC2.2).
+- [DONE] Provide distinct textual representations for all six piece types, distinguishing white and black pieces (AC2.2).
 
 
 # 3. Test coverage
@@ -97,12 +97,12 @@
 - ~~Null piece types and colors are rejected with an error.~~
 
 ### Piece rendering (AC2.2)
-- A white Pawn is represented by "P", and a black Pawn by "p".
-- A white Rook is represented by "R", and a black Rook by "r".
-- A white Knight is represented by "N", and a black Knight by "n".
-- A white Bishop is represented by "B", and a black Bishop by "b".
-- A white Queen is represented by "Q", and a black Queen by "q".
-- A white King is represented by "K", and a black King by "k".
+- ~~A white Pawn is represented by "P", and a black Pawn by "p".~~
+- ~~A white Rook is represented by "R", and a black Rook by "r".~~
+- ~~A white Knight is represented by "N", and a black Knight by "n".~~
+- ~~A white Bishop is represented by "B", and a black Bishop by "b".~~
+- ~~A white Queen is represented by "Q", and a black Queen by "q".~~
+- ~~A white King is represented by "K", and a black King by "k".~~
 
 ---
 

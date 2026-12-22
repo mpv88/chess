@@ -79,15 +79,37 @@ class BoardTest {
     }
 
     @Test
-    void shouldDisplayXOnVisualBoardWhenE6IsOccupied() {
+    void shouldDisplayPieceSymbolOnVisualBoardWhenE6IsOccupied() {
         Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
         board.placePiece(piece, "E6");
 
         String expected =
                         "8 . . . . . . . .\n" +
                         "7 . . . . . . . .\n" +
-                        "6 . . . . X . . .\n" +
+                        "6 . . . . N . . .\n" +
                         "5 . . . . . . . .\n" +
+                        "4 . . . . . . . .\n" +
+                        "3 . . . . . . . .\n" +
+                        "2 . . . . . . . .\n" +
+                        "1 . . . . . . . .\n" +
+                        "  A B C D E F G H";
+
+        assertEquals(expected, board.toString());
+    }
+
+    //have at least one test containing both white and black pieces, so we verify that the Board correctly integrates the two representations.
+    @Test
+    void shouldDisplayBothWhiteAndBlackPiecesOnVisualBoard() {
+        Piece whitePiece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece blackPiece = new Piece(PieceType.KNIGHT, PieceColor.BLACK);
+        board.placePiece(whitePiece, "E6");
+        board.placePiece(blackPiece, "D5");
+
+        String expected =
+                        "8 . . . . . . . .\n" +
+                        "7 . . . . . . . .\n" +
+                        "6 . . . . N . . .\n" +
+                        "5 . . . n . . . .\n" +
                         "4 . . . . . . . .\n" +
                         "3 . . . . . . . .\n" +
                         "2 . . . . . . . .\n" +

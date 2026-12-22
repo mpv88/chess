@@ -21,4 +21,10 @@ public class Piece {
     public PieceColor getColor() {
         return color;
     }
+
+    public String getSymbol() {
+        String symbol = type.getSymbol();
+        return color == PieceColor.WHITE ? symbol : symbol.toLowerCase();
+    }
+
 }

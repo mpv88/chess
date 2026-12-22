@@ -71,7 +71,7 @@ public class Board {
         for (int row = 0; row < ROWS; row++) {
             sb.append(ROWS - row);
             for (int col = 0; col < COLUMNS; col++) {
-                sb.append(pieces[row][col] != null ? " X" : " .");
+                sb.append(pieces[row][col] != null ? " " + pieces[row][col].getSymbol() : " .");
             }
             sb.append("\n");
         }

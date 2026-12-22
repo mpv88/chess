@@ -33,4 +33,58 @@ class PieceTest {
         assertEquals(type, piece.getType());
     }
 
+    @ParameterizedTest
+    @EnumSource(PieceColor.class)
+    void shouldRenderPawnAccordingToColor(PieceColor color) {
+        Piece piece = new Piece(PieceType.PAWN, color);
+        String expected = color == PieceColor.WHITE ? "P" : "p";
+
+        assertEquals(expected, piece.getSymbol());
+    }
+
+    @ParameterizedTest
+    @EnumSource(PieceColor.class)
+    void shouldRenderRookAccordingToColor(PieceColor color) {
+        Piece piece = new Piece(PieceType.ROOK, color);
+        String expected = color == PieceColor.WHITE ? "R" : "r";
+
+        assertEquals(expected, piece.getSymbol());
+    }
+
+    @ParameterizedTest
+    @EnumSource(PieceColor.class)
+    void shouldRenderKnightAccordingToColor(PieceColor color) {
+        Piece piece = new Piece(PieceType.KNIGHT, color);
+        String expected = color == PieceColor.WHITE ? "N" : "n";
+
+        assertEquals(expected, piece.getSymbol());
+    }
+
+    @ParameterizedTest
+    @EnumSource(PieceColor.class)
+    void shouldRenderBishopAccordingToColor(PieceColor color) {
+        Piece piece = new Piece(PieceType.BISHOP, color);
+        String expected = color == PieceColor.WHITE ? "B" : "b";
+
+        assertEquals(expected, piece.getSymbol());
+    }
+
+    @ParameterizedTest
+    @EnumSource(PieceColor.class)
+    void shouldRenderQueenAccordingToColor(PieceColor color) {
+        Piece piece = new Piece(PieceType.QUEEN, color);
+        String expected = color == PieceColor.WHITE ? "Q" : "q";
+
+        assertEquals(expected, piece.getSymbol());
+    }
+
+    @ParameterizedTest
+    @EnumSource(PieceColor.class)
+    void shouldRenderKingAccordingToColor(PieceColor color) {
+        Piece piece = new Piece(PieceType.KING, color);
+        String expected = color == PieceColor.WHITE ? "K" : "k";
+
+        assertEquals(expected, piece.getSymbol());
+    }
+
 }
