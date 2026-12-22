@@ -8,7 +8,7 @@ class BoardPropertiesTest {
     @Provide
     Arbitrary<Character> invalidFiles() {
         return Arbitraries.chars()
-                .filter(file -> file < 'A' || file > 'H');
+                .filter(file -> file < 'a' || file > 'h');
     }
 
     @Provide
@@ -19,7 +19,7 @@ class BoardPropertiesTest {
 
     @Provide
     Arbitrary<Character> validFiles() {
-        return Arbitraries.chars().range('A', 'H');
+        return Arbitraries.chars().range('a', 'h');
     }
 
     @Provide

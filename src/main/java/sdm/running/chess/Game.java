@@ -29,14 +29,14 @@ public class Game {
     private void initializeBackRank(PieceColor color) {
         for (int i = 0; i < backRank.length; i++) {
             Piece piece = new Piece(backRank[i], color);
-            board.placePiece(piece, "" + (char) ('A' + i) + (color == PieceColor.WHITE ? "1" : "8"));
+            board.placePiece(piece, "" + (char) ('a' + i) + (color == PieceColor.WHITE ? "1" : "8"));
         }
     }
 
     private void initializePawnRank(PieceColor color) {
         for (int i = 0; i < 8; i++) {
             Piece pawn = new Piece(PieceType.PAWN, color);
-            board.placePiece(pawn, "" + (char) ('A' + i) + (color == PieceColor.WHITE ? "2" : "7"));
+            board.placePiece(pawn, "" + (char) ('a' + i) + (color == PieceColor.WHITE ? "2" : "7"));
         }
 
     }
