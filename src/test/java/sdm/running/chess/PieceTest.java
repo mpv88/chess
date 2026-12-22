@@ -1,90 +1,63 @@
 package sdm.running.chess;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 class PieceTest {
 
-    @Test
-    void shouldRejectNullPieceColor() {
-        assertThrows(IllegalArgumentException.class, () -> new Piece(PieceType.PAWN, null));
-    }
-
-    @Test
-    void shouldRejectNullPieceType() {
-        assertThrows(IllegalArgumentException.class, () -> new Piece(null, PieceColor.WHITE));
+    static Stream<org.junit.jupiter.params.provider.Arguments> providePieces() {
+        return Stream.of(
+                arguments((Function<PieceColor, Piece>) Rook::new, PieceType.ROOK, PieceColor.WHITE, "R"),
+                arguments((Function<PieceColor, Piece>) Rook::new, PieceType.ROOK, PieceColor.BLACK, "r"),
+                arguments((Function<PieceColor, Piece>) Knight::new, PieceType.KNIGHT, PieceColor.WHITE, "N"),
+                arguments((Function<PieceColor, Piece>) Knight::new, PieceType.KNIGHT, PieceColor.BLACK, "n"),
+                arguments((Function<PieceColor, Piece>) Bishop::new, PieceType.BISHOP, PieceColor.WHITE, "B"),
+                arguments((Function<PieceColor, Piece>) Bishop::new, PieceType.BISHOP, PieceColor.BLACK, "b"),
+                arguments((Function<PieceColor, Piece>) Queen::new, PieceType.QUEEN, PieceColor.WHITE, "Q"),
+                arguments((Function<PieceColor, Piece>) Queen::new, PieceType.QUEEN, PieceColor.BLACK, "q"),
+                arguments((Function<PieceColor, Piece>) King::new, PieceType.KING, PieceColor.WHITE, "K"),
+                arguments((Function<PieceColor, Piece>) King::new, PieceType.KING, PieceColor.BLACK, "k"),
+                arguments((Function<PieceColor, Piece>) Pawn::new, PieceType.PAWN, PieceColor.WHITE, "P"),
+                arguments((Function<PieceColor, Piece>) Pawn::new, PieceType.PAWN, PieceColor.BLACK, "p")
+        );
     }
 
     @ParameterizedTest
-    @EnumSource(PieceColor.class)
-    void shouldStoreValidPieceColor(PieceColor color) {
-        Piece piece = new Piece(PieceType.PAWN, color);
+    @MethodSource("providePieces")
+    void shouldCreatePieceWithCorrectTypeColorAndSymbol(
+            Function<PieceColor, Piece> factory,
+            PieceType expectedType,
+            PieceColor color,
+            String expectedSymbol) {
+
+        Piece piece = factory.apply(color);
+
+        assertEquals(expectedType, piece.getType());
         assertEquals(color, piece.getColor());
+        assertEquals(expectedSymbol, piece.getSymbol());
+    }
+
+    static Stream<Function<PieceColor, Piece>> providePieceFactories() {
+        return Stream.of(
+                Rook::new,
+                Knight::new,
+                Bishop::new,
+                Queen::new,
+                King::new,
+                Pawn::new
+        );
     }
 
     @ParameterizedTest
-    @EnumSource(PieceType.class)
-    void shouldStoreValidPieceType(PieceType type) {
-        Piece piece = new Piece(type, PieceColor.WHITE);
-        assertEquals(type, piece.getType());
+    @MethodSource("providePieceFactories")
+    void shouldRejectNullPieceColor(Function<PieceColor, Piece> factory) {
+        assertThrows(IllegalArgumentException.class, () -> factory.apply(null));
     }
-
-    @ParameterizedTest
-    @EnumSource(PieceColor.class)
-    void shouldRenderPawnAccordingToColor(PieceColor color) {
-        Piece piece = new Piece(PieceType.PAWN, color);
-        String expected = color == PieceColor.WHITE ? "P" : "p";
-
-        assertEquals(expected, piece.getSymbol());
-    }
-
-    @ParameterizedTest
-    @EnumSource(PieceColor.class)
-    void shouldRenderRookAccordingToColor(PieceColor color) {
-        Piece piece = new Piece(PieceType.ROOK, color);
-        String expected = color == PieceColor.WHITE ? "R" : "r";
-
-        assertEquals(expected, piece.getSymbol());
-    }
-
-    @ParameterizedTest
-    @EnumSource(PieceColor.class)
-    void shouldRenderKnightAccordingToColor(PieceColor color) {
-        Piece piece = new Piece(PieceType.KNIGHT, color);
-        String expected = color == PieceColor.WHITE ? "N" : "n";
-
-        assertEquals(expected, piece.getSymbol());
-    }
-
-    @ParameterizedTest
-    @EnumSource(PieceColor.class)
-    void shouldRenderBishopAccordingToColor(PieceColor color) {
-        Piece piece = new Piece(PieceType.BISHOP, color);
-        String expected = color == PieceColor.WHITE ? "B" : "b";
-
-        assertEquals(expected, piece.getSymbol());
-    }
-
-    @ParameterizedTest
-    @EnumSource(PieceColor.class)
-    void shouldRenderQueenAccordingToColor(PieceColor color) {
-        Piece piece = new Piece(PieceType.QUEEN, color);
-        String expected = color == PieceColor.WHITE ? "Q" : "q";
-
-        assertEquals(expected, piece.getSymbol());
-    }
-
-    @ParameterizedTest
-    @EnumSource(PieceColor.class)
-    void shouldRenderKingAccordingToColor(PieceColor color) {
-        Piece piece = new Piece(PieceType.KING, color);
-        String expected = color == PieceColor.WHITE ? "K" : "k";
-
-        assertEquals(expected, piece.getSymbol());
-    }
-
 }

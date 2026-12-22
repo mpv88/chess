@@ -54,9 +54,8 @@
 ## Phase 3: Piece movement
 
 1. **Establish the common movement abstraction**
-   - [TODO] Introduce a `Position` class to represent chessboard squares (AC3.1).
-   - [TODO] Refactor `Piece` into an abstract class and introduce the six concrete piece classes (AC3.1).
-   - [TODO] Define the common interface for calculating possible movements, receiving the `Board` and the piece's current position as arguments (AC3.1).
+   - [DONE] Refactor `Piece` into an abstract class and introduce the six concrete piece classes (AC3.1).
+   - [DONE] Define the common interface for calculating possible movements, receiving the `Board` and the piece's current position as arguments (AC3.1).
 
 2. **Introduce shared movement mechanisms**
    - [TODO] Implement common mechanisms for evaluating destination squares, including board boundaries, occupancy and captures (AC3.2).
@@ -137,9 +136,6 @@
 ## Phase 3: Piece movement
 
 ### Common movement abstraction (AC3.1)
-- A position correctly represents its row and column.
-- Invalid positions are rejected with an error.
-- Two positions representing the same square are considered equal.
 - Each of the six concrete piece types can be instantiated with a color.
 - Each concrete piece provides its own implementation of possible movement calculation.
 - Possible movements are calculated using the board and the piece's current position.

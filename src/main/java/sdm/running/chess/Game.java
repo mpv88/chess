@@ -3,6 +3,7 @@ package sdm.running.chess;
 public class Game {
 
     private final Board board;
+
     private static final PieceType[] backRank = {
             PieceType.ROOK,
             PieceType.KNIGHT,
@@ -28,17 +29,26 @@ public class Game {
 
     private void initializeBackRank(PieceColor color) {
         for (int i = 0; i < backRank.length; i++) {
-            Piece piece = new Piece(backRank[i], color);
+            Piece piece = createPiece(backRank[i], color);
             board.placePiece(piece, "" + (char) ('a' + i) + (color == PieceColor.WHITE ? "1" : "8"));
         }
     }
 
     private void initializePawnRank(PieceColor color) {
         for (int i = 0; i < 8; i++) {
-            Piece pawn = new Piece(PieceType.PAWN, color);
+            Piece pawn = createPiece(PieceType.PAWN, color);
             board.placePiece(pawn, "" + (char) ('a' + i) + (color == PieceColor.WHITE ? "2" : "7"));
         }
-
     }
 
+    private Piece createPiece(PieceType type, PieceColor color) {
+        return switch (type) {
+            case ROOK -> new Rook(color);
+            case KNIGHT -> new Knight(color);
+            case BISHOP -> new Bishop(color);
+            case QUEEN -> new Queen(color);
+            case KING -> new King(color);
+            case PAWN -> new Pawn(color);
+        };
+    }
 }

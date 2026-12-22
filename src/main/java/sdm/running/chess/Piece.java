@@ -1,11 +1,13 @@
 package sdm.running.chess;
 
-public class Piece {
+import java.util.List;
+
+public abstract class Piece {
 
     private final PieceType type;
     private final PieceColor color;
 
-    public Piece(PieceType type, PieceColor color) {
+    protected Piece(PieceType type, PieceColor color) {
         if (type == null || color == null) {
             throw new IllegalArgumentException("Piece type and color cannot be null");
         }
@@ -27,4 +29,5 @@ public class Piece {
         return color == PieceColor.WHITE ? symbol : symbol.toLowerCase();
     }
 
+    public abstract List<String> getPossibleMoves(Board board, String position);
 }

@@ -20,7 +20,7 @@ class BoardTest {
     @Test
     void shouldDisplayEmptyBoardWithRankAndFileLabels() {
         String expected =
-                        "8 . . . . . . . .\n" +
+                "8 . . . . . . . .\n" +
                         "7 . . . . . . . .\n" +
                         "6 . . . . . . . .\n" +
                         "5 . . . . . . . .\n" +
@@ -72,7 +72,7 @@ class BoardTest {
 
     @Test
     void shouldMarkSquareAsOccupied() {
-        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece piece = new Knight(PieceColor.WHITE);
         board.placePiece(piece, "e6");
 
         assertTrue(board.isOccupied("e6"));
@@ -80,11 +80,11 @@ class BoardTest {
 
     @Test
     void shouldDisplayPieceSymbolOnVisualBoardWhenE6IsOccupied() {
-        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece piece = new Knight(PieceColor.WHITE);
         board.placePiece(piece, "e6");
 
         String expected =
-                        "8 . . . . . . . .\n" +
+                "8 . . . . . . . .\n" +
                         "7 . . . . . . . .\n" +
                         "6 . . . . N . . .\n" +
                         "5 . . . . . . . .\n" +
@@ -97,16 +97,16 @@ class BoardTest {
         assertEquals(expected, board.toString());
     }
 
-    //have at least one test containing both white and black pieces, so we verify that the Board correctly integrates the two representations.
+    // Have at least one test containing both white and black pieces, so we verify that the Board correctly integrates the two representations.
     @Test
     void shouldDisplayBothWhiteAndBlackPiecesOnVisualBoard() {
-        Piece whitePiece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
-        Piece blackPiece = new Piece(PieceType.KNIGHT, PieceColor.BLACK);
+        Piece whitePiece = new Knight(PieceColor.WHITE);
+        Piece blackPiece = new Knight(PieceColor.BLACK);
         board.placePiece(whitePiece, "e6");
         board.placePiece(blackPiece, "d5");
 
         String expected =
-                        "8 . . . . . . . .\n" +
+                "8 . . . . . . . .\n" +
                         "7 . . . . . . . .\n" +
                         "6 . . . . N . . .\n" +
                         "5 . . . n . . . .\n" +
@@ -121,7 +121,7 @@ class BoardTest {
 
     @Test
     void shouldMarkSquareAsEmptyWhenEmptied() {
-        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece piece = new Knight(PieceColor.WHITE);
         board.placePiece(piece, "e6");
         board.removePiece("e6");
 
@@ -130,12 +130,12 @@ class BoardTest {
 
     @Test
     void shouldDisplayDotOnVisualBoardWhenE6IsEmptied() {
-        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece piece = new Knight(PieceColor.WHITE);
         board.placePiece(piece, "e6");
         board.removePiece("e6");
 
         String expected =
-                        "8 . . . . . . . .\n" +
+                "8 . . . . . . . .\n" +
                         "7 . . . . . . . .\n" +
                         "6 . . . . . . . .\n" +
                         "5 . . . . . . . .\n" +
@@ -150,7 +150,7 @@ class BoardTest {
 
     @Test
     void shouldPlacePieceAtSpecifiedEmptyCoordinate() {
-        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece piece = new Knight(PieceColor.WHITE);
         board.placePiece(piece, "e4");
 
         assertSame(piece, board.getPieceAt("e4"), "The piece should be placed at e4");
@@ -158,8 +158,8 @@ class BoardTest {
 
     @Test
     void shouldRejectPlacingPieceAtOccupiedCoordinate() {
-        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
-        Piece anotherPiece = new Piece(PieceType.ROOK, PieceColor.BLACK);
+        Piece piece = new Knight(PieceColor.WHITE);
+        Piece anotherPiece = new Rook(PieceColor.BLACK);
         board.placePiece(piece, "e4");
 
         assertThrows(IllegalArgumentException.class,
@@ -169,7 +169,7 @@ class BoardTest {
 
     @Test
     void shouldRemovePieceFromSpecifiedCoordinate() {
-        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece piece = new Knight(PieceColor.WHITE);
         board.placePiece(piece, "e4");
         Piece removedPiece = board.removePiece("e4");
 
@@ -185,7 +185,7 @@ class BoardTest {
 
     @Test
     void shouldReturnPieceAtSpecifiedCoordinate() {
-        Piece piece = new Piece(PieceType.KNIGHT, PieceColor.WHITE);
+        Piece piece = new Knight(PieceColor.WHITE);
         board.placePiece(piece, "e4");
 
         assertSame(piece, board.getPieceAt("e4"), "The piece at e4 should be the same instance as the placed piece");
