@@ -202,4 +202,39 @@ class BoardTest {
             board.placePiece(null, "e4");
         }, "Should throw an exception when trying to place a null piece");
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "0, 0, a8",
+            "0, 1, b8",
+            "5, 3, d3",
+            "2, 4, e6",
+            "7, 2, c1",
+            "1, 6, g7",
+            "7, 0, a1",
+            "0, 7, h8"
+    })
+    void shouldConvertMatrixIndicesIntoChessNotation(int row, int col, String expectedNotation) {
+        assertEquals(expectedNotation, board.getSquareName(row, col));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "-1, 0",
+            "8, 0",
+            "0, -1",
+            "0, 8"
+    })
+    void shouldThrowExceptionForInvalidMatrixIndices(int row, int col) {
+        assertThrows(IllegalArgumentException.class,
+                () -> board.getSquareName(row, col));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"a1", "e4", "h8", "d5", "b7"})
+    void shouldPreserveNotationWhenConvertingCoordinatesBackAndForth(String notation) {
+        int[] coordinates = board.parseCoordinates(notation);
+
+        assertEquals(notation, board.getSquareName(coordinates[0], coordinates[1]));
+    }
 }

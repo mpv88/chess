@@ -32,6 +32,17 @@ public class Board {
         return new int[] {row, col};
     }
 
+    public String getSquareName(int row, int col) {
+        if (row < 0 || row >= ROWS || col < 0 || col >= COLUMNS) {
+            throw new IllegalArgumentException("Invalid board coordinates");
+        }
+
+        char file = (char) ('a' + col);
+        char rank = (char) ('8' - row);
+
+        return "" + file + rank;
+    }
+
     public boolean isOccupied(String notation) {
         int[] indices = parseCoordinates(notation);
         return pieces[indices[0]][indices[1]] != null;
