@@ -46,7 +46,7 @@
 - [TODO] Allow pieces to be placed on and removed from specific coordinates (AC1.6).
 
 ## Phase 2: Pieces & state
-- [TODO] Model each chess piece with its type, color, and position (AC2.1).
+- [DOING] Model each chess piece with its type, color, and position (AC2.1).
 - [TODO] Render distinct visual representations for all six piece types: Pawn, Rook, Knight, Bishop, Queen, and King (AC2.2).
 
 
@@ -81,21 +81,19 @@
 
 ## Phase 2: Pieces & state
 ### Piece model (AC2.1)
-- ~~A piece stores a valid type (Pawn, Rook, Knight, Bishop, Queen, or King).~~
-- ~~A piece stores a valid color (white or black).~~
+- ~~A piece stores its type (Pawn, Rook, Knight, Bishop, Queen, or King).~~
+- ~~A piece stores its color (white or black).~~
+- ~~Null piece types and colors are rejected with an error.~~
 - A piece stores its current board position (e.g., E4).
-- Invalid piece types or colors are rejected with an error.
-- Updating a piece's position updates its stored coordinate accurately.
+- A piece's position can be updated to a different coordinate.
 
-### Piece model (AC2.2)
-- Pawn renders as "P" (white) / "p" (black) (or "♙" / "♟").
-- Rook renders as "R" (white) / "r" (black) (or "♖" / "♜").
-- Knight renders as "N" (white) / "n" (black) (or "♘" / "♞").
-- Bishop renders as "B" (white) / "b" (black) (or "♗" / "♝").
-- Queen renders as "Q" (white) / "q" (black) (or "♕" / "♛").
-- King renders as "K" (white) / "k" (black) (or "♔" / "♚").
-- Rendering output for the set {Pawn, Rook, Knight, Bishop, Queen, King} produces 6 distinct symbols ("P", "R", "N", "B", "Q", "K" — or Unicode equivalents).
-- White and black outputs differ by case ("P" vs "p") or glyph polarity ("♙" vs "♟") while keeping the same piece-type symbol.
+### Piece rendering (AC2.2)
+- Pawn renders as "P" (white) / "p" (black), or "♙" (white) / "♟" (black).
+- Rook renders as "R" (white) / "r" (black), or "♖" (white) / "♜" (black).
+- Knight renders as "N" (white) / "n" (black), or "♘" (white) / "♞" (black).
+- Bishop renders as "B" (white) / "b" (black), or "♗" (white) / "♝" (black).
+- Queen renders as "Q" (white) / "q" (black), or "♕" (white) / "♛" (black).
+- King renders as "K" (white) / "k" (black), or "♔" (white) / "♚" (black).
 
 ---
 

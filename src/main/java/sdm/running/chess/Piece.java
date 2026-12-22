@@ -5,11 +5,11 @@ public class Piece {
     private final PieceType type;
     private final PieceColor color;
 
-    public Piece(PieceType type) {
-        this(type, null);
-    }
-
     public Piece(PieceType type, PieceColor color) {
+        if (type == null || color == null) {
+            throw new IllegalArgumentException("Piece type and color cannot be null");
+        }
+
         this.type = type;
         this.color = color;
     }
