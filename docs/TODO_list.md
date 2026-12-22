@@ -49,7 +49,7 @@
 ## Phase 2: Pieces & state
 - [DONE] Model each chess piece with its type and color, with its position determined by the Board (AC2.1).
 - [DONE] Provide distinct textual representations for all six piece types, distinguishing white and black pieces (AC2.2).
-- [TODO] Initialize a new game with all 32 pieces in their standard starting positions (AC2.3, AC2.4).
+- [DONE] Initialize a new game with all 32 pieces in their standard starting positions (AC2.3, AC2.4).
 
 
 # 3. Test coverage
@@ -107,12 +107,12 @@
 
 ### Initial game setup (AC2.3, AC2.4)
 
-- A newly created game has a board (AC2.3).
-- The board of a newly created game contains exactly 32 pieces (AC2.3).
-- All pieces occupy their correct standard starting coordinates (AC2.3).
-- White has exactly 16 pieces (AC2.4).
-- Black has exactly 16 pieces (AC2.4).
-- All remaining squares are empty (AC2.3).
+- ~~A newly created game has a board (AC2.3).~~
+- ~~The board of a newly created game contains exactly 32 pieces (AC2.3).~~
+- ~~All pieces occupy their correct standard starting coordinates (AC2.3).~~
+- ~~White has exactly 16 pieces (AC2.4).~~
+- ~~Black has exactly 16 pieces (AC2.4).~~
+- ~~All remaining squares are empty (AC2.3).~~
 
 
 

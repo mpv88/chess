@@ -17,8 +17,8 @@ The application must represent all six chess piece types and correctly initializ
 
 - [DONE] AC2.1: Each piece has a type and a color.
 - [DONE] AC2.2: The six piece types (Pawn, Rook, Knight, Bishop, Queen and King) have distinct textual representations, distinguishing white and black pieces.
-- [PLANNED] AC2.3: Creating a new game initializes its board with all 32 pieces in their correct starting positions.
-- [PLANNED] AC2.4: Each side (White and Black) starts with 16 pieces.
+- [DONE] AC2.3: Creating a new game initializes its board with all 32 pieces in their correct starting positions.
+- [DONE] AC2.4: Each side (White and Black) starts with 16 pieces.
 
 ## 3. Piece Movement
 Each piece must follow its corresponding movement rules, including captures and restrictions imposed by other pieces.
