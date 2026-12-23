@@ -53,22 +53,20 @@
 
 ## Phase 3: Piece movement
 
+### Phase 3 — Piece Movement
+
 1. **Establish the common movement abstraction**
    - [DONE] Refactor `Piece` into an abstract class and introduce the six concrete piece classes (AC3.1).
    - [DONE] Define the common interface for calculating possible movements, receiving the `Board` and the piece's current position as arguments (AC3.1).
 
-2. **Introduce shared movement mechanisms**
-   - [TODO] Implement common mechanisms for evaluating destination squares, including board boundaries, occupancy and captures (AC3.2).
-   - [TODO] Implement a reusable mechanism for traversing directional paths, stopping when another piece blocks the way (AC3.2, AC3.3).
-   - [TODO] Establish the distinction between possible destination squares, including captures, and squares that are not reachable (AC3.2).
+2. **Implement individual piece movements**
+   - [DONE] Implement movement calculation for Rook, Bishop and Queen, respecting directional movement, board boundaries and piece occupancy (AC3.1, AC3.2, AC3.3).
+   - [DONE] Implement Knight movement, allowing it to jump over other pieces (AC3.1, AC3.2, AC3.4).
+   - [DONE] Implement King movement to adjacent squares (AC3.1, AC3.2).
+   - [DONE] Implement Pawn movement, including its initial two-square advance and diagonal captures (AC3.1, AC3.2, AC3.5).
 
-3. **Implement individual piece movements**
-   - [TODO] Implement Rook movement (AC3.1, AC3.2, AC3.3).
-   - [TODO] Implement Bishop movement (AC3.1, AC3.2, AC3.3).
-   - [TODO] Implement Queen movement (AC3.1, AC3.2, AC3.3).
-   - [TODO] Implement Knight movement, allowing it to jump over other pieces (AC3.1, AC3.2, AC3.4).
-   - [TODO] Implement King movement (AC3.1, AC3.2).
-   - [TODO] Implement Pawn movement, including its initial two-square advance and diagonal captures (AC3.1, AC3.2, AC3.5).
+3. **Review and consolidate shared movement mechanisms**
+   - [TODO] Identify and extract common movement functionality where appropriate, avoiding unnecessary duplication.
 
 
 # 3. Test coverage
@@ -135,11 +133,27 @@
 
 ## Phase 3: Piece movement
 
-### Common movement abstraction (AC3.1)
-- Each of the six concrete piece types can be instantiated with a color.
-- Each concrete piece provides its own implementation of possible movement calculation.
-- Possible movements are calculated using the board and the piece's current position.
-- Calculating possible movements does not modify the board.
+### Common movement behaviour (AC3.1, AC3.2)
+- ~~Each of the six concrete piece types can be instantiated with a color.~~
+- ~~Each concrete piece provides its own implementation of possible movement calculation.~~
+- ~~Possible movements are calculated using the board and the piece's current position.~~
+- ~~Calculating possible movements does not modify the board.~~
+- ~~Movement respects board boundaries and piece occupancy.~~
+- ~~Friendly pieces cannot be captured or moved onto, while opponent pieces can be captured when reachable.~~
+
+### Individual piece movement (AC3.1, AC3.2, AC3.3, AC3.4, AC3.5)
+- ~~Rooks move horizontally and vertically, Bishops diagonally, and Queens in all eight directions.~~
+- ~~Sliding pieces cannot move beyond an occupied square.~~
+- ~~Knights move in all eight L-shaped directions and can jump over other pieces.~~
+- ~~Kings move to adjacent squares in any direction.~~
+- ~~Pawns move forward, can advance two squares from their starting rank, and capture diagonally.~~
+
+### Property-based testing
+- Valid destinations remain within board boundaries.
+- Friendly pieces are never included as possible destinations.
+- Sliding pieces cannot move beyond blockers.
+- Knight movement is independent of intermediate square occupancy.
+- Pawn movement respects direction, starting position and occupancy rules.
 
 ---
 
