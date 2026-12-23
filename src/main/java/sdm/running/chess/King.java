@@ -1,5 +1,6 @@
 package sdm.running.chess;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class King extends Piece {
@@ -10,6 +11,39 @@ public class King extends Piece {
 
     @Override
     public List<String> getPossibleMoves(Board board, String position) {
-        throw new UnsupportedOperationException("Movement calculation not implemented yet");
+
+        int[][] directions = {
+                {-1, 0},
+                {1, 0},
+                {0, -1},
+                {0, 1},
+                {-1, -1},
+                {-1, 1},
+                {1, -1},
+                {1, 1}
+        };
+
+        List<String> possibleMoves = new ArrayList<>();
+        int[] coordinates = board.parseCoordinates(position);
+        int row = coordinates[0];
+        int col = coordinates[1];
+
+        for (int[] direction : directions) {
+            int newRow = row + direction[0];
+            int newCol = col + direction[1];
+
+            if (newRow >= 0 && newRow < board.getRowCount()
+                    && newCol >= 0 && newCol < board.getColumnCount()) {
+
+                String square = board.getSquareName(newRow, newCol);
+                Piece target = board.getPieceAt(square);
+
+                if (target == null || target.getColor() != this.getColor()) {
+                    possibleMoves.add(square);
+                }
+            }
+        }
+
+        return possibleMoves;
     }
 }
