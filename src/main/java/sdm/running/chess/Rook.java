@@ -1,9 +1,6 @@
 package sdm.running.chess;
 
-import java.util.ArrayList;
-import java.util.List;
-
-public class Rook extends Piece {
+public class Rook extends SlidingPiece {
 
     private static final int[][] DIRECTIONS = {
             {-1, 0}, // Up
@@ -13,39 +10,6 @@ public class Rook extends Piece {
     };
 
     public Rook(PieceColor color) {
-        super(PieceType.ROOK, color);
-    }
-
-    @Override
-    public List<String> getPossibleMoves(Board board, String position) {
-
-        List<String> possibleMoves = new ArrayList<>();
-        int[] coordinates = board.parseCoordinates(position);
-        int row = coordinates[0];
-        int col = coordinates[1];
-
-        for (int[] direction : DIRECTIONS) {
-            int newRow = row + direction[0];
-            int newCol = col + direction[1];
-
-            while (isInsideBoard(board, newRow, newCol)) {
-                String square = board.getSquareName(newRow, newCol);
-                Piece target = board.getPieceAt(square);
-
-                if (target == null) {
-                    possibleMoves.add(square);
-                } else {
-                    if (isOpponentPiece(target)) {
-                        possibleMoves.add(square);
-                    }
-                    break;
-                }
-
-                newRow += direction[0];
-                newCol += direction[1];
-            }
-        }
-
-        return possibleMoves;
+        super(PieceType.ROOK, color, DIRECTIONS);
     }
 }

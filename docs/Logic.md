@@ -19,4 +19,4 @@ Refactored directions, shifted from instantiation at every method to static vari
 Refactored Pawn.java, the logic shifted to exiting immediately when the move is out/blocked, instead of wrapping the rest of methods inside if blocks.
 
 26.12.2026 - mattia
-The introduction of a small abstract `SlidingPiece` class is being considered to centralise the movement algorithm shared by Rook, Bishop and Queen. This would reduce code duplication and improve maintainability while preserving the specific movement directions defined by each concrete piece.
+~~Introduced a small abstract `SlidingPiece` class to centralise the movement algorithm shared by Rook, Bishop and Queen. This reduces code duplication and improves maintainability while preserving the specific movement directions defined by each concrete piece. No additional tests were necessary, as the existing unit tests for the three concrete pieces and the property-based movement tests already cover the shared behaviour and continue to pass after the refactoring.~~

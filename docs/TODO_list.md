@@ -32,7 +32,7 @@
 - [TODO] Consider AssertJ for more expressive assertions where appropriate.
 - [TODO] Introduce Mockito where mocking provides a genuine advantage.
 - [TODO] Consider mutation testing (PIT) where appropriate.
-- [DOING] Consider property-based testing (jqwik) where appropriate.
+- [DONE] Consider property-based testing (jqwik) where appropriate.
 - [TODO] Periodically run static analysis and the agentic AI skills for review.
 
 
@@ -66,7 +66,9 @@
    - [DONE] Implement Pawn movement, including its initial two-square advance and diagonal captures (AC3.1, AC3.2, AC3.5).
 
 3. **Review and consolidate shared movement mechanisms**
-   - [TODO] Identify and extract common movement functionality where appropriate, avoiding unnecessary duplication.
+   - [DONE] Extract common board-boundary and piece-colour checks into `Piece`.
+   - [DONE] Introduce `SlidingPiece` to centralise the movement algorithm shared by Rook, Bishop and Queen.
+   - [DONE] Retain piece-specific movement directions in the concrete sliding piece classes.
 
 
 # 3. Test coverage
@@ -152,7 +154,7 @@
 - ~~Valid destinations remain within board boundaries.~~
 - ~~Friendly pieces are never included as possible destinations.~~
 - ~~Sliding pieces cannot move beyond blockers.~~
-- - ~~Piece movement respects the geometry specific to each piece type.~~
+- ~~Piece movement respects the geometry specific to each piece type.~~
 - ~~Knight movement is independent of intermediate square occupancy.~~
 - ~~Pawn movement respects direction, starting position and occupancy rules.~~
 
