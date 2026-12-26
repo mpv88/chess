@@ -5,30 +5,29 @@ import java.util.List;
 
 public class King extends Piece {
 
+    private static final int[][] DIRECTIONS = {
+            {-1, 0},
+            {1, 0},
+            {0, -1},
+            {0, 1},
+            {-1, -1},
+            {-1, 1},
+            {1, -1},
+            {1, 1}
+    };
+
     public King(PieceColor color) {
         super(PieceType.KING, color);
     }
 
     @Override
     public List<String> getPossibleMoves(Board board, String position) {
-
-        int[][] directions = {
-                {-1, 0},
-                {1, 0},
-                {0, -1},
-                {0, 1},
-                {-1, -1},
-                {-1, 1},
-                {1, -1},
-                {1, 1}
-        };
-
         List<String> possibleMoves = new ArrayList<>();
         int[] coordinates = board.parseCoordinates(position);
         int row = coordinates[0];
         int col = coordinates[1];
 
-        for (int[] direction : directions) {
+        for (int[] direction : DIRECTIONS) {
             int newRow = row + direction[0];
             int newCol = col + direction[1];
 

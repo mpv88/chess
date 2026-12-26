@@ -15,34 +15,32 @@ public class Pawn extends Piece {
 
         int row = coordinates[0];
         int col = coordinates[1];
-
         int newRow = row + direction;
 
-        if (newRow >= 0 && newRow < board.getRowCount()) {
+        if (newRow < 0 || newRow >= board.getRowCount()) {
+            return;
+        }
 
-            String square = board.getSquareName(newRow, col);
-            Piece target = board.getPieceAt(square);
+        String square = board.getSquareName(newRow, col);
+        if (board.getPieceAt(square) != null) {
+            return;
+        }
 
-            if (target == null) {
-                possibleMoves.add(square);
+        possibleMoves.add(square);
 
-                int startingRow = getColor() == PieceColor.WHITE
-                        ? board.getRowCount() - 2
-                        : 1;
+        int startingRow = getColor() == PieceColor.WHITE
+                ? board.getRowCount() - 2
+                : 1;
 
-                int twoStepRow = newRow + direction;
+        int twoStepRow = newRow + direction;
 
-                if (row == startingRow
-                        && twoStepRow >= 0
-                        && twoStepRow < board.getRowCount()) {
+        if (row != startingRow || twoStepRow < 0 || twoStepRow >= board.getRowCount()) {
+            return;
+        }
 
-                    String twoStepSquare = board.getSquareName(twoStepRow, col);
-
-                    if (board.getPieceAt(twoStepSquare) == null) {
-                        possibleMoves.add(twoStepSquare);
-                    }
-                }
-            }
+        String twoStepSquare = board.getSquareName(twoStepRow, col);
+        if (board.getPieceAt(twoStepSquare) == null) {
+            possibleMoves.add(twoStepSquare);
         }
     }
 
@@ -53,21 +51,22 @@ public class Pawn extends Piece {
         int newRow = coordinates[0] + direction;
         int col = coordinates[1];
 
-        if (newRow >= 0 && newRow < board.getRowCount()) {
+        if (newRow < 0 || newRow >= board.getRowCount()) {
+            return;
+        }
 
-            int[] diagonalColumns = {col - 1, col + 1};
+        int[] diagonalColumns = {col - 1, col + 1};
 
-            for (int newCol : diagonalColumns) {
+        for (int newCol : diagonalColumns) {
+            if (newCol < 0 || newCol >= board.getColumnCount()) {
+                continue;
+            }
 
-                if (newCol >= 0 && newCol < board.getColumnCount()) {
+            String square = board.getSquareName(newRow, newCol);
+            Piece target = board.getPieceAt(square);
 
-                    String square = board.getSquareName(newRow, newCol);
-                    Piece target = board.getPieceAt(square);
-
-                    if (target != null && target.getColor() != getColor()) {
-                        possibleMoves.add(square);
-                    }
-                }
+            if (target != null && target.getColor() != getColor()) {
+                possibleMoves.add(square);
             }
         }
     }
@@ -76,14 +75,11 @@ public class Pawn extends Piece {
     public List<String> getPossibleMoves(Board board, String position) {
 
         List<String> possibleMoves = new ArrayList<>();
-
         int[] coordinates = board.parseCoordinates(position);
-
         int direction = getColor() == PieceColor.WHITE ? -1 : 1;
 
         addForwardMoves(board, coordinates, direction, possibleMoves);
         addDiagonalCaptures(board, coordinates, direction, possibleMoves);
-
         return possibleMoves;
     }
 }

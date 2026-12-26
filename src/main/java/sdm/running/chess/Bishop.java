@@ -5,26 +5,25 @@ import java.util.List;
 
 public class Bishop extends Piece {
 
+    private static final int[][] DIRECTIONS = {
+            {-1, -1}, // Up-Left
+            {-1, 1},  // Up-Right
+            {1, -1},  // Down-Left
+            {1, 1}    // Down-Right
+    };
+
     public Bishop(PieceColor color) {
         super(PieceType.BISHOP, color);
     }
 
     @Override
     public List<String> getPossibleMoves(Board board, String position) {
-
-        int[][] directions = {
-                {-1, -1}, // Up-Left
-                {-1, 1},  // Up-Right
-                {1, -1},  // Down-Left
-                {1, 1}    // Down-Right
-        };
-
         List<String> possibleMoves = new ArrayList<>();
         int[] coordinates = board.parseCoordinates(position);
         int row = coordinates[0];
         int col = coordinates[1];
 
-        for (int[] direction : directions) {
+        for (int[] direction : DIRECTIONS) {
             int newRow = row + direction[0];
             int newCol = col + direction[1];
 
