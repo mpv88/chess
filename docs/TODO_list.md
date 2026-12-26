@@ -148,12 +148,12 @@
 - ~~Kings move to adjacent squares in any direction.~~
 - ~~Pawns move forward, can advance two squares from their starting rank, and capture diagonally.~~
 
-### Property-based testing
+### Property-based testing (AC3.1, AC3.2, AC3.3, AC3.4, AC3.5)
 - Valid destinations remain within board boundaries.
 - Friendly pieces are never included as possible destinations.
 - Sliding pieces cannot move beyond blockers.
-- Knight movement is independent of intermediate square occupancy.
-- Pawn movement respects direction, starting position and occupancy rules.
+- ~~Knight movement is independent of intermediate square occupancy.~~
+- ~~Pawn movement respects direction, starting position and occupancy rules.~~
 
 ---
 
