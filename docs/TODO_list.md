@@ -149,11 +149,10 @@
 - ~~Pawns move forward, can advance two squares from their starting rank, and capture diagonally.~~
 
 ### Property-based testing
-- Valid destinations remain within board boundaries.
-- Friendly pieces are never included as possible destinations.
-- Sliding pieces cannot move beyond blockers.
-- Knight movement is independent of intermediate square occupancy.
-- Pawn movement respects direction, starting position and occupancy rules.
+- ~~Valid destinations remain within board boundaries.~~
+- ~~Friendly pieces are never included as possible destinations.~~
+- ~~Sliding pieces cannot move beyond blockers.~~
+- ~~Piece movement respects the geometry specific to each piece type.~~
 
 ---
 

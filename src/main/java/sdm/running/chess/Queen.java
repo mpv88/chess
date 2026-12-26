@@ -31,16 +31,14 @@ public class Queen extends Piece {
             int newRow = row + direction[0];
             int newCol = col + direction[1];
 
-            while (newRow >= 0 && newRow < board.getRowCount()
-                    && newCol >= 0 && newCol < board.getColumnCount()) {
-
+            while (isInsideBoard(board, newRow, newCol)) {
                 String square = board.getSquareName(newRow, newCol);
                 Piece target = board.getPieceAt(square);
 
                 if (target == null) {
                     possibleMoves.add(square);
                 } else {
-                    if (target.getColor() != this.getColor()) {
+                    if (isOpponentPiece(target)) {
                         possibleMoves.add(square);
                     }
                     break;

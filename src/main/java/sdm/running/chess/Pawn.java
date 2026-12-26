@@ -17,7 +17,7 @@ public class Pawn extends Piece {
         int col = coordinates[1];
         int newRow = row + direction;
 
-        if (newRow < 0 || newRow >= board.getRowCount()) {
+        if (!isInsideBoard(board, newRow, col)) {
             return;
         }
 
@@ -34,7 +34,7 @@ public class Pawn extends Piece {
 
         int twoStepRow = newRow + direction;
 
-        if (row != startingRow || twoStepRow < 0 || twoStepRow >= board.getRowCount()) {
+        if (row != startingRow || !isInsideBoard(board, twoStepRow, col)) {
             return;
         }
 
@@ -51,21 +51,21 @@ public class Pawn extends Piece {
         int newRow = coordinates[0] + direction;
         int col = coordinates[1];
 
-        if (newRow < 0 || newRow >= board.getRowCount()) {
+        if (!isInsideBoard(board, newRow, col)) {
             return;
         }
 
         int[] diagonalColumns = {col - 1, col + 1};
 
         for (int newCol : diagonalColumns) {
-            if (newCol < 0 || newCol >= board.getColumnCount()) {
+            if (!isInsideBoard(board, newRow, newCol)) {
                 continue;
             }
 
             String square = board.getSquareName(newRow, newCol);
             Piece target = board.getPieceAt(square);
 
-            if (target != null && target.getColor() != getColor()) {
+            if (isOpponentPiece(target)) {
                 possibleMoves.add(square);
             }
         }

@@ -29,5 +29,18 @@ public abstract class Piece {
         return color == PieceColor.WHITE ? symbol : symbol.toLowerCase();
     }
 
+    protected boolean isInsideBoard(Board board, int row, int col) {
+        return row >= 0 && row < board.getRowCount()
+                && col >= 0 && col < board.getColumnCount();
+    }
+
+    protected boolean isFriendlyPiece(Piece piece) {
+        return piece != null && piece.getColor() == getColor();
+    }
+
+    protected boolean isOpponentPiece(Piece piece) {
+        return piece != null && piece.getColor() != getColor();
+    }
+
     public abstract List<String> getPossibleMoves(Board board, String position);
 }

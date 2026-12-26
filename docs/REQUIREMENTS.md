@@ -23,11 +23,11 @@ The application must represent all six chess piece types and correctly initializ
 ## 3. Piece Movement
 Each piece must follow its corresponding movement rules, including captures and restrictions imposed by other pieces.
 
-- [DOING] AC3.1: Each piece follows its respective movement rules.
-- [DOING] AC3.2: Movement respects board boundaries and the presence of friendly and opponent pieces.
-- [DOING] AC3.3: Sliding pieces (Rook, Bishop and Queen) cannot jump over other pieces.
-- [DOING] AC3.4: Knights can jump over other pieces.
-- [DOING] AC3.5: Pawns support their initial two-square advance, diagonal captures and promotion upon reaching the opposite end of the board.
+- [DONE] AC3.1: Each piece follows its respective movement rules.
+- [DONE] AC3.2: Movement respects board boundaries and the presence of friendly and opponent pieces.
+- [DONE] AC3.3: Sliding pieces (Rook, Bishop and Queen) cannot jump over other pieces.
+- [DONE] AC3.4: Knights can jump over other pieces.
+- [DONE] AC3.5: Pawns support their initial two-square advance, diagonal captures and promotion upon reaching the opposite end of the board.
 
 ## 4. Legal Moves and Chess Rules
 The application must enforce the rules of chess and prevent illegal moves.

@@ -27,15 +27,14 @@ public class Knight extends Piece {
             int newRow = row + direction[0];
             int newCol = col + direction[1];
 
-            if (newRow < 0 || newRow >= board.getRowCount()
-                    || newCol < 0 || newCol >= board.getColumnCount()) {
+            if (!isInsideBoard(board, newRow, newCol)) {
                 continue;
             }
 
             String square = board.getSquareName(newRow, newCol);
             Piece target = board.getPieceAt(square);
 
-            if (target == null || target.getColor() != this.getColor()) {
+            if (!isFriendlyPiece(target)) {
                 possibleMoves.add(square);
             }
         }
