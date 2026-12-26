@@ -24,7 +24,7 @@
 - [DONE] Make CI fail if compilation or tests fail.
 - [DONE] Cache Gradle dependencies to speed up workflow runs.
 - [DONE] Enable Gradle configuration cache.
-- [DOING] Review CI results before merging branches.
+- [DONE] Review CI results before merging branches.
 
 ## 1.3 Testing framework
 - [DONE] Add JUnit as the testing framework.
@@ -52,9 +52,6 @@
 - [DONE] Initialize a new game with all 32 pieces in their standard starting positions (AC2.3, AC2.4).
 
 ## Phase 3: Piece movement
-
-### Phase 3 — Piece Movement
-
 1. **Establish the common movement abstraction**
    - [DONE] Refactor `Piece` into an abstract class and introduce the six concrete piece classes (AC3.1).
    - [DONE] Define the common interface for calculating possible movements, receiving the `Board` and the piece's current position as arguments (AC3.1).
@@ -70,6 +67,13 @@
    - [DONE] Introduce `SlidingPiece` to centralise the movement algorithm shared by Rook, Bishop and Queen.
    - [DONE] Retain piece-specific movement directions in the concrete sliding piece classes.
 
+## Phase 4: Legal moves and chess rules
+   - [DOING] Introduce a `Move` representation for requested moves, including promotion choices where applicable, and establish separate validation and execution steps so that only validated moves modify the actual game state (AC4.1–AC4.6).
+   - [DOING] Implement move validation, ensuring that moves originate from the player's own pieces, follow the respective piece movement rules and cannot capture friendly pieces (AC3.1, AC4.1).
+   - [DOING] Implement attack detection and King-safety validation, using Board copying to evaluate hypothetical moves without modifying the actual game state, and ensuring that moves resolve an existing check (AC4.2, AC4.3).
+   - [TODO] Implement Pawn promotion, allowing the player to select a Queen, Rook, Bishop or Knight (AC4.4).
+   - [TODO] Implement castling, enforcing its movement conditions and King-safety restrictions (AC4.5).
+   - [TODO] Implement en passant captures, enforcing the conditions under which they are permitted (AC4.6).
 
 # 3. Test coverage
 
@@ -80,19 +84,19 @@
 - ~~Each row contains exactly 8 columns.~~
 
 ### Coordinate system (AC1.2, AC1.3)
-- ~~Coordinate "A7" corresponds to matrix indices [1, 0].~~
-- ~~Coordinate "B8" corresponds to matrix indices [0, 1].~~
-- ~~Coordinate "D3" corresponds to matrix indices [5, 3].~~
-- ~~Coordinate "E6" corresponds to matrix indices [2, 4].~~
-- ~~Coordinate "C1" corresponds to matrix indices [7, 2].~~
-- ~~Coordinate "G7" corresponds to matrix indices [1, 6].~~
-- ~~Invalid coordinate "I8" is rejected with an error.~~
-- ~~Invalid coordinate "A9" is rejected with an error.~~
+- ~~Coordinate "a7" corresponds to matrix indices [1, 0].~~
+- ~~Coordinate "b8" corresponds to matrix indices [0, 1].~~
+- ~~Coordinate "d3" corresponds to matrix indices [5, 3].~~
+- ~~Coordinate "e6" corresponds to matrix indices [2, 4].~~
+- ~~Coordinate "c1" corresponds to matrix indices [7, 2].~~
+- ~~Coordinate "g7" corresponds to matrix indices [1, 6].~~
+- ~~Invalid coordinate "i8" is rejected with an error.~~
+- ~~Invalid coordinate "a9" is rejected with an error.~~
 
 ### Board display (AC1.4, AC1.5, AC2.2)
 - ~~An empty board can be displayed with all eight ranks and files correctly labelled.~~
 - ~~All empty squares are represented by dots.~~
-- ~~An occupied square displays the symbol of the piece it contains (e.g. E6).~~
+- ~~An occupied square displays the symbol of the piece it contains (e.g. e6).~~
 - ~~White and black pieces are displayed using uppercase and lowercase symbols, respectively.~~
 
 ### Property-based testing (AC1.2, AC1.3)
@@ -137,7 +141,7 @@
 
 ### Common movement behaviour (AC3.1, AC3.2)
 - ~~Each of the six concrete piece types can be instantiated with a color.~~
-- ~~Each concrete piece provides its own implementation of possible movement calculation.~~
+- ~~Each concrete piece provides possible movement calculation according to its movement rules.~~
 - ~~Possible movements are calculated using the board and the piece's current position.~~
 - ~~Calculating possible movements does not modify the board.~~
 - ~~Movement respects board boundaries and piece occupancy.~~
@@ -157,6 +161,23 @@
 - ~~Piece movement respects the geometry specific to each piece type.~~
 - ~~Knight movement is independent of intermediate square occupancy.~~
 - ~~Pawn movement respects direction, starting position and occupancy rules.~~
+
+## Phase 4: Legal moves and chess rules 
+
+### Move validation and King safety (AC4.1, AC4.2, AC4.3)
+- Move validation, including piece ownership and restrictions on capturing friendly pieces.
+- King safety, including attacked squares and moves that would leave the King in check.
+- Resolution of check through King movement, capture of the attacking piece or blocking its attack.
+
+### Move-state integrity and validation robustness (AC4.1, AC4.2, AC4.3)
+- Preservation of the original game state when a move is rejected or evaluated hypothetically.
+- General legal-move invariants, including King safety and consistency of the resulting board state.
+- Move-validation and King-safety logic assessed through mutation testing.
+
+### Special chess moves (AC4.4, AC4.5, AC4.6)
+- Pawn promotion and the available promotion choices.
+- Castling eligibility, restrictions and resulting board positions.
+- En passant eligibility, restrictions and resulting board positions.
 
 ---
 

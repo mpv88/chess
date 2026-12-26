@@ -6,7 +6,7 @@
 The application must provide an 8×8 chessboard supporting standard chess notation and basic board operations.
 
 - [DONE] AC1.1: The board is represented as an 8×8 matrix.
-- [DONE] AC1.2: Squares can be identified using standard chess notation (e.g. A8, E4), correctly converted into matrix indices.
+- [DONE] AC1.2: Squares can be identified using standard chess notation (e.g. a8, e4), correctly converted into matrix indices.
 - [DONE] AC1.3: Invalid coordinates are rejected.
 - [DONE] AC1.4: The board can be displayed in a readable layout with rank and file labels.
 - [DONE] AC1.5: Empty and occupied squares are visually distinguishable.
@@ -27,23 +27,25 @@ Each piece must follow its corresponding movement rules, including captures and 
 - [DONE] AC3.2: Movement respects board boundaries and the presence of friendly and opponent pieces.
 - [DONE] AC3.3: Sliding pieces (Rook, Bishop and Queen) cannot jump over other pieces.
 - [DONE] AC3.4: Knights can jump over other pieces.
-- [DONE] AC3.5: Pawns support their initial two-square advance, diagonal captures and promotion upon reaching the opposite end of the board.
+- [DONE] AC3.5: Pawns support their initial two-square advance and diagonal captures.
 
 ## 4. Legal Moves and Chess Rules
-The application must enforce the rules of chess and prevent illegal moves.
+The application must validate requested moves against the rules of chess, preventing illegal moves and ensuring that the player's King remains safe.
 
-- [PLANNED] AC4.1: Players cannot move their own pieces outside their turn or capture their own pieces.
-- [PLANNED] AC4.2: Players cannot make moves that leave their own King in check.
-- [PLANNED] AC4.3: When a King is in check, the player must resolve the check before making any other move. This can be achieved by moving the King, capturing the attacking piece or blocking its attack, where possible.
-- [PLANNED] AC4.4: The application correctly supports special chess rules, including castling and en passant.
+- [PLANNED] AC4.1: A requested move must originate from a piece belonging to the player making the move, and cannot capture a piece of the same colour.
+- [PLANNED] AC4.2: Players cannot make moves that leave their own King in check, including moving the King onto an attacked square.
+- [PLANNED] AC4.3: When a King is in check, any legal move must resolve the check.
+- [PLANNED] AC4.4: Pawns reaching the opposite end of the board must be promoted to a piece selected by the player (Queen, Rook, Bishop or Knight).
+- [PLANNED] AC4.5: The application correctly supports castling, enforcing all its movement and King-safety restrictions.
+- [PLANNED] AC4.6: The application correctly supports en passant captures, enforcing the conditions under which they are permitted.
 
-## 5. Game Progression and Termination
-The application must manage the progression of a chess match and correctly identify its possible outcomes.
+## 5. Game Progression and Outcome
+The application must manage the progression of a chess game, enforcing turn order and correctly identifying its possible outcomes.
 
-- [PLANNED] AC5.1: White moves first, and players alternate turns.
-- [PLANNED] AC5.2: The application recognizes check and checkmate.
-- [PLANNED] AC5.3: The game ends when a player is checkmated, declaring the opponent the winner.
-- [PLANNED] AC5.4: The application recognizes stalemate and other draw conditions according to the rules of chess.
+- [PLANNED] AC5.1: Players must alternate turns, and a turn changes only after a successful move.
+- [PLANNED] AC5.2: The application recognizes when a King is in check and detects checkmate when the player is in check and has no legal moves available.
+- [PLANNED] AC5.3: The game ends after checkmate, and the application declares the winning player.
+- [PLANNED] AC5.4: The application recognizes stalemate and other applicable draw conditions.
 
 ## 6. Future Extensions
 The following are possible ideas for future development, not commitments. Their implementation will depend on the time available and the priorities established during development.
@@ -59,6 +61,6 @@ The following are possible ideas for future development, not commitments. Their 
 
 ## Development Notes
 - Requirement and acceptance criterion identifiers should remain stable whenever possible, allowing them to be referenced in GitHub Issues, tests and Pull Requests.
-- `[DONE]`, `[IN PROGRESS]` and `[PLANNED]` indicate implementation status.
+- `[DONE]`, `[DOING]` and `[PLANNED]` indicate implementation status.
 - Acceptance criteria describe expected application behaviour; detailed unit and integration tests should be defined separately.
 - New requirements and extensions can be proposed and incorporated as the project evolves.
