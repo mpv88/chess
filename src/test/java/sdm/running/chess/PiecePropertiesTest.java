@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 class PiecePropertiesTest {
 
@@ -140,6 +142,147 @@ class PiecePropertiesTest {
                         .noneMatch(squaresBeyondBlocker::contains),
                 "Sliding pieces must not move beyond an occupied square"
         );
+    }
+
+    @Property
+    void knightMovementIsIndependentOfIntermediateSquareOccupancy(
+            @ForAll PieceColor color,
+            @ForAll("rows") int row,
+            @ForAll("columns") int col,
+            @ForAll("occupiedSquares") Map<Integer, PieceColor> occupiedSquares) {
+
+        Board emptyBoard = new Board();
+        Board clutteredBoard = new Board();
+
+        Piece knight = new Knight(color);
+        String position = emptyBoard.getSquareName(row, col);
+
+        Set<String> expectedMoves = new HashSet<>(
+                knight.getPossibleMoves(emptyBoard, position)
+        );
+
+        // Always surround the knight with adjacent pawns so every jump is tested
+        for (int dr = -1; dr <= 1; dr++) {
+            for (int dc = -1; dc <= 1; dc++) {
+                if (dr == 0 && dc == 0) {
+                    continue;
+                }
+
+                int adjacentRow = row + dr;
+                int adjacentCol = col + dc;
+
+                if (adjacentRow >= 0 && adjacentRow < clutteredBoard.getRowCount()
+                        && adjacentCol >= 0 && adjacentCol < clutteredBoard.getColumnCount()) {
+                    String adjacentSquare = clutteredBoard.getSquareName(adjacentRow, adjacentCol);
+                    clutteredBoard.placePiece(new Pawn(color), adjacentSquare);
+                }
+            }
+        }
+
+        int startingIndex = row * emptyBoard.getColumnCount() + col;
+
+        // Place additional random pieces on non-starting, non-destination, unoccupied squares
+        for (Map.Entry<Integer, PieceColor> entry : occupiedSquares.entrySet()) {
+            int squareIndex = entry.getKey();
+
+            if (squareIndex == startingIndex) {
+                continue;
+            }
+
+            int occupiedRow = squareIndex / clutteredBoard.getColumnCount();
+            int occupiedCol = squareIndex % clutteredBoard.getColumnCount();
+            String occupiedSquare = clutteredBoard.getSquareName(occupiedRow, occupiedCol);
+
+            if (!expectedMoves.contains(occupiedSquare) && !clutteredBoard.isOccupied(occupiedSquare)) {
+                clutteredBoard.placePiece(new Pawn(entry.getValue()), occupiedSquare);
+            }
+        }
+
+        Set<String> actualMoves = new HashSet<>(
+                knight.getPossibleMoves(clutteredBoard, position)
+        );
+
+        Assertions.assertEquals(
+                expectedMoves,
+                actualMoves,
+                "Knight movement must not be affected by intermediate square occupancy"
+        );
+    }
+
+    @Property
+    void pawnMovementRespectsDirectionStartingPositionAndOccupancy(
+            @ForAll PieceColor color,
+            @ForAll("rows") int row,
+            @ForAll("columns") int col,
+            @ForAll("occupiedSquares") Map<Integer, PieceColor> occupiedSquares) {
+
+        Board board = new Board();
+        Piece pawn = new Pawn(color);
+        String position = board.getSquareName(row, col);
+
+        int startingIndex = row * board.getColumnCount() + col;
+
+        // Populate board with random pieces on non-starting squares
+        for (Map.Entry<Integer, PieceColor> entry : occupiedSquares.entrySet()) {
+            int squareIndex = entry.getKey();
+
+            if (squareIndex == startingIndex) {
+                continue;
+            }
+
+            int occupiedRow = squareIndex / board.getColumnCount();
+            int occupiedCol = squareIndex % board.getColumnCount();
+            String occupiedSquare = board.getSquareName(occupiedRow, occupiedCol);
+
+            if (!board.isOccupied(occupiedSquare)) {
+                board.placePiece(new Pawn(entry.getValue()), occupiedSquare);
+            }
+        }
+
+        int direction = color == PieceColor.WHITE ? -1 : 1;
+        int startingRow = color == PieceColor.WHITE ? board.getRowCount() - 2 : 1;
+
+        List<String> moves = pawn.getPossibleMoves(board, position);
+
+        for (String destination : moves) {
+            int[] dest = board.parseCoordinates(destination);
+            int rowDiff = dest[0] - row;
+            int colDiff = Math.abs(dest[1] - col);
+            Piece target = board.getPieceAt(destination);
+
+            if (colDiff == 0) {
+                // Forward move: must go in the pawn's direction and land on an empty square
+                boolean isSingleStep = rowDiff == direction;
+                boolean isDoubleStep = rowDiff == 2 * direction && row == startingRow;
+
+                Assertions.assertTrue(
+                        isSingleStep || isDoubleStep,
+                        "Pawn forward move must be 1 step, or 2 steps from its starting rank"
+                );
+                Assertions.assertNull(
+                        target,
+                        "Pawn cannot move forward onto an occupied square"
+                );
+
+                if (isDoubleStep) {
+                    String intermediateSquare = board.getSquareName(row + direction, col);
+                    Assertions.assertFalse(
+                            board.isOccupied(intermediateSquare),
+                            "Pawn cannot jump over a piece during its two-square advance"
+                    );
+                }
+            } else {
+                // Diagonal move: must be 1 step diagonally forward onto an opponent piece
+                Assertions.assertTrue(
+                        rowDiff == direction && colDiff == 1,
+                        "Pawn diagonal move must be exactly 1 square forward-diagonally"
+                );
+                Assertions.assertTrue(
+                        target != null && target.getColor() != color,
+                        "Pawn can only move diagonally to capture an opponent piece"
+                );
+            }
+        }
     }
 
     @Property
