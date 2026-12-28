@@ -165,9 +165,9 @@
 ## Phase 4: Legal moves and chess rules 
 
 ### Move validation and King safety (AC4.1, AC4.2, AC4.3)
-- Move validation, including piece ownership and restrictions on capturing friendly pieces.
-- King safety, including attacked squares and moves that would leave the King in check.
-- Resolution of check through King movement, capture of the attacking piece or blocking its attack.
+- ~~Move validation, including piece ownership and restrictions on capturing friendly pieces.~~
+- ~~King safety, including attacked squares and moves that would leave the King in check.~~
+- ~~Resolution of check through King movement, capture of the attacking piece or blocking its attack.~~
 
 ### Move-state integrity and validation robustness (AC4.1, AC4.2, AC4.3)
 - Preservation of the original game state when a move is rejected or evaluated hypothetically.

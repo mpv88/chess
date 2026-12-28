@@ -7,6 +7,10 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class GameTest {
 
@@ -207,5 +211,227 @@ public class GameTest {
         Piece piece = game.getBoard().getPieceAt(notation);
 
         assertEquals(PieceType.PAWN, piece.getType());
+    }
+
+    @Test
+    void shouldStartWithWhiteTurn() {
+        Game game = new Game();
+
+        assertEquals(PieceColor.WHITE, game.getCurrentTurn());
+    }
+
+    @Test
+    void shouldRejectMovingOpponentPiece() {
+        Game game = new Game();
+
+        assertThrows(IllegalArgumentException.class, () -> game.move("e7", "e5"));
+    }
+
+    @Test
+    void shouldRejectMovingFromEmptySquare() {
+        Game game = new Game();
+
+        assertThrows(IllegalArgumentException.class, () -> game.move("e4", "e5"));
+    }
+
+    @Test
+    void shouldRejectCapturingFriendlyPiece() {
+        Game game = new Game();
+
+        assertThrows(IllegalArgumentException.class, () -> game.move("e1", "e2"));
+    }
+
+    @Test
+    void shouldSwitchTurnToBlackAfterValidWhiteMove() {
+        Game game = new Game();
+
+        game.move("e2", "e4");
+
+        assertEquals(PieceColor.BLACK, game.getCurrentTurn());
+        assertNull(game.getBoard().getPieceAt("e2"));
+        assertNotNull(game.getBoard().getPieceAt("e4"));
+    }
+
+    @Test
+    void shouldAllowBlackToMoveAfterWhiteTurn() {
+        Game game = new Game();
+
+        game.move("e2", "e4");
+        game.move("e7", "e5");
+
+        assertEquals(PieceColor.WHITE, game.getCurrentTurn());
+        assertNull(game.getBoard().getPieceAt("e7"));
+        assertNotNull(game.getBoard().getPieceAt("e5"));
+    }
+
+    @Test
+    void shouldRejectBlackMovingWhitePiece() {
+        Game game = new Game();
+        game.move("e2", "e4");
+
+        assertThrows(IllegalArgumentException.class, () -> game.move("d2", "d4"));
+        assertEquals(PieceColor.BLACK, game.getCurrentTurn());
+        assertNotNull(game.getBoard().getPieceAt("d2"));
+        assertNull(game.getBoard().getPieceAt("d4"));
+    }
+
+    @Test
+    void shouldKeepBoardAndTurnUnchangedAfterCapturingFriendlyPiece() {
+        Game game = new Game();
+
+        assertThrows(IllegalArgumentException.class, () -> game.move("e1", "e2"));
+        assertEquals(PieceColor.WHITE, game.getCurrentTurn());
+        assertEquals(PieceType.KING, game.getBoard().getPieceAt("e1").getType());
+        assertEquals(PieceType.PAWN, game.getBoard().getPieceAt("e2").getType());
+    }
+
+    @Test
+    void shouldAllowCapturingOpponentPiece() {
+        Game game = new Game();
+        game.move("e2", "e4");
+        game.move("d7", "d5");
+
+        game.move("e4", "d5");
+
+        assertEquals(PieceColor.BLACK, game.getCurrentTurn());
+        assertNull(game.getBoard().getPieceAt("e4"));
+        assertEquals(PieceColor.WHITE, game.getBoard().getPieceAt("d5").getColor());
+        assertEquals(PieceType.PAWN, game.getBoard().getPieceAt("d5").getType());
+    }
+
+    @Test
+    void shouldNotBeInCheckAtStartOfGame() {
+        Game game = new Game();
+
+        assertFalse(game.isKingInCheck(PieceColor.WHITE));
+        assertFalse(game.isKingInCheck(PieceColor.BLACK));
+    }
+
+    @Test
+    void shouldDetectSquaresUnderAttackCorrectly() {
+        Game game = new Game();
+
+        // White pawns on c2, d2, e2, f2, g2 attack diagonally onto rank 3
+        assertTrue(game.isSquareUnderAttack("d3", PieceColor.WHITE));
+        assertTrue(game.isSquareUnderAttack("e3", PieceColor.WHITE));
+        assertTrue(game.isSquareUnderAttack("f3", PieceColor.WHITE));
+
+        // No White piece attacks rank 4 from the starting position
+        assertFalse(game.isSquareUnderAttack("e4", PieceColor.WHITE));
+
+        // Black knight on b8 attacks a6 and c6
+        assertTrue(game.isSquareUnderAttack("a6", PieceColor.BLACK));
+        assertTrue(game.isSquareUnderAttack("c6", PieceColor.BLACK));
+    }
+
+    @Test
+    void shouldDetectWhenKingIsInCheck() {
+        Game game = new Game();
+
+        game.move("f2", "f3");
+        game.move("e7", "e5");
+        game.move("g2", "g4");
+        game.move("d8", "h4");
+
+        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+        assertFalse(game.isKingInCheck(PieceColor.BLACK));
+    }
+
+    @Test
+    void shouldRejectMoveThatLeavesKingInCheck() {
+        Game game = new Game();
+
+        // Set up a pin: Black bishop on b4 pins White knight on c3 to King on e1
+        game.move("d2", "d3");
+        game.move("e7", "e5");
+        game.move("b1", "c3");
+        game.move("f8", "b4");
+
+        assertFalse(game.isKingInCheck(PieceColor.WHITE));
+
+        // Moving the pinned knight would expose the King to the bishop
+        assertThrows(IllegalArgumentException.class, () -> game.move("c3", "d5"));
+        assertEquals(PieceColor.WHITE, game.getCurrentTurn());
+        assertNotNull(game.getBoard().getPieceAt("c3"));
+        assertNull(game.getBoard().getPieceAt("d5"));
+    }
+
+    @Test
+    void shouldAllowResolvingCheckByMovingKing() {
+        Game game = new Game();
+
+        game.move("e2", "e4");
+        game.move("e7", "e5");
+        game.move("f2", "f4");
+        game.move("d8", "h4");
+
+        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+
+        // King steps off the h4–e1 diagonal to a safe square
+        game.move("e1", "e2");
+
+        assertFalse(game.isKingInCheck(PieceColor.WHITE));
+        assertEquals(PieceColor.BLACK, game.getCurrentTurn());
+        assertNull(game.getBoard().getPieceAt("e1"));
+        assertEquals(PieceType.KING, game.getBoard().getPieceAt("e2").getType());
+    }
+
+    @Test
+    void shouldAllowResolvingCheckByBlockingAttack() {
+        Game game = new Game();
+
+        game.move("e2", "e4");
+        game.move("e7", "e5");
+        game.move("f2", "f4");
+        game.move("d8", "h4");
+
+        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+
+        // Pawn on g2 moves to g3 to block the queen's attack
+        game.move("g2", "g3");
+
+        assertFalse(game.isKingInCheck(PieceColor.WHITE));
+        assertEquals(PieceColor.BLACK, game.getCurrentTurn());
+        assertEquals(PieceType.PAWN, game.getBoard().getPieceAt("g3").getType());
+    }
+
+    @Test
+    void shouldAllowResolvingCheckByCapturingAttackingPiece() {
+        Game game = new Game();
+
+        game.move("e2", "e4");
+        game.move("e7", "e5");
+        game.move("f1", "c4");
+        game.move("d7", "d6");
+        game.move("c4", "f7");
+
+        assertTrue(game.isKingInCheck(PieceColor.BLACK));
+
+        // Black King captures the undefended checking bishop
+        game.move("e8", "f7");
+
+        assertFalse(game.isKingInCheck(PieceColor.BLACK));
+        assertEquals(PieceColor.WHITE, game.getCurrentTurn());
+        assertEquals(PieceColor.BLACK, game.getBoard().getPieceAt("f7").getColor());
+        assertEquals(PieceType.KING, game.getBoard().getPieceAt("f7").getType());
+    }
+
+    @Test
+    void shouldRejectMoveThatDoesNotResolveCheck() {
+        Game game = new Game();
+
+        game.move("e2", "e4");
+        game.move("e7", "e5");
+        game.move("f2", "f4");
+        game.move("d8", "h4");
+
+        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+
+        // Unrelated pawn move leaves the King in check
+        assertThrows(IllegalArgumentException.class, () -> game.move("a2", "a3"));
+        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+        assertEquals(PieceColor.WHITE, game.getCurrentTurn());
+        assertNotNull(game.getBoard().getPieceAt("a2"));
+        assertNull(game.getBoard().getPieceAt("a3"));
     }
 }

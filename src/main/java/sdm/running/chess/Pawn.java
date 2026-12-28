@@ -82,4 +82,16 @@ public class Pawn extends Piece {
         addDiagonalCaptures(board, coordinates, direction, possibleMoves);
         return possibleMoves;
     }
+
+    @Override
+    public boolean canAttack(Board board, String from, String targetSquare) {
+        int[] fromCoords = board.parseCoordinates(from);
+        int[] targetCoords = board.parseCoordinates(targetSquare);
+
+        int direction = (getColor() == PieceColor.WHITE) ? -1 : 1;
+        int rowDiff = targetCoords[0] - fromCoords[0];
+        int colDiff = Math.abs(targetCoords[1] - fromCoords[1]);
+
+        return rowDiff == direction && colDiff == 1;
+    }
 }
