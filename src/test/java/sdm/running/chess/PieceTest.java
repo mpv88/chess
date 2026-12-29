@@ -8,40 +8,55 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 class PieceTest {
 
-    static Stream<org.junit.jupiter.params.provider.Arguments> providePieces() {
+    private record PieceTestCase(
+            Function<PieceColor, Piece> factory,
+            PieceType expectedType,
+            PieceColor color,
+            String expectedSymbol) {
+    }
+
+    static Stream<PieceTestCase> providePieces() {
         return Stream.of(
-                arguments((Function<PieceColor, Piece>) Rook::new, PieceType.ROOK, PieceColor.WHITE, "R"),
-                arguments((Function<PieceColor, Piece>) Rook::new, PieceType.ROOK, PieceColor.BLACK, "r"),
-                arguments((Function<PieceColor, Piece>) Knight::new, PieceType.KNIGHT, PieceColor.WHITE, "N"),
-                arguments((Function<PieceColor, Piece>) Knight::new, PieceType.KNIGHT, PieceColor.BLACK, "n"),
-                arguments((Function<PieceColor, Piece>) Bishop::new, PieceType.BISHOP, PieceColor.WHITE, "B"),
-                arguments((Function<PieceColor, Piece>) Bishop::new, PieceType.BISHOP, PieceColor.BLACK, "b"),
-                arguments((Function<PieceColor, Piece>) Queen::new, PieceType.QUEEN, PieceColor.WHITE, "Q"),
-                arguments((Function<PieceColor, Piece>) Queen::new, PieceType.QUEEN, PieceColor.BLACK, "q"),
-                arguments((Function<PieceColor, Piece>) King::new, PieceType.KING, PieceColor.WHITE, "K"),
-                arguments((Function<PieceColor, Piece>) King::new, PieceType.KING, PieceColor.BLACK, "k"),
-                arguments((Function<PieceColor, Piece>) Pawn::new, PieceType.PAWN, PieceColor.WHITE, "P"),
-                arguments((Function<PieceColor, Piece>) Pawn::new, PieceType.PAWN, PieceColor.BLACK, "p")
+                new PieceTestCase(Rook::new, PieceType.ROOK, PieceColor.WHITE, "R"),
+                new PieceTestCase(Rook::new, PieceType.ROOK, PieceColor.BLACK, "r"),
+                new PieceTestCase(Knight::new, PieceType.KNIGHT, PieceColor.WHITE, "N"),
+                new PieceTestCase(Knight::new, PieceType.KNIGHT, PieceColor.BLACK, "n"),
+                new PieceTestCase(Bishop::new, PieceType.BISHOP, PieceColor.WHITE, "B"),
+                new PieceTestCase(Bishop::new, PieceType.BISHOP, PieceColor.BLACK, "b"),
+                new PieceTestCase(Queen::new, PieceType.QUEEN, PieceColor.WHITE, "Q"),
+                new PieceTestCase(Queen::new, PieceType.QUEEN, PieceColor.BLACK, "q"),
+                new PieceTestCase(King::new, PieceType.KING, PieceColor.WHITE, "K"),
+                new PieceTestCase(King::new, PieceType.KING, PieceColor.BLACK, "k"),
+                new PieceTestCase(Pawn::new, PieceType.PAWN, PieceColor.WHITE, "P"),
+                new PieceTestCase(Pawn::new, PieceType.PAWN, PieceColor.BLACK, "p")
         );
     }
 
     @ParameterizedTest
     @MethodSource("providePieces")
-    void shouldCreatePieceWithCorrectTypeColorAndSymbol(
-            Function<PieceColor, Piece> factory,
-            PieceType expectedType,
-            PieceColor color,
-            String expectedSymbol) {
+    void shouldCreatePieceWithCorrectType(PieceTestCase testCase) {
+        Piece piece = testCase.factory().apply(testCase.color());
 
-        Piece piece = factory.apply(color);
+        assertEquals(testCase.expectedType(), piece.getType());
+    }
 
-        assertEquals(expectedType, piece.getType());
-        assertEquals(color, piece.getColor());
-        assertEquals(expectedSymbol, piece.getSymbol());
+    @ParameterizedTest
+    @MethodSource("providePieces")
+    void shouldCreatePieceWithCorrectColor(PieceTestCase testCase) {
+        Piece piece = testCase.factory().apply(testCase.color());
+
+        assertEquals(testCase.color(), piece.getColor());
+    }
+
+    @ParameterizedTest
+    @MethodSource("providePieces")
+    void shouldCreatePieceWithCorrectSymbol(PieceTestCase testCase) {
+        Piece piece = testCase.factory().apply(testCase.color());
+
+        assertEquals(testCase.expectedSymbol(), piece.getSymbol());
     }
 
     static Stream<Function<PieceColor, Piece>> providePieceFactories() {

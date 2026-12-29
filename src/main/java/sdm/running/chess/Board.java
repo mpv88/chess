@@ -22,7 +22,7 @@ public class Board {
         char file = notation.charAt(0);
         char rank = notation.charAt(1);
 
-        if (file < 'a' || file > 'h' || rank < '1' || rank > '8') {
+        if (!isValidFile(file) || !isValidRank(rank)) {
             throw new IllegalArgumentException("Invalid chess notation: " + notation);
         }
 
@@ -33,7 +33,7 @@ public class Board {
     }
 
     public String getSquareName(int row, int col) {
-        if (row < 0 || row >= ROWS || col < 0 || col >= COLUMNS) {
+        if (!isInsideBoard(row, col)) {
             throw new IllegalArgumentException("Invalid board coordinates");
         }
 
@@ -76,6 +76,19 @@ public class Board {
         return piece;
     }
 
+    private boolean isValidFile(char file) {
+        return file >= 'a' && file <= 'h';
+    }
+
+    private boolean isValidRank(char rank) {
+        return rank >= '1' && rank <= '8';
+    }
+
+    private boolean isInsideBoard(int row, int col) {
+        return row >= 0 && row < ROWS
+                && col >= 0 && col < COLUMNS;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -89,5 +102,4 @@ public class Board {
         sb.append("  a b c d e f g h");
         return sb.toString();
     }
-
 }

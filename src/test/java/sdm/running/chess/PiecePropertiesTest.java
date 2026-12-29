@@ -5,9 +5,9 @@ import org.junit.jupiter.api.Assertions;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.HashSet;
 import java.util.Set;
 
 class PiecePropertiesTest {
@@ -24,15 +24,9 @@ class PiecePropertiesTest {
         Piece piece = createPiece(pieceType, color);
         String position = board.getSquareName(row, col);
 
-        Assertions.assertTrue(
-                piece.getPossibleMoves(board, position).stream()
-                        .allMatch(destination -> {
-                            int[] coordinates = board.parseCoordinates(destination);
-
-                            return coordinates[0] >= 0 && coordinates[0] < board.getRowCount()
-                                    && coordinates[1] >= 0 && coordinates[1] < board.getColumnCount();
-                        }),
-                "All possible moves must remain within board boundaries"
+        Assertions.assertDoesNotThrow(
+                () -> piece.getPossibleMoves(board, position)
+                        .forEach(board::parseCoordinates)
         );
     }
 
@@ -51,7 +45,7 @@ class PiecePropertiesTest {
 
         int startingIndex = row * board.getColumnCount() + col;
 
-        // at least one reachable square is occupied by a friendly piece.
+        // At least one reachable square is occupied by a friendly piece
         var reachableSquares = piece.getPossibleMoves(board, position);
 
         Map<Integer, PieceColor> generatedSquares = new HashMap<>(occupiedSquares);
@@ -64,7 +58,7 @@ class PiecePropertiesTest {
             generatedSquares.put(destinationIndex, color);
         }
 
-        // populate the board with the generated pieces
+        // Populate the board with the generated pieces
         for (Map.Entry<Integer, PieceColor> entry : generatedSquares.entrySet()) {
             int squareIndex = entry.getKey();
 
@@ -100,7 +94,7 @@ class PiecePropertiesTest {
 
         Piece piece = createPiece(pieceType, color);
 
-        // set a central starting position
+        // Set a central starting position
         int row = board.getRowCount() / 2;
         int col = board.getColumnCount() / 2;
 
@@ -108,13 +102,13 @@ class PiecePropertiesTest {
 
         int[][] directions = getSlidingDirections(pieceType);
 
-        // select a supported direction
+        // Select a supported direction
         int[] direction = directions[directionIndex % directions.length];
 
         int rowStep = direction[0];
         int colStep = direction[1];
 
-        // place the blocker
+        // Place the blocker
         int blockerRow = row + rowStep * blockerDistance;
         int blockerCol = col + colStep * blockerDistance;
 
@@ -122,15 +116,13 @@ class PiecePropertiesTest {
 
         board.placePiece(new Pawn(blockerColor), blockerSquare);
 
-        // collect all squares beyond the blocker
+        // Collect all squares beyond the blocker
         List<String> squaresBeyondBlocker = new ArrayList<>();
 
         int nextRow = blockerRow + rowStep;
         int nextCol = blockerCol + colStep;
 
-        while (nextRow >= 0 && nextRow < board.getRowCount()
-                && nextCol >= 0 && nextCol < board.getColumnCount()) {
-
+        while (isInsideBoard(board, nextRow, nextCol)) {
             squaresBeyondBlocker.add(board.getSquareName(nextRow, nextCol));
 
             nextRow += rowStep;
@@ -161,42 +153,16 @@ class PiecePropertiesTest {
                 knight.getPossibleMoves(emptyBoard, position)
         );
 
-        // Always surround the knight with adjacent pawns so every jump is tested
-        for (int dr = -1; dr <= 1; dr++) {
-            for (int dc = -1; dc <= 1; dc++) {
-                if (dr == 0 && dc == 0) {
-                    continue;
-                }
-
-                int adjacentRow = row + dr;
-                int adjacentCol = col + dc;
-
-                if (adjacentRow >= 0 && adjacentRow < clutteredBoard.getRowCount()
-                        && adjacentCol >= 0 && adjacentCol < clutteredBoard.getColumnCount()) {
-                    String adjacentSquare = clutteredBoard.getSquareName(adjacentRow, adjacentCol);
-                    clutteredBoard.placePiece(new Pawn(color), adjacentSquare);
-                }
-            }
-        }
+        surroundKnightWithPawns(clutteredBoard, row, col);
 
         int startingIndex = row * emptyBoard.getColumnCount() + col;
 
-        // Place additional random pieces on non-starting, non-destination, unoccupied squares
-        for (Map.Entry<Integer, PieceColor> entry : occupiedSquares.entrySet()) {
-            int squareIndex = entry.getKey();
-
-            if (squareIndex == startingIndex) {
-                continue;
-            }
-
-            int occupiedRow = squareIndex / clutteredBoard.getColumnCount();
-            int occupiedCol = squareIndex % clutteredBoard.getColumnCount();
-            String occupiedSquare = clutteredBoard.getSquareName(occupiedRow, occupiedCol);
-
-            if (!expectedMoves.contains(occupiedSquare) && !clutteredBoard.isOccupied(occupiedSquare)) {
-                clutteredBoard.placePiece(new Pawn(entry.getValue()), occupiedSquare);
-            }
-        }
+        populateBoardWithAdditionalPieces(
+                clutteredBoard,
+                startingIndex,
+                expectedMoves,
+                occupiedSquares
+        );
 
         Set<String> actualMoves = new HashSet<>(
                 knight.getPossibleMoves(clutteredBoard, position)
@@ -210,7 +176,7 @@ class PiecePropertiesTest {
     }
 
     @Property
-    void pawnMovementRespectsDirectionStartingPositionAndOccupancy(
+    void pawnForwardMovesRespectDirectionAndOccupancy(
             @ForAll PieceColor color,
             @ForAll("rows") int row,
             @ForAll("columns") int col,
@@ -221,68 +187,90 @@ class PiecePropertiesTest {
         String position = board.getSquareName(row, col);
 
         int startingIndex = row * board.getColumnCount() + col;
-
-        // Populate board with random pieces on non-starting squares
-        for (Map.Entry<Integer, PieceColor> entry : occupiedSquares.entrySet()) {
-            int squareIndex = entry.getKey();
-
-            if (squareIndex == startingIndex) {
-                continue;
-            }
-
-            int occupiedRow = squareIndex / board.getColumnCount();
-            int occupiedCol = squareIndex % board.getColumnCount();
-            String occupiedSquare = board.getSquareName(occupiedRow, occupiedCol);
-
-            if (!board.isOccupied(occupiedSquare)) {
-                board.placePiece(new Pawn(entry.getValue()), occupiedSquare);
-            }
-        }
+        populateBoardWithPawns(board, startingIndex, occupiedSquares);
 
         int direction = color == PieceColor.WHITE ? -1 : 1;
         int startingRow = color == PieceColor.WHITE ? board.getRowCount() - 2 : 1;
 
         List<String> moves = pawn.getPossibleMoves(board, position);
 
-        for (String destination : moves) {
-            int[] dest = board.parseCoordinates(destination);
-            int rowDiff = dest[0] - row;
-            int colDiff = Math.abs(dest[1] - col);
-            Piece target = board.getPieceAt(destination);
+        boolean validForwardMoves = moves.stream()
+                .filter(destination -> board.parseCoordinates(destination)[1] == col)
+                .allMatch(destination -> {
+                    int destinationRow = board.parseCoordinates(destination)[0];
+                    int rowDifference = destinationRow - row;
 
-            if (colDiff == 0) {
-                // Forward move: must go in the pawn's direction and land on an empty square
-                boolean isSingleStep = rowDiff == direction;
-                boolean isDoubleStep = rowDiff == 2 * direction && row == startingRow;
+                    boolean isSingleStep = rowDifference == direction;
+                    boolean isDoubleStep = rowDifference == 2 * direction
+                            && row == startingRow;
 
-                Assertions.assertTrue(
-                        isSingleStep || isDoubleStep,
-                        "Pawn forward move must be 1 step, or 2 steps from its starting rank"
-                );
-                Assertions.assertNull(
-                        target,
-                        "Pawn cannot move forward onto an occupied square"
-                );
+                    if (!isSingleStep && !isDoubleStep) {
+                        return false;
+                    }
 
-                if (isDoubleStep) {
-                    String intermediateSquare = board.getSquareName(row + direction, col);
-                    Assertions.assertFalse(
-                            board.isOccupied(intermediateSquare),
-                            "Pawn cannot jump over a piece during its two-square advance"
-                    );
-                }
-            } else {
-                // Diagonal move: must be 1 step diagonally forward onto an opponent piece
-                Assertions.assertTrue(
-                        rowDiff == direction && colDiff == 1,
-                        "Pawn diagonal move must be exactly 1 square forward-diagonally"
-                );
-                Assertions.assertTrue(
-                        target != null && target.getColor() != color,
-                        "Pawn can only move diagonally to capture an opponent piece"
-                );
-            }
-        }
+                    if (board.isOccupied(destination)) {
+                        return false;
+                    }
+
+                    if (isDoubleStep) {
+                        String intermediateSquare = board.getSquareName(
+                                row + direction, col);
+                        return !board.isOccupied(intermediateSquare);
+                    }
+
+                    return true;
+                });
+
+        Assertions.assertTrue(
+                validForwardMoves,
+                "Pawn forward moves must respect direction, starting rank and occupancy"
+        );
+    }
+
+    @Property
+    void pawnDiagonalMovesCaptureOnlyOpponents(
+            @ForAll PieceColor color,
+            @ForAll("rows") int row,
+            @ForAll("columns") int col,
+            @ForAll("occupiedSquares") Map<Integer, PieceColor> occupiedSquares) {
+
+        Board board = new Board();
+        Piece pawn = new Pawn(color);
+        String position = board.getSquareName(row, col);
+
+        int startingIndex = row * board.getColumnCount() + col;
+        populateBoardWithPawns(board, startingIndex, occupiedSquares);
+
+        int direction = color == PieceColor.WHITE ? -1 : 1;
+
+        List<String> moves = pawn.getPossibleMoves(board, position);
+
+        boolean validDiagonalMoves = moves.stream()
+                .filter(destination -> {
+                    int destinationCol = board.parseCoordinates(destination)[1];
+                    return destinationCol != col;
+                })
+                .allMatch(destination -> {
+                    int[] coordinates = board.parseCoordinates(destination);
+
+                    int rowDifference = coordinates[0] - row;
+                    int colDifference = Math.abs(coordinates[1] - col);
+
+                    Piece target = board.getPieceAt(destination);
+
+                    boolean isDiagonalStep = rowDifference == direction
+                            && colDifference == 1;
+
+                    boolean isOpponentPiece = target != null
+                            && target.getColor() != color;
+
+                    return isDiagonalStep && isOpponentPiece;
+                });
+
+        Assertions.assertTrue(
+                validDiagonalMoves,
+                "Pawn diagonal moves must capture an opponent one square forward"
+        );
     }
 
     @Property
@@ -297,7 +285,7 @@ class PiecePropertiesTest {
         Piece piece = createPiece(pieceType, color);
         String position = board.getSquareName(row, col);
 
-        // diagonal pawn captures
+        // Diagonal pawn captures
         if (pieceType == PieceType.PAWN) {
             int direction = color == PieceColor.WHITE ? -1 : 1;
             int targetRow = row + direction;
@@ -333,6 +321,26 @@ class PiecePropertiesTest {
                         }),
                 pieceType + " returned a destination outside its movement geometry"
         );
+    }
+
+    private void populateBoardWithPawns(
+            Board board,
+            int startingIndex,
+            Map<Integer, PieceColor> occupiedSquares) {
+
+        for (Map.Entry<Integer, PieceColor> entry : occupiedSquares.entrySet()) {
+            int squareIndex = entry.getKey();
+
+            if (squareIndex == startingIndex) {
+                continue;
+            }
+
+            int occupiedRow = squareIndex / board.getColumnCount();
+            int occupiedCol = squareIndex % board.getColumnCount();
+            String occupiedSquare = board.getSquareName(occupiedRow, occupiedCol);
+
+            board.placePiece(new Pawn(entry.getValue()), occupiedSquare);
+        }
     }
 
     @Provide
@@ -408,56 +416,78 @@ class PiecePropertiesTest {
         int absCol = Math.abs(colDifference);
 
         return switch (pieceType) {
-            case ROOK ->
-                    (rowDifference == 0 || colDifference == 0)
-                            && (absRow != 0 || absCol != 0);
-
-            case BISHOP ->
-                    absRow == absCol && absRow != 0;
-
-            case QUEEN ->
-                    ((rowDifference == 0 || colDifference == 0)
-                            || absRow == absCol)
-                            && (absRow != 0 || absCol != 0);
-
-            case KNIGHT ->
-                    (absRow == 2 && absCol == 1)
-                            || (absRow == 1 && absCol == 2);
-
-            case KING ->
-                    absRow <= 1 && absCol <= 1
-                            && (absRow != 0 || absCol != 0);
-
-            case PAWN -> {
-                int direction = color == PieceColor.WHITE ? -1 : 1;
-
-                int startingRow = color == PieceColor.WHITE
-                        ? board.getRowCount() - 2
-                        : 1;
-
-                yield (rowDifference == direction && absCol == 0)
-                        || (rowDifference == 2 * direction
-                        && absCol == 0
-                        && start[0] == startingRow)
-                        || (rowDifference == direction && absCol == 1);
-            }
+            case ROOK -> isStraightMove(rowDifference, colDifference);
+            case BISHOP -> isDiagonalMove(absRow, absCol);
+            case QUEEN -> isStraightMove(rowDifference, colDifference)
+                    || isDiagonalMove(absRow, absCol);
+            case KNIGHT -> isKnightMove(absRow, absCol);
+            case KING -> isKingMove(absRow, absCol);
+            case PAWN -> isPawnMove(board, color, start[0], rowDifference, absCol);
         };
+    }
+
+    private boolean isInsideBoard(Board board, int row, int col) {
+        return row >= 0 && row < board.getRowCount()
+                && col >= 0 && col < board.getColumnCount();
+    }
+
+    private boolean isStraightMove(int rowDifference, int colDifference) {
+        return (rowDifference == 0 || colDifference == 0)
+                && (rowDifference != 0 || colDifference != 0);
+    }
+
+    private boolean isDiagonalMove(int absRow, int absCol) {
+        return absRow == absCol && absRow != 0;
+    }
+
+    private boolean isKnightMove(int absRow, int absCol) {
+        return (absRow == 2 && absCol == 1)
+                || (absRow == 1 && absCol == 2);
+    }
+
+    private boolean isKingMove(int absRow, int absCol) {
+        return absRow <= 1 && absCol <= 1
+                && (absRow != 0 || absCol != 0);
+    }
+
+    private boolean isPawnMove(
+            Board board,
+            PieceColor color,
+            int startingRow,
+            int rowDifference,
+            int absCol) {
+
+        int direction = color == PieceColor.WHITE ? -1 : 1;
+
+        int initialRow = color == PieceColor.WHITE
+                ? board.getRowCount() - 2
+                : 1;
+
+        boolean singleForwardMove = rowDifference == direction && absCol == 0;
+
+        boolean doubleForwardMove = rowDifference == 2 * direction
+                && absCol == 0
+                && startingRow == initialRow;
+
+        boolean diagonalCapture = rowDifference == direction && absCol == 1;
+
+        return singleForwardMove || doubleForwardMove || diagonalCapture;
     }
 
     private int[][] getSlidingDirections(PieceType pieceType) {
 
         return switch (pieceType) {
-            case ROOK -> new int[][] {
+            case ROOK -> new int[][]{
                     {-1, 0}, {1, 0},
                     {0, -1}, {0, 1}
             };
 
-            case BISHOP -> new int[][] {
+            case BISHOP -> new int[][]{
                     {-1, -1}, {-1, 1},
                     {1, -1}, {1, 1}
             };
 
-            case QUEEN -> new int[][] {
+            case QUEEN -> new int[][]{
                     {-1, 0}, {1, 0},
                     {0, -1}, {0, 1},
                     {-1, -1}, {-1, 1},
@@ -468,6 +498,46 @@ class PiecePropertiesTest {
                     "Not a sliding piece: " + pieceType
             );
         };
+    }
+
+    private void surroundKnightWithPawns(Board board, int row, int col) {
+
+        int[][] adjacentOffsets = {
+                {-1, -1}, {-1, 0}, {-1, 1},
+                {0, -1},           {0, 1},
+                {1, -1},  {1, 0},  {1, 1}
+        };
+
+        for (int[] offset : adjacentOffsets) {
+            int adjacentRow = row + offset[0];
+            int adjacentCol = col + offset[1];
+
+            if (isInsideBoard(board, adjacentRow, adjacentCol)) {
+                String adjacentSquare = board.getSquareName(adjacentRow, adjacentCol);
+                board.placePiece(new Pawn(PieceColor.WHITE), adjacentSquare);
+            }
+        }
+    }
+
+    private void populateBoardWithAdditionalPieces(
+            Board board,
+            int startingIndex,
+            Set<String> expectedMoves,
+            Map<Integer, PieceColor> occupiedSquares) {
+
+        for (Map.Entry<Integer, PieceColor> entry : occupiedSquares.entrySet()) {
+            int squareIndex = entry.getKey();
+
+            if (squareIndex != startingIndex) {
+                int occupiedRow = squareIndex / board.getColumnCount();
+                int occupiedCol = squareIndex % board.getColumnCount();
+                String occupiedSquare = board.getSquareName(occupiedRow, occupiedCol);
+
+                if (!expectedMoves.contains(occupiedSquare) && !board.isOccupied(occupiedSquare)) {
+                    board.placePiece(new Pawn(entry.getValue()), occupiedSquare);
+                }
+            }
+        }
     }
 
     private Piece createPiece(PieceType type, PieceColor color) {

@@ -56,7 +56,7 @@ class BoardPropertiesTest {
     }
 
     @Property
-    void shouldAcceptCoordinatesWithValidFileAndRank(
+    void shouldReturnRowWithinBoardBounds(
             @ForAll("validFiles") char file,
             @ForAll("validRanks") char rank) {
 
@@ -64,6 +64,18 @@ class BoardPropertiesTest {
         String notation = "" + file + rank;
         int[] indices = board.parseCoordinates(notation);
 
-        Assertions.assertTrue(indices[0] >= 0 && indices[0] < 8 && indices[1] >= 0 && indices[1] < 8);
+        Assertions.assertTrue(indices[0] >= 0 && indices[0] < board.getRowCount());
+    }
+
+    @Property
+    void shouldReturnColumnWithinBoardBounds(
+            @ForAll("validFiles") char file,
+            @ForAll("validRanks") char rank) {
+
+        Board board = new Board();
+        String notation = "" + file + rank;
+        int[] indices = board.parseCoordinates(notation);
+
+        Assertions.assertTrue(indices[1] >= 0 && indices[1] < board.getColumnCount());
     }
 }
