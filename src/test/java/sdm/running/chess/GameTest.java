@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 public class GameTest {
 
@@ -433,5 +435,129 @@ public class GameTest {
         assertEquals(PieceColor.WHITE, game.getCurrentTurn());
         assertNotNull(game.getBoard().getPieceAt("a2"));
         assertNull(game.getBoard().getPieceAt("a3"));
+    }
+
+    @Test
+    void shouldPreserveEntireBoardAndTurnWhenBasicValidationFails() {
+        Game game = new Game();
+        String originalBoard = game.getBoard().toString();
+        PieceColor originalTurn = game.getCurrentTurn();
+
+        // Empty square, opponent piece, and illegal geometry
+        assertThrows(IllegalArgumentException.class, () -> game.move("e4", "e5"));
+        assertThrows(IllegalArgumentException.class, () -> game.move("e7", "e5"));
+        assertThrows(IllegalArgumentException.class, () -> game.move("a2", "a5"));
+
+        assertEquals(originalBoard, game.getBoard().toString());
+        assertEquals(originalTurn, game.getCurrentTurn());
+    }
+
+    @Test
+    void shouldRestoreCapturedPieceWhenCaptureLeavesKingInCheck() {
+        Game game = new Game();
+
+        // Clear the e5 pawn with e5xd4, then pin White's e4 pawn to King e1 with Queen e7
+        game.move("e2", "e4");
+        game.move("e7", "e5");
+        game.move("d2", "d4");
+        game.move("e5", "d4");
+        game.move("a2", "a3");
+        game.move("d8", "e7");
+        game.move("a3", "a4");
+        game.move("f7", "f5");
+
+        String boardBefore = game.getBoard().toString();
+        PieceColor turnBefore = game.getCurrentTurn();
+
+        // e4->f5 is a valid diagonal capture, but it opens the e-file to the Black queen on e7
+        assertThrows(IllegalArgumentException.class, () -> game.move("e4", "f5"));
+
+        assertEquals(boardBefore, game.getBoard().toString());
+        assertEquals(turnBefore, game.getCurrentTurn());
+        assertEquals(PieceColor.BLACK, game.getBoard().getPieceAt("f5").getColor());
+        assertEquals(PieceType.PAWN, game.getBoard().getPieceAt("f5").getType());
+    }
+
+    @Test
+    void shouldNotMutateStateWhenEvaluatingCheckOrAttackedSquares() {
+        Game game = new Game();
+        String originalBoard = game.getBoard().toString();
+        PieceColor originalTurn = game.getCurrentTurn();
+
+        game.isKingInCheck(PieceColor.WHITE);
+        game.isKingInCheck(PieceColor.BLACK);
+        game.isSquareUnderAttack("e3", PieceColor.WHITE);
+        game.isSquareUnderAttack("c6", PieceColor.BLACK);
+
+        assertEquals(originalBoard, game.getBoard().toString());
+        assertEquals(originalTurn, game.getCurrentTurn());
+    }
+
+    @Test
+    void shouldMaintainBoardConsistencyAndKingSafetyAfterEveryLegalMove() {
+        Game game = new Game();
+        String[][] legalMoves = {
+                {"e2", "e4"}, {"e7", "e5"},
+                {"g1", "f3"}, {"b8", "c6"},
+                {"f1", "b5"}, {"a7", "a6"},
+                {"b5", "c6"}, {"d7", "c6"},
+                {"d2", "d4"}, {"e5", "d4"},
+                {"f3", "d4"}, {"d8", "d4"}
+        };
+
+        for (String[] move : legalMoves) {
+            String from = move[0];
+            String to = move[1];
+
+            PieceColor turnBefore = game.getCurrentTurn();
+            int piecesBefore = countAllPieces(game.getBoard());
+            Piece movingPiece = game.getBoard().getPieceAt(from);
+            boolean wasCapture = game.getBoard().getPieceAt(to) != null;
+
+            game.move(from, to);
+
+            // 1. Turn alternates strictly
+            assertNotEquals(turnBefore, game.getCurrentTurn());
+
+            // 2. Origin is empty, destination holds the moved piece
+            assertNull(game.getBoard().getPieceAt(from));
+            assertSame(movingPiece, game.getBoard().getPieceAt(to));
+
+            // 3. Piece count drops by 1 on capture, otherwise stays unchanged
+            int expectedCount = wasCapture ? piecesBefore - 1 : piecesBefore;
+            assertEquals(expectedCount, countAllPieces(game.getBoard()));
+
+            // 4. Exactly one King of each color remains on the board
+            assertEquals(1, countPieces(game.getBoard(), PieceType.KING, PieceColor.WHITE));
+            assertEquals(1, countPieces(game.getBoard(), PieceType.KING, PieceColor.BLACK));
+
+            // 5. The player who just moved cannot be in check
+            assertFalse(game.isKingInCheck(turnBefore));
+        }
+    }
+
+    private int countAllPieces(Board board) {
+        int count = 0;
+        for (int row = 0; row < board.getRowCount(); row++) {
+            for (int col = 0; col < board.getColumnCount(); col++) {
+                if (board.getPieceAt(board.getSquareName(row, col)) != null) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    private int countPieces(Board board, PieceType type, PieceColor color) {
+        int count = 0;
+        for (int row = 0; row < board.getRowCount(); row++) {
+            for (int col = 0; col < board.getColumnCount(); col++) {
+                Piece piece = board.getPieceAt(board.getSquareName(row, col));
+                if (piece != null && piece.getType() == type && piece.getColor() == color) {
+                    count++;
+                }
+            }
+        }
+        return count;
     }
 }

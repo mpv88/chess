@@ -32,9 +32,9 @@ Each piece must follow its corresponding movement rules, including captures and 
 ## 4. Legal Moves and Chess Rules
 The application must validate requested moves against the rules of chess, preventing illegal moves and ensuring that the player's King remains safe.
 
-- [PLANNED] AC4.1: A requested move must originate from a piece belonging to the player making the move, and cannot capture a piece of the same colour.
-- [PLANNED] AC4.2: Players cannot make moves that leave their own King in check, including moving the King onto an attacked square.
-- [PLANNED] AC4.3: When a King is in check, any legal move must resolve the check.
+- [DONE] AC4.1: A requested move must originate from a piece belonging to the player making the move, and cannot capture a piece of the same colour.
+- [DONE] AC4.2: Players cannot make moves that leave their own King in check, including moving the King onto an attacked square.
+- [DONE] AC4.3: When a King is in check, any legal move must resolve the check.
 - [PLANNED] AC4.4: Pawns reaching the opposite end of the board must be promoted to a piece selected by the player (Queen, Rook, Bishop or Knight).
 - [PLANNED] AC4.5: The application correctly supports castling, enforcing all its movement and King-safety restrictions.
 - [PLANNED] AC4.6: The application correctly supports en passant captures, enforcing the conditions under which they are permitted.

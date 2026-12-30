@@ -170,9 +170,9 @@
 - ~~Resolution of check through King movement, capture of the attacking piece or blocking its attack.~~
 
 ### Move-state integrity and validation robustness (AC4.1, AC4.2, AC4.3)
-- Preservation of the original game state when a move is rejected or evaluated hypothetically.
-- General legal-move invariants, including King safety and consistency of the resulting board state.
-- Move-validation and King-safety logic assessed through mutation testing.
+- ~~Preservation of the original game state when a move is rejected or evaluated hypothetically.~~
+- ~~General legal-move invariants, including King safety and consistency of the resulting board state.~~
+- ~~Move-validation and King-safety logic assessed through mutation testing.~~
 
 ### Special chess moves (AC4.4, AC4.5, AC4.6)
 - Pawn promotion and the available promotion choices.

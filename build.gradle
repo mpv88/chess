@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version "1.19.0"
 }
 
 group = 'sdm.running.chess'
@@ -29,4 +30,13 @@ application {
 
 test {
     useJUnitPlatform()
+}
+
+pitest {
+    junit5PluginVersion = '1.2.3'
+    targetClasses = ['sdm.running.chess.*']
+    targetTests = ['sdm.running.chess.*']
+    outputFormats = ['HTML']
+    timestampedReports = false
+    excludedClasses = ['sdm.running.chess.Main']
 }
