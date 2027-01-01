@@ -43,4 +43,21 @@ public class King extends Piece {
 
         return possibleMoves;
     }
+
+    @Override
+    public boolean canAttack(Board board, String from, String targetSquare) {
+        int[] fromCoordinates = board.parseCoordinates(from);
+        int[] targetCoordinates = board.parseCoordinates(targetSquare);
+
+        int rowDifference = targetCoordinates[0] - fromCoordinates[0];
+        int colDifference = targetCoordinates[1] - fromCoordinates[1];
+
+        for (int[] direction : DIRECTIONS) {
+            if (rowDifference == direction[0] && colDifference == direction[1]) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

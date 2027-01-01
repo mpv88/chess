@@ -1,8 +1,10 @@
 package sdm.running.chess;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -16,6 +18,23 @@ class PieceTest {
             PieceType expectedType,
             PieceColor color,
             String expectedSymbol) {
+    }
+
+    private static class TestPiece extends Piece {
+
+        TestPiece(PieceType type, PieceColor color) {
+            super(type, color);
+        }
+
+        @Override
+        public List<String> getPossibleMoves(Board board, String position) {
+            return List.of();
+        }
+
+        @Override
+        public boolean canAttack(Board board, String from, String targetSquare) {
+            return false;
+        }
     }
 
     static Stream<PieceTestCase> providePieces() {
@@ -74,5 +93,13 @@ class PieceTest {
     @MethodSource("providePieceFactories")
     void shouldRejectNullPieceColor(Function<PieceColor, Piece> factory) {
         assertThrows(IllegalArgumentException.class, () -> factory.apply(null));
+    }
+
+    @Test
+    void shouldRejectNullPieceType() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new TestPiece(null, PieceColor.WHITE)
+        );
     }
 }

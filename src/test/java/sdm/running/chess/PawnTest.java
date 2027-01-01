@@ -211,6 +211,21 @@ public class PawnTest {
 
     @ParameterizedTest
     @CsvSource({
+            "WHITE, d4, c5",
+            "BLACK, d5, c4"
+    })
+    void shouldAttackFriendlyOccupiedDiagonalSquares(
+            PieceColor color, String position, String target) {
+
+        Pawn pawn = new Pawn(color);
+        board.placePiece(pawn, position);
+        board.placePiece(new Pawn(color), target);
+
+        assertEquals(true, pawn.canAttack(board, position, target));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
             "WHITE, d4, c5, true",
             "WHITE, d4, e5, true",
             "WHITE, d4, c3, false",

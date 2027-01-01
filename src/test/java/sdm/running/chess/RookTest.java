@@ -112,6 +112,24 @@ class RookTest {
     }
 
     @Test
+    void shouldAttackFriendlyOccupiedSquare() {
+        Rook rook = new Rook(PieceColor.WHITE);
+        board.placePiece(rook, "e5");
+        board.placePiece(new Pawn(PieceColor.WHITE), "e7");
+
+        assertEquals(true, rook.canAttack(board, "e5", "e7"));
+    }
+
+    @Test
+    void shouldNotAttackBeyondFriendlyBlocker() {
+        Rook rook = new Rook(PieceColor.WHITE);
+        board.placePiece(rook, "e5");
+        board.placePiece(new Pawn(PieceColor.WHITE), "e7");
+
+        assertEquals(false, rook.canAttack(board, "e5", "e8"));
+    }
+
+    @Test
     void shouldNotModifyBoardWhenCalculatingPossibleMoves() {
         Rook rook = new Rook(PieceColor.WHITE);
         board.placePiece(rook, "e5");
@@ -125,5 +143,4 @@ class RookTest {
 
         assertEquals(boardBefore, board.toString());
     }
-
 }

@@ -8,7 +8,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class KingTest {
+class KingTest {
 
     private Board board;
 
@@ -67,7 +67,7 @@ public class KingTest {
         board.placePiece(new Pawn(PieceColor.BLACK), "f4");
 
         assertEquals(
-                Set.of( "d6", "e6", "f6",
+                Set.of("d6", "e6", "f6",
                         "d5",       "f5",
                         "d4", "e4", "f4"),
                 new HashSet<>(king.getPossibleMoves(board, "e5"))
@@ -131,6 +131,15 @@ public class KingTest {
                 Set.of("d6", "e6", "f6", "d5", "d4", "e4", "f4", "f5"),
                 new HashSet<>(king.getPossibleMoves(board, "e5"))
         );
+    }
+
+    @Test
+    void shouldAttackFriendlyOccupiedSquare() {
+        King king = new King(PieceColor.WHITE);
+        board.placePiece(king, "e5");
+        board.placePiece(new Pawn(PieceColor.WHITE), "f6");
+
+        assertEquals(true, king.canAttack(board, "e5", "f6"));
     }
 
     @Test

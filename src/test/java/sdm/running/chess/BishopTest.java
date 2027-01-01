@@ -8,7 +8,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class BishopTest {
+class BishopTest {
 
     private Board board;
 
@@ -111,6 +111,24 @@ public class BishopTest {
     }
 
     @Test
+    void shouldAttackFriendlyOccupiedSquare() {
+        Bishop bishop = new Bishop(PieceColor.WHITE);
+        board.placePiece(bishop, "e5");
+        board.placePiece(new Pawn(PieceColor.WHITE), "d6");
+
+        assertEquals(true, bishop.canAttack(board, "e5", "d6"));
+    }
+
+    @Test
+    void shouldNotAttackBeyondFriendlyBlocker() {
+        Bishop bishop = new Bishop(PieceColor.WHITE);
+        board.placePiece(bishop, "e5");
+        board.placePiece(new Pawn(PieceColor.WHITE), "d6");
+
+        assertEquals(false, bishop.canAttack(board, "e5", "c7"));
+    }
+
+    @Test
     void shouldNotModifyBoardWhenCalculatingPossibleMoves() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
         board.placePiece(bishop, "e5");
@@ -124,5 +142,4 @@ public class BishopTest {
 
         assertEquals(boardBefore, board.toString());
     }
-
 }

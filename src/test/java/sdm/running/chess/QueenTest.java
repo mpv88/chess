@@ -8,7 +8,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class QueenTest {
+class QueenTest {
 
     private Board board;
 
@@ -135,6 +135,24 @@ public class QueenTest {
                 Set.of("d6", "e6", "f6", "d5", "d4", "e4", "f4", "f5"),
                 new HashSet<>(queen.getPossibleMoves(board, "e5"))
         );
+    }
+
+    @Test
+    void shouldAttackFriendlyOccupiedSquare() {
+        Queen queen = new Queen(PieceColor.WHITE);
+        board.placePiece(queen, "e5");
+        board.placePiece(new Pawn(PieceColor.WHITE), "e7");
+
+        assertEquals(true, queen.canAttack(board, "e5", "e7"));
+    }
+
+    @Test
+    void shouldNotAttackBeyondFriendlyBlocker() {
+        Queen queen = new Queen(PieceColor.WHITE);
+        board.placePiece(queen, "e5");
+        board.placePiece(new Pawn(PieceColor.WHITE), "e7");
+
+        assertEquals(false, queen.canAttack(board, "e5", "e8"));
     }
 
     @Test

@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class KnightTest {
+class KnightTest {
 
     private Board board;
 
@@ -147,6 +147,24 @@ public class KnightTest {
         assertEquals(Set.of("b5", "c6", "e6", "f5"),
                 new HashSet<>(knight.getPossibleMoves(board, "d4"))
         );
+    }
+
+    @Test
+    void shouldAttackFriendlyOccupiedSquare() {
+        Knight knight = new Knight(PieceColor.WHITE);
+        board.placePiece(knight, "d4");
+        board.placePiece(new Pawn(PieceColor.WHITE), "f5");
+
+        assertEquals(true, knight.canAttack(board, "d4", "f5"));
+    }
+
+    @Test
+    void shouldAttackDestinationDespiteInterveningPieces() {
+        Knight knight = new Knight(PieceColor.WHITE);
+        board.placePiece(knight, "d4");
+        board.placePiece(new Pawn(PieceColor.WHITE), "e5");
+
+        assertEquals(true, knight.canAttack(board, "d4", "f5"));
     }
 
     @Test

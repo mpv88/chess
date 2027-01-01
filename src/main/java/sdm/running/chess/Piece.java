@@ -44,7 +44,5 @@ public abstract class Piece {
 
     public abstract List<String> getPossibleMoves(Board board, String position);
 
-    public boolean canAttack(Board board, String from, String targetSquare) {
-        return getPossibleMoves(board, from).contains(targetSquare);
-    }
+    public abstract boolean canAttack(Board board, String from, String targetSquare);
 }
