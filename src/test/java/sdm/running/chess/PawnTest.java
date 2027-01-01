@@ -208,4 +208,26 @@ public class PawnTest {
 
         assertEquals(boardBefore, board.toString());
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "WHITE, d4, c5, true",
+            "WHITE, d4, e5, true",
+            "WHITE, d4, c3, false",
+            "WHITE, d4, e3, false",
+            "WHITE, d4, b5, false",
+            "BLACK, d5, c4, true",
+            "BLACK, d5, e4, true",
+            "BLACK, d5, c6, false",
+            "BLACK, d5, e6, false",
+            "BLACK, d5, b4, false"
+    })
+    void shouldDetectAttackedSquares(
+            PieceColor color, String position, String target, boolean expected) {
+
+        Pawn pawn = new Pawn(color);
+        board.placePiece(pawn, position);
+
+        assertEquals(expected, pawn.canAttack(board, position, target));
+    }
 }
