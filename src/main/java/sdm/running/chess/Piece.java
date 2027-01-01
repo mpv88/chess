@@ -29,11 +29,6 @@ public abstract class Piece {
         return color == PieceColor.WHITE ? symbol : symbol.toLowerCase();
     }
 
-    protected boolean isInsideBoard(Board board, int row, int col) {
-        return row >= 0 && row < board.getRowCount()
-                && col >= 0 && col < board.getColumnCount();
-    }
-
     protected boolean isFriendlyPiece(Piece piece) {
         return piece != null && piece.getColor() == getColor();
     }
@@ -42,7 +37,7 @@ public abstract class Piece {
         return piece != null && piece.getColor() != getColor();
     }
 
-    public abstract List<String> getPossibleMoves(Board board, String position);
+    public abstract List<Square> getPossibleMoves(Board board, Square position);
 
-    public abstract boolean canAttack(Board board, String from, String targetSquare);
+    public abstract boolean canAttack(Board board, Square from, Square targetSquare);
 }

@@ -7,6 +7,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class QueenTest {
 
@@ -20,152 +22,214 @@ class QueenTest {
     @Test
     void shouldTraverseAllDiagonalAndOrthogonalSquaresOnEmptyBoard() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "d4");
+        Square position = Square.fromNotation("d4");
+        board.placePiece(queen, position);
 
         assertEquals(
-                Set.of("c3", "b2", "a1", "e5", "f6", "g7", "h8",
-                        "c5", "b6", "a7", "e3", "f2", "g1", "d5", "d6",
-                        "d7", "d8", "d3", "d2", "d1", "a4", "b4", "c4",
-                        "e4", "f4", "g4", "h4"),
-                new HashSet<>(queen.getPossibleMoves(board, "d4"))
+                Set.of(
+                        Square.fromNotation("c3"), Square.fromNotation("b2"),
+                        Square.fromNotation("a1"), Square.fromNotation("e5"),
+                        Square.fromNotation("f6"), Square.fromNotation("g7"),
+                        Square.fromNotation("h8"), Square.fromNotation("c5"),
+                        Square.fromNotation("b6"), Square.fromNotation("a7"),
+                        Square.fromNotation("e3"), Square.fromNotation("f2"),
+                        Square.fromNotation("g1"), Square.fromNotation("d5"),
+                        Square.fromNotation("d6"), Square.fromNotation("d7"),
+                        Square.fromNotation("d8"), Square.fromNotation("d3"),
+                        Square.fromNotation("d2"), Square.fromNotation("d1"),
+                        Square.fromNotation("a4"), Square.fromNotation("b4"),
+                        Square.fromNotation("c4"), Square.fromNotation("e4"),
+                        Square.fromNotation("f4"), Square.fromNotation("g4"),
+                        Square.fromNotation("h4")
+                ),
+                new HashSet<>(queen.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldRespectBoardBoundaries() {
         Queen queen = new Queen(PieceColor.BLACK);
-        board.placePiece(queen, "a1");
+        Square position = Square.fromNotation("a1");
+        board.placePiece(queen, position);
 
         assertEquals(
-                Set.of("b2", "c3", "d4", "e5", "f6", "g7", "h8",
-                        "a2", "a3", "a4", "a5", "a6", "a7", "a8",
-                        "b1", "c1", "d1", "e1", "f1", "g1", "h1"),
-                new HashSet<>(queen.getPossibleMoves(board, "a1"))
+                Set.of(
+                        Square.fromNotation("b2"), Square.fromNotation("c3"),
+                        Square.fromNotation("d4"), Square.fromNotation("e5"),
+                        Square.fromNotation("f6"), Square.fromNotation("g7"),
+                        Square.fromNotation("h8"), Square.fromNotation("a2"),
+                        Square.fromNotation("a3"), Square.fromNotation("a4"),
+                        Square.fromNotation("a5"), Square.fromNotation("a6"),
+                        Square.fromNotation("a7"), Square.fromNotation("a8"),
+                        Square.fromNotation("b1"), Square.fromNotation("c1"),
+                        Square.fromNotation("d1"), Square.fromNotation("e1"),
+                        Square.fromNotation("f1"), Square.fromNotation("g1"),
+                        Square.fromNotation("h1")
+                ),
+                new HashSet<>(queen.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleFriendlyPiecesBlockingCorrectly() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(queen, position);
 
-        board.placePiece(new Pawn(PieceColor.WHITE), "f6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f5");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f4");
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f5"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f4"));
 
         assertEquals(
-                Set.of("d4", "c3", "b2", "a1", "d5", "c5", "b5", "a5",
-                        "e6", "e7", "e8", "e4", "e3", "e2", "e1",
-                        "d6", "c7", "b8"),
-                new HashSet<>(queen.getPossibleMoves(board, "e5"))
+                Set.of(
+                        Square.fromNotation("d4"), Square.fromNotation("c3"),
+                        Square.fromNotation("b2"), Square.fromNotation("a1"),
+                        Square.fromNotation("d5"), Square.fromNotation("c5"),
+                        Square.fromNotation("b5"), Square.fromNotation("a5"),
+                        Square.fromNotation("e6"), Square.fromNotation("e7"),
+                        Square.fromNotation("e8"), Square.fromNotation("e4"),
+                        Square.fromNotation("e3"), Square.fromNotation("e2"),
+                        Square.fromNotation("e1"), Square.fromNotation("d6"),
+                        Square.fromNotation("c7"), Square.fromNotation("b8")
+                ),
+                new HashSet<>(queen.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleOpponentPiecesBlockingCorrectly() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(queen, position);
 
-        board.placePiece(new Pawn(PieceColor.BLACK), "d6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f4");
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f4"));
 
         assertEquals(
-                Set.of("d4", "c3", "b2", "a1", "f6", "g7", "h8", "d6", "f4",
-                        "d5", "c5", "b5", "a5", "f5", "g5", "h5",
-                        "e6", "e7", "e8", "e4", "e3", "e2", "e1"),
-                new HashSet<>(queen.getPossibleMoves(board, "e5"))
+                Set.of(
+                        Square.fromNotation("d4"), Square.fromNotation("c3"),
+                        Square.fromNotation("b2"), Square.fromNotation("a1"),
+                        Square.fromNotation("f6"), Square.fromNotation("g7"),
+                        Square.fromNotation("h8"), Square.fromNotation("d6"),
+                        Square.fromNotation("f4"), Square.fromNotation("d5"),
+                        Square.fromNotation("c5"), Square.fromNotation("b5"),
+                        Square.fromNotation("a5"), Square.fromNotation("f5"),
+                        Square.fromNotation("g5"), Square.fromNotation("h5"),
+                        Square.fromNotation("e6"), Square.fromNotation("e7"),
+                        Square.fromNotation("e8"), Square.fromNotation("e4"),
+                        Square.fromNotation("e3"), Square.fromNotation("e2"),
+                        Square.fromNotation("e1")
+                ),
+                new HashSet<>(queen.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleMultipleBlockersIndependently() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(queen, position);
 
-        board.placePiece(new Pawn(PieceColor.BLACK), "e6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "e4");
-        board.placePiece(new Pawn(PieceColor.BLACK), "d5");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f5");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f4");
-        board.placePiece(new Pawn(PieceColor.WHITE), "d6");
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("e6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("e4"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d5"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f5"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f4"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("d6"));
 
         assertEquals(
-                Set.of("e6", "d5", "f4",
-                        "d4", "c3", "b2", "a1",
-                        "f6", "g7", "h8"),
-                new HashSet<>(queen.getPossibleMoves(board, "e5"))
+                Set.of(
+                        Square.fromNotation("e6"), Square.fromNotation("d5"),
+                        Square.fromNotation("f4"), Square.fromNotation("d4"),
+                        Square.fromNotation("c3"), Square.fromNotation("b2"),
+                        Square.fromNotation("a1"), Square.fromNotation("f6"),
+                        Square.fromNotation("g7"), Square.fromNotation("h8")
+                ),
+                new HashSet<>(queen.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleNoAvailableMoves() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(queen, position);
 
-        board.placePiece(new Pawn(PieceColor.WHITE), "d6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "e6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "d5");
-        board.placePiece(new Pawn(PieceColor.WHITE), "d4");
-        board.placePiece(new Pawn(PieceColor.WHITE), "e4");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f4");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f5");
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("e6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("d5"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("d4"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("e4"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f4"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f5"));
 
         assertEquals(
                 Set.of(),
-                new HashSet<>(queen.getPossibleMoves(board, "e5"))
+                new HashSet<>(queen.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleCaptureOnAllSides() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(queen, position);
 
-        board.placePiece(new Pawn(PieceColor.BLACK), "d6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "e6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "d5");
-        board.placePiece(new Pawn(PieceColor.BLACK), "d4");
-        board.placePiece(new Pawn(PieceColor.BLACK), "e4");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f4");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f5");
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("e6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d5"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d4"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("e4"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f4"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f5"));
 
         assertEquals(
-                Set.of("d6", "e6", "f6", "d5", "d4", "e4", "f4", "f5"),
-                new HashSet<>(queen.getPossibleMoves(board, "e5"))
+                Set.of(
+                        Square.fromNotation("d6"), Square.fromNotation("e6"),
+                        Square.fromNotation("f6"), Square.fromNotation("d5"),
+                        Square.fromNotation("d4"), Square.fromNotation("e4"),
+                        Square.fromNotation("f4"), Square.fromNotation("f5")
+                ),
+                new HashSet<>(queen.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldAttackFriendlyOccupiedSquare() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "e5");
-        board.placePiece(new Pawn(PieceColor.WHITE), "e7");
+        Square position = Square.fromNotation("e5");
+        Square target = Square.fromNotation("e7");
+        board.placePiece(queen, position);
+        board.placePiece(new Pawn(PieceColor.WHITE), target);
 
-        assertEquals(true, queen.canAttack(board, "e5", "e7"));
+        assertTrue(queen.canAttack(board, position, target));
     }
 
     @Test
     void shouldNotAttackBeyondFriendlyBlocker() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "e5");
-        board.placePiece(new Pawn(PieceColor.WHITE), "e7");
+        Square position = Square.fromNotation("e5");
+        Square target = Square.fromNotation("e8");
+        board.placePiece(queen, position);
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("e7"));
 
-        assertEquals(false, queen.canAttack(board, "e5", "e8"));
+        assertFalse(queen.canAttack(board, position, target));
     }
 
     @Test
     void shouldNotModifyBoardWhenCalculatingPossibleMoves() {
         Queen queen = new Queen(PieceColor.WHITE);
-        board.placePiece(queen, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(queen, position);
 
-        board.placePiece(new Pawn(PieceColor.BLACK), "d6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f4");
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f4"));
 
         String boardBefore = board.toString();
 
-        queen.getPossibleMoves(board, "e5");
+        queen.getPossibleMoves(board, position);
 
         assertEquals(boardBefore, board.toString());
     }

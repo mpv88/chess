@@ -10,19 +10,20 @@ public class Pawn extends Piece {
     }
 
     private void addForwardMoves(
-            Board board, int[] coordinates, int direction,
-            List<String> possibleMoves) {
+            Board board, Square position, int direction,
+            List<Square> possibleMoves) {
 
-        int row = coordinates[0];
-        int col = coordinates[1];
+        int row = position.row();
+        int column = position.column();
         int newRow = row + direction;
 
-        if (!isInsideBoard(board, newRow, col)) {
+        if (!board.isInsideBoard(newRow, column)) {
             return;
         }
 
-        String square = board.getSquareName(newRow, col);
-        if (board.getPieceAt(square) != null) {
+        Square square = new Square(newRow, column);
+
+        if (board.isOccupied(square)) {
             return;
         }
 
@@ -34,35 +35,36 @@ public class Pawn extends Piece {
 
         int twoStepRow = newRow + direction;
 
-        if (row != startingRow || !isInsideBoard(board, twoStepRow, col)) {
+        if (row != startingRow || !board.isInsideBoard(twoStepRow, column)) {
             return;
         }
 
-        String twoStepSquare = board.getSquareName(twoStepRow, col);
-        if (board.getPieceAt(twoStepSquare) == null) {
+        Square twoStepSquare = new Square(twoStepRow, column);
+
+        if (!board.isOccupied(twoStepSquare)) {
             possibleMoves.add(twoStepSquare);
         }
     }
 
     private void addDiagonalCaptures(
-            Board board, int[] coordinates, int direction,
-            List<String> possibleMoves) {
+            Board board, Square position, int direction,
+            List<Square> possibleMoves) {
 
-        int newRow = coordinates[0] + direction;
-        int col = coordinates[1];
+        int newRow = position.row() + direction;
+        int column = position.column();
 
-        if (!isInsideBoard(board, newRow, col)) {
+        if (!board.isInsideBoard(newRow, column)) {
             return;
         }
 
-        int[] diagonalColumns = {col - 1, col + 1};
+        int[] diagonalColumns = {column - 1, column + 1};
 
-        for (int newCol : diagonalColumns) {
-            if (!isInsideBoard(board, newRow, newCol)) {
+        for (int newColumn : diagonalColumns) {
+            if (!board.isInsideBoard(newRow, newColumn)) {
                 continue;
             }
 
-            String square = board.getSquareName(newRow, newCol);
+            Square square = new Square(newRow, newColumn);
             Piece target = board.getPieceAt(square);
 
             if (isOpponentPiece(target)) {
@@ -72,26 +74,23 @@ public class Pawn extends Piece {
     }
 
     @Override
-    public List<String> getPossibleMoves(Board board, String position) {
-
-        List<String> possibleMoves = new ArrayList<>();
-        int[] coordinates = board.parseCoordinates(position);
+    public List<Square> getPossibleMoves(Board board, Square position) {
+        List<Square> possibleMoves = new ArrayList<>();
         int direction = getColor() == PieceColor.WHITE ? -1 : 1;
 
-        addForwardMoves(board, coordinates, direction, possibleMoves);
-        addDiagonalCaptures(board, coordinates, direction, possibleMoves);
+        addForwardMoves(board, position, direction, possibleMoves);
+        addDiagonalCaptures(board, position, direction, possibleMoves);
+
         return possibleMoves;
     }
 
     @Override
-    public boolean canAttack(Board board, String from, String targetSquare) {
-        int[] fromCoords = board.parseCoordinates(from);
-        int[] targetCoords = board.parseCoordinates(targetSquare);
+    public boolean canAttack(Board board, Square from, Square targetSquare) {
+        int direction = getColor() == PieceColor.WHITE ? -1 : 1;
 
-        int direction = (getColor() == PieceColor.WHITE) ? -1 : 1;
-        int rowDiff = targetCoords[0] - fromCoords[0];
-        int colDiff = Math.abs(targetCoords[1] - fromCoords[1]);
+        int rowDifference = targetSquare.row() - from.row();
+        int columnDifference = Math.abs(targetSquare.column() - from.column());
 
-        return rowDiff == direction && colDiff == 1;
+        return rowDifference == direction && columnDifference == 1;
     }
 }

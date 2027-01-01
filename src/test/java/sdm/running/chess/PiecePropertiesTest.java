@@ -18,11 +18,14 @@ class PiecePropertiesTest {
         Board board = new Board();
 
         Piece piece = createPiece(pieceType, color);
-        String position = board.getSquareName(row, col);
+        Square position = new Square(row, col);
 
-        Assertions.assertDoesNotThrow(
-                () -> piece.getPossibleMoves(board, position)
-                        .forEach(board::parseCoordinates)
+        Assertions.assertTrue(
+                piece.getPossibleMoves(board, position).stream()
+                        .allMatch(destination -> board.isInsideBoard(
+                                destination.row(),
+                                destination.column())),
+                "All possible moves must remain within board bounds"
         );
     }
 
@@ -37,7 +40,7 @@ class PiecePropertiesTest {
         Board board = new Board();
 
         Piece piece = createPiece(pieceType, color);
-        String position = board.getSquareName(row, col);
+        Square position = new Square(row, col);
 
         int startingIndex = row * board.getColumnCount() + col;
 
@@ -47,9 +50,10 @@ class PiecePropertiesTest {
         Map<Integer, PieceColor> generatedSquares = new HashMap<>(occupiedSquares);
 
         if (!reachableSquares.isEmpty()) {
-            int[] coordinates = board.parseCoordinates(reachableSquares.get(0));
-            int destinationIndex = coordinates[0] * board.getColumnCount()
-                    + coordinates[1];
+            Square destination = reachableSquares.get(0);
+
+            int destinationIndex = destination.row() * board.getColumnCount()
+                    + destination.column();
 
             generatedSquares.put(destinationIndex, color);
         }
@@ -62,7 +66,7 @@ class PiecePropertiesTest {
                 int occupiedRow = squareIndex / board.getColumnCount();
                 int occupiedCol = squareIndex % board.getColumnCount();
 
-                String square = board.getSquareName(occupiedRow, occupiedCol);
+                Square square = new Square(occupiedRow, occupiedCol);
 
                 board.placePiece(new Pawn(entry.getValue()), square);
             }
@@ -88,42 +92,36 @@ class PiecePropertiesTest {
         Board board = new Board();
 
         Piece piece = createPiece(pieceType, color);
-        String position = board.getSquareName(row, col);
+        Square position = new Square(row, col);
 
         // Diagonal pawn captures
         if (pieceType == PieceType.PAWN) {
             int direction = color == PieceColor.WHITE ? -1 : 1;
             int targetRow = row + direction;
 
-            if (targetRow >= 0 && targetRow < board.getRowCount()) {
+            if (board.isInsideBoard(targetRow, col)) {
                 PieceColor opponentColor = color == PieceColor.WHITE
                         ? PieceColor.BLACK
                         : PieceColor.WHITE;
 
                 for (int targetCol : new int[]{col - 1, col + 1}) {
-                    if (targetCol >= 0 && targetCol < board.getColumnCount()) {
-                        String targetSquare = board.getSquareName(targetRow, targetCol);
+                    if (board.isInsideBoard(targetRow, targetCol)) {
+                        Square targetSquare = new Square(targetRow, targetCol);
                         board.placePiece(new Pawn(opponentColor), targetSquare);
                     }
                 }
             }
         }
 
-        int[] startingCoordinates = board.parseCoordinates(position);
-
         Assertions.assertTrue(
                 piece.getPossibleMoves(board, position).stream()
-                        .allMatch(destination -> {
-                            int[] destinationCoordinates = board.parseCoordinates(destination);
-
-                            return respectsMovementGeometry(
-                                    board,
-                                    pieceType,
-                                    color,
-                                    startingCoordinates,
-                                    destinationCoordinates
-                            );
-                        }),
+                        .allMatch(destination -> respectsMovementGeometry(
+                                board,
+                                pieceType,
+                                color,
+                                position,
+                                destination
+                        )),
                 pieceType + " returned a destination outside its movement geometry"
         );
     }
@@ -161,11 +159,11 @@ class PiecePropertiesTest {
             Board board,
             PieceType pieceType,
             PieceColor color,
-            int[] start,
-            int[] destination) {
+            Square start,
+            Square destination) {
 
-        int rowDifference = destination[0] - start[0];
-        int colDifference = destination[1] - start[1];
+        int rowDifference = destination.row() - start.row();
+        int colDifference = destination.column() - start.column();
 
         int absRow = Math.abs(rowDifference);
         int absCol = Math.abs(colDifference);
@@ -177,7 +175,7 @@ class PiecePropertiesTest {
                     || isDiagonalMove(absRow, absCol);
             case KNIGHT -> isKnightMove(absRow, absCol);
             case KING -> isKingMove(absRow, absCol);
-            case PAWN -> isPawnMove(board, color, start[0], rowDifference, absCol);
+            case PAWN -> isPawnMove(board, color, start.row(), rowDifference, absCol);
         };
     }
 

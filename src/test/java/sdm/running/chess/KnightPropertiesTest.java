@@ -20,9 +20,9 @@ class KnightPropertiesTest {
         Board clutteredBoard = new Board();
 
         Piece knight = new Knight(color);
-        String position = emptyBoard.getSquareName(row, col);
+        Square position = new Square(row, col);
 
-        Set<String> expectedMoves = new HashSet<>(
+        Set<Square> expectedMoves = new HashSet<>(
                 knight.getPossibleMoves(emptyBoard, position)
         );
 
@@ -37,7 +37,7 @@ class KnightPropertiesTest {
                 occupiedSquares
         );
 
-        Set<String> actualMoves = new HashSet<>(
+        Set<Square> actualMoves = new HashSet<>(
                 knight.getPossibleMoves(clutteredBoard, position)
         );
 
@@ -60,8 +60,8 @@ class KnightPropertiesTest {
             int adjacentRow = row + offset[0];
             int adjacentCol = col + offset[1];
 
-            if (isInsideBoard(board, adjacentRow, adjacentCol)) {
-                String adjacentSquare = board.getSquareName(adjacentRow, adjacentCol);
+            if (board.isInsideBoard(adjacentRow, adjacentCol)) {
+                Square adjacentSquare = new Square(adjacentRow, adjacentCol);
                 board.placePiece(new Pawn(PieceColor.WHITE), adjacentSquare);
             }
         }
@@ -70,7 +70,7 @@ class KnightPropertiesTest {
     private void populateBoardWithAdditionalPieces(
             Board board,
             int startingIndex,
-            Set<String> expectedMoves,
+            Set<Square> expectedMoves,
             Map<Integer, PieceColor> occupiedSquares) {
 
         for (Map.Entry<Integer, PieceColor> entry : occupiedSquares.entrySet()) {
@@ -79,18 +79,15 @@ class KnightPropertiesTest {
             if (squareIndex != startingIndex) {
                 int occupiedRow = squareIndex / board.getColumnCount();
                 int occupiedCol = squareIndex % board.getColumnCount();
-                String occupiedSquare = board.getSquareName(occupiedRow, occupiedCol);
 
-                if (!expectedMoves.contains(occupiedSquare) && !board.isOccupied(occupiedSquare)) {
+                Square occupiedSquare = new Square(occupiedRow, occupiedCol);
+
+                if (!expectedMoves.contains(occupiedSquare)
+                        && !board.isOccupied(occupiedSquare)) {
                     board.placePiece(new Pawn(entry.getValue()), occupiedSquare);
                 }
             }
         }
-    }
-
-    private boolean isInsideBoard(Board board, int row, int col) {
-        return row >= 0 && row < board.getRowCount()
-                && col >= 0 && col < board.getColumnCount();
     }
 
     @Provide

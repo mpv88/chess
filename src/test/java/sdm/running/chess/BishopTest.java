@@ -7,6 +7,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BishopTest {
 
@@ -20,125 +22,172 @@ class BishopTest {
     @Test
     void shouldTraverseAllDiagonalSquaresOnEmptyBoard() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "d4");
+        Square position = Square.fromNotation("d4");
+        board.placePiece(bishop, position);
 
         assertEquals(
-                Set.of("c3", "b2", "a1", "e5", "f6", "g7", "h8",
-                        "c5", "b6", "a7", "e3", "f2", "g1"),
-                new HashSet<>(bishop.getPossibleMoves(board, "d4"))
+                Set.of(
+                        Square.fromNotation("c3"), Square.fromNotation("b2"),
+                        Square.fromNotation("a1"), Square.fromNotation("e5"),
+                        Square.fromNotation("f6"), Square.fromNotation("g7"),
+                        Square.fromNotation("h8"), Square.fromNotation("c5"),
+                        Square.fromNotation("b6"), Square.fromNotation("a7"),
+                        Square.fromNotation("e3"), Square.fromNotation("f2"),
+                        Square.fromNotation("g1")
+                ),
+                new HashSet<>(bishop.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldRespectBoardBoundaries() {
         Bishop bishop = new Bishop(PieceColor.BLACK);
-        board.placePiece(bishop, "a1");
+        Square position = Square.fromNotation("a1");
+        board.placePiece(bishop, position);
 
         assertEquals(
-                Set.of("b2", "c3", "d4", "e5", "f6", "g7", "h8"),
-                new HashSet<>(bishop.getPossibleMoves(board, "a1"))
+                Set.of(
+                        Square.fromNotation("b2"), Square.fromNotation("c3"),
+                        Square.fromNotation("d4"), Square.fromNotation("e5"),
+                        Square.fromNotation("f6"), Square.fromNotation("g7"),
+                        Square.fromNotation("h8")
+                ),
+                new HashSet<>(bishop.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleFriendlyPiecesBlockingCorrectly() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(bishop, position);
 
-        board.placePiece(new Pawn(PieceColor.WHITE), "d6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f4");
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f4"));
 
-        assertEquals(Set.of("d4", "c3", "b2", "a1", "f6", "g7", "h8"),
-                new HashSet<>(bishop.getPossibleMoves(board, "e5"))
+        assertEquals(
+                Set.of(
+                        Square.fromNotation("d4"), Square.fromNotation("c3"),
+                        Square.fromNotation("b2"), Square.fromNotation("a1"),
+                        Square.fromNotation("f6"), Square.fromNotation("g7"),
+                        Square.fromNotation("h8")
+                ),
+                new HashSet<>(bishop.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleOpponentPiecesBlockingCorrectly() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(bishop, position);
 
-        board.placePiece(new Pawn(PieceColor.BLACK), "d6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f4");
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f4"));
 
-        assertEquals(Set.of("d4", "c3", "b2", "a1", "f6", "g7", "h8", "d6", "f4"),
-                new HashSet<>(bishop.getPossibleMoves(board, "e5"))
+        assertEquals(
+                Set.of(
+                        Square.fromNotation("d4"), Square.fromNotation("c3"),
+                        Square.fromNotation("b2"), Square.fromNotation("a1"),
+                        Square.fromNotation("f6"), Square.fromNotation("g7"),
+                        Square.fromNotation("h8"), Square.fromNotation("d6"),
+                        Square.fromNotation("f4")
+                ),
+                new HashSet<>(bishop.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleMultipleBlockersIndependently() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(bishop, position);
 
-        board.placePiece(new Pawn(PieceColor.BLACK), "d6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f4");
-        board.placePiece(new Pawn(PieceColor.BLACK), "d4");
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f4"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d4"));
 
-        assertEquals(Set.of("d4", "f6", "g7", "h8", "d6"),
-                new HashSet<>(bishop.getPossibleMoves(board, "e5"))
+        assertEquals(
+                Set.of(
+                        Square.fromNotation("d4"), Square.fromNotation("f6"),
+                        Square.fromNotation("g7"), Square.fromNotation("h8"),
+                        Square.fromNotation("d6")
+                ),
+                new HashSet<>(bishop.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleNoAvailableMoves() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(bishop, position);
 
-        board.placePiece(new Pawn(PieceColor.WHITE), "d6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "d4");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f6");
-        board.placePiece(new Pawn(PieceColor.WHITE), "f4");
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("d4"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f6"));
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("f4"));
 
-        assertEquals(Set.of(),
-                new HashSet<>(bishop.getPossibleMoves(board, "e5"))
+        assertEquals(
+                Set.of(),
+                new HashSet<>(bishop.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldHandleCaptureOnAllSides() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(bishop, position);
 
-        board.placePiece(new Pawn(PieceColor.BLACK), "d6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "d4");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f4");
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d4"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f4"));
 
-        assertEquals(Set.of("d6", "d4", "f6", "f4"),
-                new HashSet<>(bishop.getPossibleMoves(board, "e5"))
+        assertEquals(
+                Set.of(
+                        Square.fromNotation("d6"), Square.fromNotation("d4"),
+                        Square.fromNotation("f6"), Square.fromNotation("f4")
+                ),
+                new HashSet<>(bishop.getPossibleMoves(board, position))
         );
     }
 
     @Test
     void shouldAttackFriendlyOccupiedSquare() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "e5");
-        board.placePiece(new Pawn(PieceColor.WHITE), "d6");
+        Square position = Square.fromNotation("e5");
+        Square target = Square.fromNotation("d6");
+        board.placePiece(bishop, position);
+        board.placePiece(new Pawn(PieceColor.WHITE), target);
 
-        assertEquals(true, bishop.canAttack(board, "e5", "d6"));
+        assertTrue(bishop.canAttack(board, position, target));
     }
 
     @Test
     void shouldNotAttackBeyondFriendlyBlocker() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "e5");
-        board.placePiece(new Pawn(PieceColor.WHITE), "d6");
+        Square position = Square.fromNotation("e5");
+        Square target = Square.fromNotation("c7");
+        board.placePiece(bishop, position);
+        board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("d6"));
 
-        assertEquals(false, bishop.canAttack(board, "e5", "c7"));
+        assertFalse(bishop.canAttack(board, position, target));
     }
 
     @Test
     void shouldNotModifyBoardWhenCalculatingPossibleMoves() {
         Bishop bishop = new Bishop(PieceColor.WHITE);
-        board.placePiece(bishop, "e5");
+        Square position = Square.fromNotation("e5");
+        board.placePiece(bishop, position);
 
-        board.placePiece(new Pawn(PieceColor.BLACK), "d6");
-        board.placePiece(new Pawn(PieceColor.BLACK), "f4");
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d6"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("f4"));
 
         String boardBefore = board.toString();
 
-        bishop.getPossibleMoves(board, "e5");
+        bishop.getPossibleMoves(board, position);
 
         assertEquals(boardBefore, board.toString());
     }

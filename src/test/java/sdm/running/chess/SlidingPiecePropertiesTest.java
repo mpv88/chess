@@ -1,10 +1,11 @@
 package sdm.running.chess;
 
 import net.jqwik.api.*;
-import org.junit.jupiter.api.Assertions;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class SlidingPiecePropertiesTest {
 
@@ -22,9 +23,9 @@ class SlidingPiecePropertiesTest {
 
         // Set a central starting position
         int row = board.getRowCount() / 2;
-        int col = board.getColumnCount() / 2;
+        int column = board.getColumnCount() / 2;
 
-        String position = board.getSquareName(row, col);
+        Square position = new Square(row, column);
 
         int[][] directions = getSlidingDirections(pieceType);
 
@@ -32,32 +33,34 @@ class SlidingPiecePropertiesTest {
         int[] direction = directions[directionIndex % directions.length];
 
         int rowStep = direction[0];
-        int colStep = direction[1];
+        int columnStep = direction[1];
 
         // Place the blocker
         int blockerRow = row + rowStep * blockerDistance;
-        int blockerCol = col + colStep * blockerDistance;
+        int blockerColumn = column + columnStep * blockerDistance;
 
-        String blockerSquare = board.getSquareName(blockerRow, blockerCol);
+        Square blockerSquare = new Square(blockerRow, blockerColumn);
 
         board.placePiece(new Pawn(blockerColor), blockerSquare);
 
         // Collect all squares beyond the blocker
-        List<String> squaresBeyondBlocker = new ArrayList<>();
+        List<Square> squaresBeyondBlocker = new ArrayList<>();
 
         int nextRow = blockerRow + rowStep;
-        int nextCol = blockerCol + colStep;
+        int nextColumn = blockerColumn + columnStep;
 
-        while (isInsideBoard(board, nextRow, nextCol)) {
-            squaresBeyondBlocker.add(board.getSquareName(nextRow, nextCol));
+        while (board.isInsideBoard(nextRow, nextColumn)) {
+            squaresBeyondBlocker.add(new Square(nextRow, nextColumn));
 
             nextRow += rowStep;
-            nextCol += colStep;
+            nextColumn += columnStep;
         }
 
-        Assertions.assertTrue(
-                piece.getPossibleMoves(board, position).stream()
-                        .noneMatch(squaresBeyondBlocker::contains),
+        boolean canMoveBeyondBlocker = piece.getPossibleMoves(board, position).stream()
+                .anyMatch(squaresBeyondBlocker::contains);
+
+        assertFalse(
+                canMoveBeyondBlocker,
                 "Sliding pieces must not move beyond an occupied square"
         );
     }
@@ -82,19 +85,14 @@ class SlidingPiecePropertiesTest {
         Board board = new Board();
 
         int row = board.getRowCount() / 2;
-        int col = board.getColumnCount() / 2;
+        int column = board.getColumnCount() / 2;
 
         int maxDistance = Math.min(
                 Math.min(row, board.getRowCount() - 1 - row),
-                Math.min(col, board.getColumnCount() - 1 - col)
+                Math.min(column, board.getColumnCount() - 1 - column)
         );
 
         return Arbitraries.integers().between(1, maxDistance - 1);
-    }
-
-    private boolean isInsideBoard(Board board, int row, int col) {
-        return row >= 0 && row < board.getRowCount()
-                && col >= 0 && col < board.getColumnCount();
     }
 
     private int[][] getSlidingDirections(PieceType pieceType) {

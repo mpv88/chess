@@ -17,21 +17,18 @@ public class Knight extends Piece {
     }
 
     @Override
-    public List<String> getPossibleMoves(Board board, String position) {
-        List<String> possibleMoves = new ArrayList<>();
-        int[] coordinates = board.parseCoordinates(position);
-        int row = coordinates[0];
-        int col = coordinates[1];
+    public List<Square> getPossibleMoves(Board board, Square position) {
+        List<Square> possibleMoves = new ArrayList<>();
 
         for (int[] direction : DIRECTIONS) {
-            int newRow = row + direction[0];
-            int newCol = col + direction[1];
+            int newRow = position.row() + direction[0];
+            int newCol = position.column() + direction[1];
 
-            if (!isInsideBoard(board, newRow, newCol)) {
+            if (!board.isInsideBoard(newRow, newCol)) {
                 continue;
             }
 
-            String square = board.getSquareName(newRow, newCol);
+            Square square = new Square(newRow, newCol);
             Piece target = board.getPieceAt(square);
 
             if (!isFriendlyPiece(target)) {
@@ -43,12 +40,9 @@ public class Knight extends Piece {
     }
 
     @Override
-    public boolean canAttack(Board board, String from, String targetSquare) {
-        int[] fromCoordinates = board.parseCoordinates(from);
-        int[] targetCoordinates = board.parseCoordinates(targetSquare);
-
-        int rowDifference = targetCoordinates[0] - fromCoordinates[0];
-        int colDifference = targetCoordinates[1] - fromCoordinates[1];
+    public boolean canAttack(Board board, Square from, Square targetSquare) {
+        int rowDifference = targetSquare.row() - from.row();
+        int colDifference = targetSquare.column() - from.column();
 
         for (int[] direction : DIRECTIONS) {
             if (rowDifference == direction[0] && colDifference == direction[1]) {

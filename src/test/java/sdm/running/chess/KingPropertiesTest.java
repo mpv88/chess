@@ -17,9 +17,9 @@ class KingPropertiesTest {
         Board board = new Board();
 
         King king = new King(color);
-        String position = board.getSquareName(row, col);
+        Square position = new Square(row, col);
 
-        Set<String> expectedMoves = new HashSet<>();
+        Set<Square> expectedMoves = new HashSet<>();
 
         for (int rowOffset = -1; rowOffset <= 1; rowOffset++) {
             for (int colOffset = -1; colOffset <= 1; colOffset++) {
@@ -31,8 +31,8 @@ class KingPropertiesTest {
                 int targetRow = row + rowOffset;
                 int targetCol = col + colOffset;
 
-                if (isInsideBoard(board, targetRow, targetCol)) {
-                    expectedMoves.add(board.getSquareName(targetRow, targetCol));
+                if (board.isInsideBoard(targetRow, targetCol)) {
+                    expectedMoves.add(new Square(targetRow, targetCol));
                 }
             }
         }
@@ -56,8 +56,8 @@ class KingPropertiesTest {
 
         King king = new King(color);
 
-        String position = board.getSquareName(row, col);
-        String targetSquare = board.getSquareName(targetRow, targetCol);
+        Square position = new Square(row, col);
+        Square targetSquare = new Square(targetRow, targetCol);
 
         int rowDifference = Math.abs(targetRow - row);
         int colDifference = Math.abs(targetCol - col);
@@ -99,12 +99,12 @@ class KingPropertiesTest {
         int targetRow = row + direction[0];
         int targetCol = col + direction[1];
 
-        if (!isInsideBoard(board, targetRow, targetCol)) {
+        if (!board.isInsideBoard(targetRow, targetCol)) {
             return;
         }
 
-        String position = board.getSquareName(row, col);
-        String targetSquare = board.getSquareName(targetRow, targetCol);
+        Square position = new Square(row, col);
+        Square targetSquare = new Square(targetRow, targetCol);
 
         board.placePiece(new Pawn(targetColor), targetSquare);
 
@@ -133,10 +133,5 @@ class KingPropertiesTest {
     @Provide
     Arbitrary<Integer> directionIndexes() {
         return Arbitraries.integers().between(0, 7);
-    }
-
-    private boolean isInsideBoard(Board board, int row, int col) {
-        return row >= 0 && row < board.getRowCount()
-                && col >= 0 && col < board.getColumnCount();
     }
 }

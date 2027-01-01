@@ -27,18 +27,8 @@ class GameTest {
     @Test
     void shouldInitializeBoardWith32Pieces() {
         Game game = new Game();
-        Board board = game.getBoard();
 
-        int pieceCount = 0;
-        for (int row = 0; row < board.getRowCount(); row++) {
-            for (int col = 0; col < board.getColumnCount(); col++) {
-                if (board.getPieceAt(board.getSquareName(row, col)) != null) {
-                    pieceCount++;
-                }
-            }
-        }
-
-        assertEquals(32, pieceCount);
+        assertEquals(32, game.getBoard().getOccupiedSquares().size());
     }
 
     @Test
@@ -46,14 +36,8 @@ class GameTest {
         Game game = new Game();
         Board board = game.getBoard();
 
-        int emptyCount = 0;
-        for (int row = 0; row < board.getRowCount(); row++) {
-            for (int col = 0; col < board.getColumnCount(); col++) {
-                if (board.getPieceAt(board.getSquareName(row, col)) == null) {
-                    emptyCount++;
-                }
-            }
-        }
+        int totalSquares = board.getRowCount() * board.getColumnCount();
+        int emptyCount = totalSquares - board.getOccupiedSquares().size();
 
         assertEquals(32, emptyCount);
     }
@@ -79,10 +63,15 @@ class GameTest {
             "a8, ROOK", "b8, KNIGHT", "c8, BISHOP", "d8, QUEEN",
             "e8, KING", "f8, BISHOP", "g8, KNIGHT", "h8, ROOK"
     })
-    void shouldInitializeBackRanksWithCorrectPieces(String square, PieceType expectedType) {
+    void shouldInitializeBackRanksWithCorrectPieces(
+            String square, PieceType expectedType) {
+
         Game game = new Game();
 
-        assertEquals(expectedType, game.getBoard().getPieceAt(square).getType());
+        assertEquals(
+                expectedType,
+                game.getBoard().getPieceAt(Square.fromNotation(square)).getType()
+        );
     }
 
     @ParameterizedTest
@@ -93,7 +82,10 @@ class GameTest {
     void shouldInitializeWhiteStartingRanksWithWhitePieces(String square) {
         Game game = new Game();
 
-        assertEquals(PieceColor.WHITE, game.getBoard().getPieceAt(square).getColor());
+        assertEquals(
+                PieceColor.WHITE,
+                game.getBoard().getPieceAt(Square.fromNotation(square)).getColor()
+        );
     }
 
     @ParameterizedTest
@@ -104,7 +96,10 @@ class GameTest {
     void shouldInitializeBlackStartingRanksWithBlackPieces(String square) {
         Game game = new Game();
 
-        assertEquals(PieceColor.BLACK, game.getBoard().getPieceAt(square).getColor());
+        assertEquals(
+                PieceColor.BLACK,
+                game.getBoard().getPieceAt(Square.fromNotation(square)).getColor()
+        );
     }
 
     @ParameterizedTest
@@ -115,7 +110,10 @@ class GameTest {
     void shouldInitializePawnRanksWithPawns(String square) {
         Game game = new Game();
 
-        assertEquals(PieceType.PAWN, game.getBoard().getPieceAt(square).getType());
+        assertEquals(
+                PieceType.PAWN,
+                game.getBoard().getPieceAt(Square.fromNotation(square)).getType()
+        );
     }
 
     @Test
@@ -129,37 +127,43 @@ class GameTest {
     void shouldSwitchTurnAfterValidWhiteMove() {
         Game game = new Game();
 
-        game.move("e2", "e4");
+        game.move(Square.fromNotation("e2"), Square.fromNotation("e4"));
 
         assertEquals(PieceColor.BLACK, game.getCurrentTurn());
-        assertNull(game.getBoard().getPieceAt("e2"));
-        assertNotNull(game.getBoard().getPieceAt("e4"));
+        assertNull(game.getBoard().getPieceAt(Square.fromNotation("e2")));
+        assertNotNull(game.getBoard().getPieceAt(Square.fromNotation("e4")));
     }
 
     @Test
     void shouldAllowBlackToMoveAfterWhiteTurn() {
         Game game = new Game();
 
-        game.move("e2", "e4");
-        game.move("e7", "e5");
+        game.move(Square.fromNotation("e2"), Square.fromNotation("e4"));
+        game.move(Square.fromNotation("e7"), Square.fromNotation("e5"));
 
         assertEquals(PieceColor.WHITE, game.getCurrentTurn());
-        assertNull(game.getBoard().getPieceAt("e7"));
-        assertNotNull(game.getBoard().getPieceAt("e5"));
+        assertNull(game.getBoard().getPieceAt(Square.fromNotation("e7")));
+        assertNotNull(game.getBoard().getPieceAt(Square.fromNotation("e5")));
     }
 
     @Test
     void shouldExecuteCaptureAndSwitchTurn() {
         Game game = new Game();
 
-        game.move("e2", "e4");
-        game.move("d7", "d5");
-        game.move("e4", "d5");
+        game.move(Square.fromNotation("e2"), Square.fromNotation("e4"));
+        game.move(Square.fromNotation("d7"), Square.fromNotation("d5"));
+        game.move(Square.fromNotation("e4"), Square.fromNotation("d5"));
 
         assertEquals(PieceColor.BLACK, game.getCurrentTurn());
-        assertNull(game.getBoard().getPieceAt("e4"));
-        assertEquals(PieceColor.WHITE, game.getBoard().getPieceAt("d5").getColor());
-        assertEquals(PieceType.PAWN, game.getBoard().getPieceAt("d5").getType());
+        assertNull(game.getBoard().getPieceAt(Square.fromNotation("e4")));
+        assertEquals(
+                PieceColor.WHITE,
+                game.getBoard().getPieceAt(Square.fromNotation("d5")).getColor()
+        );
+        assertEquals(
+                PieceType.PAWN,
+                game.getBoard().getPieceAt(Square.fromNotation("d5")).getType()
+        );
     }
 
     @Test
@@ -168,7 +172,12 @@ class GameTest {
         String originalBoard = game.getBoard().toString();
         PieceColor originalTurn = game.getCurrentTurn();
 
-        assertThrows(IllegalArgumentException.class, () -> game.move("a2", "a5"));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> game.move(
+                        Square.fromNotation("a2"),
+                        Square.fromNotation("a5"))
+        );
 
         assertEquals(originalBoard, game.getBoard().toString());
         assertEquals(originalTurn, game.getCurrentTurn());
@@ -187,8 +196,8 @@ class GameTest {
         };
 
         for (String[] move : legalMoves) {
-            String from = move[0];
-            String to = move[1];
+            Square from = Square.fromNotation(move[0]);
+            Square to = Square.fromNotation(move[1]);
 
             PieceColor turnBefore = game.getCurrentTurn();
             int piecesBefore = countAllPieces(game.getBoard());
@@ -204,8 +213,10 @@ class GameTest {
             int expectedCount = wasCapture ? piecesBefore - 1 : piecesBefore;
             assertEquals(expectedCount, countAllPieces(game.getBoard()));
 
-            assertEquals(1, countPieces(game.getBoard(), PieceType.KING, PieceColor.WHITE));
-            assertEquals(1, countPieces(game.getBoard(), PieceType.KING, PieceColor.BLACK));
+            assertEquals(1, countPieces(
+                    game.getBoard(), PieceType.KING, PieceColor.WHITE));
+            assertEquals(1, countPieces(
+                    game.getBoard(), PieceType.KING, PieceColor.BLACK));
 
             assertFalse(attackDetector.isKingInCheck(game.getBoard(), turnBefore));
         }
@@ -214,13 +225,9 @@ class GameTest {
     private int countPieces(Board board, PieceColor color) {
         int count = 0;
 
-        for (int row = 0; row < board.getRowCount(); row++) {
-            for (int col = 0; col < board.getColumnCount(); col++) {
-                Piece piece = board.getPieceAt(board.getSquareName(row, col));
-
-                if (piece != null && piece.getColor() == color) {
-                    count++;
-                }
+        for (Piece piece : board.getOccupiedSquares().values()) {
+            if (piece.getColor() == color) {
+                count++;
             }
         }
 
@@ -228,29 +235,15 @@ class GameTest {
     }
 
     private int countAllPieces(Board board) {
-        int count = 0;
-
-        for (int row = 0; row < board.getRowCount(); row++) {
-            for (int col = 0; col < board.getColumnCount(); col++) {
-                if (board.getPieceAt(board.getSquareName(row, col)) != null) {
-                    count++;
-                }
-            }
-        }
-
-        return count;
+        return board.getOccupiedSquares().size();
     }
 
     private int countPieces(Board board, PieceType type, PieceColor color) {
         int count = 0;
 
-        for (int row = 0; row < board.getRowCount(); row++) {
-            for (int col = 0; col < board.getColumnCount(); col++) {
-                Piece piece = board.getPieceAt(board.getSquareName(row, col));
-
-                if (piece != null && piece.getType() == type && piece.getColor() == color) {
-                    count++;
-                }
+        for (Piece piece : board.getOccupiedSquares().values()) {
+            if (piece.getType() == type && piece.getColor() == color) {
+                count++;
             }
         }
 

@@ -27,12 +27,12 @@ class PieceTest {
         }
 
         @Override
-        public List<String> getPossibleMoves(Board board, String position) {
+        public List<Square> getPossibleMoves(Board board, Square position) {
             return List.of();
         }
 
         @Override
-        public boolean canAttack(Board board, String from, String targetSquare) {
+        public boolean canAttack(Board board, Square from, Square targetSquare) {
             return false;
         }
     }

@@ -2,12 +2,7 @@ package sdm.running.chess;
 
 public class Game {
 
-    private final Board board;
-    private final MoveValidator moveValidator = new MoveValidator();
-    private final MoveExecutor moveExecutor = new MoveExecutor();
-    private PieceColor currentTurn = PieceColor.WHITE;
-
-    private static final PieceType[] backRank = {
+    private static final PieceType[] BACK_RANK = {
             PieceType.ROOK,
             PieceType.KNIGHT,
             PieceType.BISHOP,
@@ -17,6 +12,11 @@ public class Game {
             PieceType.KNIGHT,
             PieceType.ROOK
     };
+
+    private final Board board;
+    private final MoveValidator moveValidator = new MoveValidator();
+    private final MoveExecutor moveExecutor = new MoveExecutor();
+    private PieceColor currentTurn = PieceColor.WHITE;
 
     public Game() {
         this.board = new Board();
@@ -31,16 +31,24 @@ public class Game {
     }
 
     private void initializeBackRank(PieceColor color) {
-        for (int i = 0; i < backRank.length; i++) {
-            Piece piece = createPiece(backRank[i], color);
-            board.placePiece(piece, "" + (char) ('a' + i) + (color == PieceColor.WHITE ? "1" : "8"));
+        int row = color == PieceColor.WHITE
+                ? board.getRowCount() - 1
+                : 0;
+
+        for (int column = 0; column < BACK_RANK.length; column++) {
+            Piece piece = createPiece(BACK_RANK[column], color);
+            board.placePiece(piece, new Square(row, column));
         }
     }
 
     private void initializePawnRank(PieceColor color) {
-        for (int i = 0; i < 8; i++) {
+        int row = color == PieceColor.WHITE
+                ? board.getRowCount() - 2
+                : 1;
+
+        for (int column = 0; column < board.getColumnCount(); column++) {
             Piece pawn = createPiece(PieceType.PAWN, color);
-            board.placePiece(pawn, "" + (char) ('a' + i) + (color == PieceColor.WHITE ? "2" : "7"));
+            board.placePiece(pawn, new Square(row, column));
         }
     }
 
@@ -59,7 +67,7 @@ public class Game {
         return currentTurn;
     }
 
-    public void move(String from, String to) {
+    public void move(Square from, Square to) {
         Move move = new Move(from, to, null);
 
         moveValidator.validate(board, move, currentTurn);

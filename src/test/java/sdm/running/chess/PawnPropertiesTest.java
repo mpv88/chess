@@ -12,25 +12,25 @@ class PawnPropertiesTest {
     void pawnForwardMovesRespectDirectionAndOccupancy(
             @ForAll PieceColor color,
             @ForAll("rows") int row,
-            @ForAll("columns") int col,
+            @ForAll("columns") int column,
             @ForAll("occupiedSquares") Map<Integer, PieceColor> occupiedSquares) {
 
         Board board = new Board();
         Piece pawn = new Pawn(color);
-        String position = board.getSquareName(row, col);
+        Square position = new Square(row, column);
 
-        int startingIndex = row * board.getColumnCount() + col;
+        int startingIndex = row * board.getColumnCount() + column;
         populateBoardWithPawns(board, startingIndex, occupiedSquares);
 
         int direction = color == PieceColor.WHITE ? -1 : 1;
         int startingRow = color == PieceColor.WHITE ? board.getRowCount() - 2 : 1;
 
-        List<String> moves = pawn.getPossibleMoves(board, position);
+        List<Square> moves = pawn.getPossibleMoves(board, position);
 
         boolean validForwardMoves = moves.stream()
-                .filter(destination -> board.parseCoordinates(destination)[1] == col)
+                .filter(destination -> destination.column() == column)
                 .allMatch(destination -> {
-                    int destinationRow = board.parseCoordinates(destination)[0];
+                    int destinationRow = destination.row();
                     int rowDifference = destinationRow - row;
 
                     boolean isSingleStep = rowDifference == direction;
@@ -46,8 +46,7 @@ class PawnPropertiesTest {
                     }
 
                     if (isDoubleStep) {
-                        String intermediateSquare = board.getSquareName(
-                                row + direction, col);
+                        Square intermediateSquare = new Square(row + direction, column);
                         return !board.isOccupied(intermediateSquare);
                     }
 
@@ -64,35 +63,30 @@ class PawnPropertiesTest {
     void pawnDiagonalMovesCaptureOnlyOpponents(
             @ForAll PieceColor color,
             @ForAll("rows") int row,
-            @ForAll("columns") int col,
+            @ForAll("columns") int column,
             @ForAll("occupiedSquares") Map<Integer, PieceColor> occupiedSquares) {
 
         Board board = new Board();
         Piece pawn = new Pawn(color);
-        String position = board.getSquareName(row, col);
+        Square position = new Square(row, column);
 
-        int startingIndex = row * board.getColumnCount() + col;
+        int startingIndex = row * board.getColumnCount() + column;
         populateBoardWithPawns(board, startingIndex, occupiedSquares);
 
         int direction = color == PieceColor.WHITE ? -1 : 1;
 
-        List<String> moves = pawn.getPossibleMoves(board, position);
+        List<Square> moves = pawn.getPossibleMoves(board, position);
 
         boolean validDiagonalMoves = moves.stream()
-                .filter(destination -> {
-                    int destinationCol = board.parseCoordinates(destination)[1];
-                    return destinationCol != col;
-                })
+                .filter(destination -> destination.column() != column)
                 .allMatch(destination -> {
-                    int[] coordinates = board.parseCoordinates(destination);
-
-                    int rowDifference = coordinates[0] - row;
-                    int colDifference = Math.abs(coordinates[1] - col);
+                    int rowDifference = destination.row() - row;
+                    int columnDifference = Math.abs(destination.column() - column);
 
                     Piece target = board.getPieceAt(destination);
 
                     boolean isDiagonalStep = rowDifference == direction
-                            && colDifference == 1;
+                            && columnDifference == 1;
 
                     boolean isOpponentPiece = target != null
                             && target.getColor() != color;
@@ -119,8 +113,8 @@ class PawnPropertiesTest {
             }
 
             int occupiedRow = squareIndex / board.getColumnCount();
-            int occupiedCol = squareIndex % board.getColumnCount();
-            String occupiedSquare = board.getSquareName(occupiedRow, occupiedCol);
+            int occupiedColumn = squareIndex % board.getColumnCount();
+            Square occupiedSquare = new Square(occupiedRow, occupiedColumn);
 
             board.placePiece(new Pawn(entry.getValue()), occupiedSquare);
         }

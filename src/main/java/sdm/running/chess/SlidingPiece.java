@@ -13,10 +13,10 @@ public abstract class SlidingPiece extends Piece {
     }
 
     @Override
-    public final List<String> getPossibleMoves(Board board, String position) {
-        List<String> possibleMoves = new ArrayList<>();
+    public final List<Square> getPossibleMoves(Board board, Square position) {
+        List<Square> possibleMoves = new ArrayList<>();
 
-        for (String square : getReachableSquares(board, position)) {
+        for (Square square : getReachableSquares(board, position)) {
             Piece target = board.getPieceAt(square);
 
             if (!isFriendlyPiece(target)) {
@@ -28,23 +28,19 @@ public abstract class SlidingPiece extends Piece {
     }
 
     @Override
-    public final boolean canAttack(Board board, String from, String targetSquare) {
+    public final boolean canAttack(Board board, Square from, Square targetSquare) {
         return getReachableSquares(board, from).contains(targetSquare);
     }
 
-    private List<String> getReachableSquares(Board board, String position) {
-        List<String> reachableSquares = new ArrayList<>();
-
-        int[] coordinates = board.parseCoordinates(position);
-        int row = coordinates[0];
-        int col = coordinates[1];
+    private List<Square> getReachableSquares(Board board, Square position) {
+        List<Square> reachableSquares = new ArrayList<>();
 
         for (int[] direction : directions) {
-            int newRow = row + direction[0];
-            int newCol = col + direction[1];
+            int newRow = position.row() + direction[0];
+            int newColumn = position.column() + direction[1];
 
-            while (isInsideBoard(board, newRow, newCol)) {
-                String square = board.getSquareName(newRow, newCol);
+            while (board.isInsideBoard(newRow, newColumn)) {
+                Square square = new Square(newRow, newColumn);
                 reachableSquares.add(square);
 
                 if (board.isOccupied(square)) {
@@ -52,7 +48,7 @@ public abstract class SlidingPiece extends Piece {
                 }
 
                 newRow += direction[0];
-                newCol += direction[1];
+                newColumn += direction[1];
             }
         }
 

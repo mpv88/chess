@@ -32,12 +32,11 @@ class BoardPropertiesTest {
             @ForAll("invalidFiles") char file,
             @ForAll("validRanks") char rank) {
 
-        Board board = new Board();
         String notation = "" + file + rank;
 
         Assertions.assertThrows(
                 IllegalArgumentException.class,
-                () -> board.parseCoordinates(notation)
+                () -> Square.fromNotation(notation)
         );
     }
 
@@ -46,12 +45,11 @@ class BoardPropertiesTest {
             @ForAll("validFiles") char file,
             @ForAll("invalidRanks") char rank) {
 
-        Board board = new Board();
         String notation = "" + file + rank;
 
         Assertions.assertThrows(
                 IllegalArgumentException.class,
-                () -> board.parseCoordinates(notation)
+                () -> Square.fromNotation(notation)
         );
     }
 
@@ -60,11 +58,11 @@ class BoardPropertiesTest {
             @ForAll("validFiles") char file,
             @ForAll("validRanks") char rank) {
 
-        Board board = new Board();
         String notation = "" + file + rank;
-        int[] indices = board.parseCoordinates(notation);
+        Square square = Square.fromNotation(notation);
 
-        Assertions.assertTrue(indices[0] >= 0 && indices[0] < board.getRowCount());
+        Assertions.assertTrue(
+                square.row() >= 0 && square.row() < 8);
     }
 
     @Property
@@ -72,10 +70,10 @@ class BoardPropertiesTest {
             @ForAll("validFiles") char file,
             @ForAll("validRanks") char rank) {
 
-        Board board = new Board();
         String notation = "" + file + rank;
-        int[] indices = board.parseCoordinates(notation);
+        Square square = Square.fromNotation(notation);
 
-        Assertions.assertTrue(indices[1] >= 0 && indices[1] < board.getColumnCount());
+        Assertions.assertTrue(
+                square.column() >= 0 && square.column() < 8);
     }
 }

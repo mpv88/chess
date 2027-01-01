@@ -41,21 +41,27 @@ class AttackDetectorTest {
 
         Game game = new Game();
 
-        assertEquals(
-                expected,
-                attackDetector.isSquareAttacked(
-                        game.getBoard(), square, attackingColor)
+        boolean isAttacked = attackDetector.isSquareAttacked(
+                game.getBoard(),
+                Square.fromNotation(square),
+                attackingColor
         );
+
+        if (expected) {
+            assertTrue(isAttacked);
+        } else {
+            assertFalse(isAttacked);
+        }
     }
 
     @Test
     void shouldDetectWhenWhiteKingIsInCheck() {
         Game game = new Game();
 
-        game.move("f2", "f3");
-        game.move("e7", "e5");
-        game.move("g2", "g4");
-        game.move("d8", "h4");
+        game.move(Square.fromNotation("f2"), Square.fromNotation("f3"));
+        game.move(Square.fromNotation("e7"), Square.fromNotation("e5"));
+        game.move(Square.fromNotation("g2"), Square.fromNotation("g4"));
+        game.move(Square.fromNotation("d8"), Square.fromNotation("h4"));
 
         assertTrue(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
     }
@@ -64,10 +70,10 @@ class AttackDetectorTest {
     void shouldNotDetectBlackKingInCheckInFoolsMatePosition() {
         Game game = new Game();
 
-        game.move("f2", "f3");
-        game.move("e7", "e5");
-        game.move("g2", "g4");
-        game.move("d8", "h4");
+        game.move(Square.fromNotation("f2"), Square.fromNotation("f3"));
+        game.move(Square.fromNotation("e7"), Square.fromNotation("e5"));
+        game.move(Square.fromNotation("g2"), Square.fromNotation("g4"));
+        game.move(Square.fromNotation("d8"), Square.fromNotation("h4"));
 
         assertFalse(attackDetector.isKingInCheck(game.getBoard(), PieceColor.BLACK));
     }
@@ -80,8 +86,10 @@ class AttackDetectorTest {
 
         attackDetector.isKingInCheck(board, PieceColor.WHITE);
         attackDetector.isKingInCheck(board, PieceColor.BLACK);
-        attackDetector.isSquareAttacked(board, "e3", PieceColor.WHITE);
-        attackDetector.isSquareAttacked(board, "c6", PieceColor.BLACK);
+        attackDetector.isSquareAttacked(
+                board, Square.fromNotation("e3"), PieceColor.WHITE);
+        attackDetector.isSquareAttacked(
+                board, Square.fromNotation("c6"), PieceColor.BLACK);
 
         assertEquals(originalBoard, board.toString());
     }

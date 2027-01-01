@@ -9,8 +9,10 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class PawnTest {
+class PawnTest {
 
     private Board board;
 
@@ -28,11 +30,12 @@ public class PawnTest {
             PieceColor color, String position, String expectedMove) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
 
         assertEquals(
-                Set.of(expectedMove),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                Set.of(Square.fromNotation(expectedMove)),
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
@@ -45,11 +48,15 @@ public class PawnTest {
             PieceColor color, String position, String oneSquareMove, String twoSquareMove) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
 
         assertEquals(
-                Set.of(oneSquareMove, twoSquareMove),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                Set.of(
+                        Square.fromNotation(oneSquareMove),
+                        Square.fromNotation(twoSquareMove)
+                ),
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
@@ -62,11 +69,14 @@ public class PawnTest {
             PieceColor color, String position) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
+
+        String expectedMove = color == PieceColor.WHITE ? "d4" : "d5";
 
         assertEquals(
-                Set.of(position.equals("d3") ? "d4" : "d5"),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                Set.of(Square.fromNotation(expectedMove)),
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
@@ -79,13 +89,17 @@ public class PawnTest {
             PieceColor color, String position, String blockedSquare) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
-        board.placePiece(new Pawn(color == PieceColor.WHITE
-                ? PieceColor.BLACK : PieceColor.WHITE), blockedSquare);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
+
+        PieceColor opponentColor = color == PieceColor.WHITE
+                ? PieceColor.BLACK : PieceColor.WHITE;
+
+        board.placePiece(new Pawn(opponentColor), Square.fromNotation(blockedSquare));
 
         assertEquals(
                 Set.of(),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
@@ -98,13 +112,17 @@ public class PawnTest {
             PieceColor color, String position, String blockedSquare) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
-        board.placePiece(new Pawn(color == PieceColor.WHITE
-                ? PieceColor.BLACK : PieceColor.WHITE), blockedSquare);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
+
+        PieceColor opponentColor = color == PieceColor.WHITE
+                ? PieceColor.BLACK : PieceColor.WHITE;
+
+        board.placePiece(new Pawn(opponentColor), Square.fromNotation(blockedSquare));
 
         assertEquals(
                 Set.of(),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
@@ -117,13 +135,19 @@ public class PawnTest {
             PieceColor color, String position, String blockedSquare) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
-        board.placePiece(new Pawn(color == PieceColor.WHITE
-                ? PieceColor.BLACK : PieceColor.WHITE), blockedSquare);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
+
+        PieceColor opponentColor = color == PieceColor.WHITE
+                ? PieceColor.BLACK : PieceColor.WHITE;
+
+        board.placePiece(new Pawn(opponentColor), Square.fromNotation(blockedSquare));
+
+        String expectedMove = color == PieceColor.WHITE ? "d3" : "d6";
 
         assertEquals(
-                Set.of(blockedSquare.equals("d4") ? "d3" : "d6"),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                Set.of(Square.fromNotation(expectedMove)),
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
@@ -139,24 +163,33 @@ public class PawnTest {
                 ? PieceColor.BLACK : PieceColor.WHITE;
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
-        board.placePiece(new Pawn(opponentColor), leftSquare);
-        board.placePiece(new Pawn(opponentColor), rightSquare);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
+
+        board.placePiece(new Pawn(opponentColor), Square.fromNotation(leftSquare));
+        board.placePiece(new Pawn(opponentColor), Square.fromNotation(rightSquare));
+
+        String forwardSquare = color == PieceColor.WHITE ? "d5" : "d4";
 
         assertEquals(
-                Set.of(leftSquare, rightSquare, color == PieceColor.WHITE ? "d5" : "d4"),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                Set.of(
+                        Square.fromNotation(leftSquare),
+                        Square.fromNotation(rightSquare),
+                        Square.fromNotation(forwardSquare)
+                ),
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
     @Test
     void shouldNotMoveDiagonallyToEmptySquares() {
         Pawn pawn = new Pawn(PieceColor.WHITE);
-        board.placePiece(pawn, "d4");
+        Square position = Square.fromNotation("d4");
+        board.placePiece(pawn, position);
 
         assertEquals(
-                Set.of("d5"),
-                new HashSet<>(pawn.getPossibleMoves(board, "d4"))
+                Set.of(Square.fromNotation("d5")),
+                new HashSet<>(pawn.getPossibleMoves(board, position))
         );
     }
 
@@ -170,13 +203,15 @@ public class PawnTest {
             String rightSquare, String forwardSquare) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
-        board.placePiece(new Pawn(color), leftSquare);
-        board.placePiece(new Pawn(color), rightSquare);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
+
+        board.placePiece(new Pawn(color), Square.fromNotation(leftSquare));
+        board.placePiece(new Pawn(color), Square.fromNotation(rightSquare));
 
         assertEquals(
-                Set.of(forwardSquare),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                Set.of(Square.fromNotation(forwardSquare)),
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
@@ -187,24 +222,27 @@ public class PawnTest {
     })
     void shouldRespectBoardBoundaries(PieceColor color, String position) {
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
+        Square start = Square.fromNotation(position);
+        board.placePiece(pawn, start);
 
         assertEquals(
                 Set.of(),
-                new HashSet<>(pawn.getPossibleMoves(board, position))
+                new HashSet<>(pawn.getPossibleMoves(board, start))
         );
     }
 
     @Test
     void shouldNotModifyBoardWhenCalculatingPossibleMoves() {
         Pawn pawn = new Pawn(PieceColor.WHITE);
-        board.placePiece(pawn, "d4");
-        board.placePiece(new Pawn(PieceColor.BLACK), "c5");
-        board.placePiece(new Pawn(PieceColor.BLACK), "d5");
+        Square position = Square.fromNotation("d4");
+        board.placePiece(pawn, position);
+
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("c5"));
+        board.placePiece(new Pawn(PieceColor.BLACK), Square.fromNotation("d5"));
 
         String boardBefore = board.toString();
 
-        pawn.getPossibleMoves(board, "d4");
+        pawn.getPossibleMoves(board, position);
 
         assertEquals(boardBefore, board.toString());
     }
@@ -218,10 +256,12 @@ public class PawnTest {
             PieceColor color, String position, String target) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
-        board.placePiece(new Pawn(color), target);
+        Square start = Square.fromNotation(position);
+        Square targetSquare = Square.fromNotation(target);
+        board.placePiece(pawn, start);
+        board.placePiece(new Pawn(color), targetSquare);
 
-        assertEquals(true, pawn.canAttack(board, position, target));
+        assertTrue(pawn.canAttack(board, start, targetSquare));
     }
 
     @ParameterizedTest
@@ -241,8 +281,16 @@ public class PawnTest {
             PieceColor color, String position, String target, boolean expected) {
 
         Pawn pawn = new Pawn(color);
-        board.placePiece(pawn, position);
+        Square start = Square.fromNotation(position);
+        Square targetSquare = Square.fromNotation(target);
+        board.placePiece(pawn, start);
 
-        assertEquals(expected, pawn.canAttack(board, position, target));
+        boolean canAttack = pawn.canAttack(board, start, targetSquare);
+
+        if (expected) {
+            assertTrue(canAttack);
+        } else {
+            assertFalse(canAttack);
+        }
     }
 }
