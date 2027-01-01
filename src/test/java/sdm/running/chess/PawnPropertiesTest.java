@@ -8,6 +8,8 @@ import java.util.Map;
 
 class PawnPropertiesTest {
 
+    private static final int MAX_ADDITIONAL_OCCUPIED_SQUARES = 20;
+
     @Property
     void pawnForwardMovesRespectDirectionAndOccupancy(
             @ForAll PieceColor color,
@@ -146,6 +148,6 @@ class PawnPropertiesTest {
                         Arbitraries.integers().between(0, squareCount - 1),
                         Arbitraries.of(PieceColor.values()))
                 .ofMinSize(1)
-                .ofMaxSize(Math.min(20, squareCount));
+                .ofMaxSize(Math.min(MAX_ADDITIONAL_OCCUPIED_SQUARES, squareCount));
     }
 }

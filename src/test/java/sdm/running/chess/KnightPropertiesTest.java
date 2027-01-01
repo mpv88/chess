@@ -9,6 +9,8 @@ import java.util.Set;
 
 class KnightPropertiesTest {
 
+    private static final int MAX_ADDITIONAL_OCCUPIED_SQUARES = 20;
+
     @Property
     void knightMovementIsIndependentOfIntermediateSquareOccupancy(
             @ForAll PieceColor color,
@@ -116,6 +118,6 @@ class KnightPropertiesTest {
                         Arbitraries.integers().between(0, squareCount - 1),
                         Arbitraries.of(PieceColor.values()))
                 .ofMinSize(1)
-                .ofMaxSize(Math.min(20, squareCount));
+                .ofMaxSize(Math.min(MAX_ADDITIONAL_OCCUPIED_SQUARES, squareCount));
     }
 }

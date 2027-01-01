@@ -7,6 +7,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class KingTest {
 
@@ -192,7 +194,7 @@ class KingTest {
         board.placePiece(king, position);
         board.placePiece(new Pawn(PieceColor.WHITE), target);
 
-        assertEquals(true, king.canAttack(board, position, target));
+        assertTrue(king.canAttack(board, position, target));
     }
 
     @Test
@@ -202,8 +204,7 @@ class KingTest {
 
         board.placePiece(king, position);
 
-        assertEquals(
-                false,
+        assertFalse(
                 king.canAttack(board, position, Square.fromNotation("e7"))
         );
     }
@@ -215,8 +216,7 @@ class KingTest {
 
         board.placePiece(king, position);
 
-        assertEquals(
-                false,
+        assertFalse(
                 king.canAttack(board, position, Square.fromNotation("g5"))
         );
     }
@@ -228,8 +228,7 @@ class KingTest {
 
         board.placePiece(king, position);
 
-        assertEquals(
-                false,
+        assertFalse(
                 king.canAttack(board, position, Square.fromNotation("g7"))
         );
     }
@@ -241,7 +240,7 @@ class KingTest {
 
         board.placePiece(king, position);
 
-        assertEquals(false, king.canAttack(board, position, position));
+        assertFalse(king.canAttack(board, position, position));
     }
 
     @Test

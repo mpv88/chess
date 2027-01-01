@@ -7,6 +7,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class KnightTest {
 
@@ -226,7 +228,7 @@ class KnightTest {
         board.placePiece(knight, position);
         board.placePiece(new Pawn(PieceColor.WHITE), target);
 
-        assertEquals(true, knight.canAttack(board, position, target));
+        assertTrue(knight.canAttack(board, position, target));
     }
 
     @Test
@@ -238,7 +240,7 @@ class KnightTest {
         board.placePiece(knight, position);
         board.placePiece(new Pawn(PieceColor.WHITE), Square.fromNotation("e5"));
 
-        assertEquals(true, knight.canAttack(board, position, target));
+        assertTrue(knight.canAttack(board, position, target));
     }
 
     @Test
@@ -249,7 +251,7 @@ class KnightTest {
 
         board.placePiece(knight, position);
 
-        assertEquals(false, knight.canAttack(board, position, target));
+        assertFalse(knight.canAttack(board, position, target));
     }
 
     @Test

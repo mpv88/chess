@@ -20,22 +20,20 @@ public class Board {
     }
 
     public boolean isInsideBoard(int row, int column) {
-        if (row < 0 || row >= ROWS) {
-            return false;
-        }
-        if (column < 0 || column >= COLUMNS) {
-            return false;
-        }
-        return true;
+        return row >= 0 && row < ROWS && column >= 0 && column < COLUMNS;
     }
 
     public Board copy() {
         Board copiedBoard = new Board();
 
         for (int row = 0; row < ROWS; row++) {
-            for (int column = 0; column < COLUMNS; column++) {
-                copiedBoard.pieces[row][column] = pieces[row][column];
-            }
+            System.arraycopy(
+                    pieces[row],
+                    0,
+                    copiedBoard.pieces[row],
+                    0,
+                    COLUMNS
+            );
         }
 
         return copiedBoard;

@@ -15,6 +15,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class GameTest {
 
+    private static final int STANDARD_PIECES_PER_PLAYER = 16;
+    private static final int STANDARD_TOTAL_PIECES = 32;
+    private static final int STANDARD_EMPTY_SQUARES = 32;
+
     private final AttackDetector attackDetector = new AttackDetector();
 
     @Test
@@ -28,7 +32,10 @@ class GameTest {
     void shouldInitializeBoardWith32Pieces() {
         Game game = new Game();
 
-        assertEquals(32, game.getBoard().getOccupiedSquares().size());
+        assertEquals(
+                STANDARD_TOTAL_PIECES,
+                game.getBoard().getOccupiedSquares().size()
+        );
     }
 
     @Test
@@ -39,21 +46,27 @@ class GameTest {
         int totalSquares = board.getRowCount() * board.getColumnCount();
         int emptyCount = totalSquares - board.getOccupiedSquares().size();
 
-        assertEquals(32, emptyCount);
+        assertEquals(STANDARD_EMPTY_SQUARES, emptyCount);
     }
 
     @Test
     void shouldInitializeWhiteWith16Pieces() {
         Game game = new Game();
 
-        assertEquals(16, countPieces(game.getBoard(), PieceColor.WHITE));
+        assertEquals(
+                STANDARD_PIECES_PER_PLAYER,
+                countPieces(game.getBoard(), PieceColor.WHITE)
+        );
     }
 
     @Test
     void shouldInitializeBlackWith16Pieces() {
         Game game = new Game();
 
-        assertEquals(16, countPieces(game.getBoard(), PieceColor.BLACK));
+        assertEquals(
+                STANDARD_PIECES_PER_PLAYER,
+                countPieces(game.getBoard(), PieceColor.BLACK)
+        );
     }
 
     @ParameterizedTest

@@ -8,6 +8,8 @@ import java.util.Map;
 
 class PiecePropertiesTest {
 
+    private static final int MAX_ADDITIONAL_OCCUPIED_SQUARES = 20;
+
     @Property
     void allPossibleMovesAreWithinBoardBounds(
             @ForAll PieceType pieceType,
@@ -50,7 +52,7 @@ class PiecePropertiesTest {
         Map<Integer, PieceColor> generatedSquares = new HashMap<>(occupiedSquares);
 
         if (!reachableSquares.isEmpty()) {
-            Square destination = reachableSquares.get(0);
+            Square destination = reachableSquares.getFirst();
 
             int destinationIndex = destination.row() * board.getColumnCount()
                     + destination.column();
@@ -152,7 +154,7 @@ class PiecePropertiesTest {
                         Arbitraries.integers().between(0, squareCount - 1),
                         Arbitraries.of(PieceColor.values()))
                 .ofMinSize(1)
-                .ofMaxSize(Math.min(20, squareCount));
+                .ofMaxSize(Math.min(MAX_ADDITIONAL_OCCUPIED_SQUARES, squareCount));
     }
 
     private boolean respectsMovementGeometry(
