@@ -13,6 +13,18 @@ public class Board {
         return COLUMNS;
     }
 
+    public Board copy() {
+        Board copiedBoard = new Board();
+
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLUMNS; col++) {
+                copiedBoard.pieces[row][col] = pieces[row][col];
+            }
+        }
+
+        return copiedBoard;
+    }
+
     public int[] parseCoordinates(String notation) {
 
         if (notation == null || notation.length() != 2) {

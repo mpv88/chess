@@ -43,6 +43,50 @@ class BoardTest {
         assertEquals(8, board.getColumnCount(), "A standard chessboard must have 8 columns");
     }
 
+    @Test
+    void shouldCreateANewBoardWhenCopied() {
+        Board copiedBoard = board.copy();
+
+        assertNotSame(board, copiedBoard);
+    }
+
+    @Test
+    void shouldPreservePiecesWhenCopied() {
+        Piece rook = new Rook(PieceColor.WHITE);
+        Piece pawn = new Pawn(PieceColor.BLACK);
+
+        board.placePiece(rook, "a1");
+        board.placePiece(pawn, "e5");
+
+        Board copiedBoard = board.copy();
+
+        assertSame(rook, copiedBoard.getPieceAt("a1"));
+    }
+
+    @Test
+    void shouldPreserveAllPiecesWhenCopied() {
+        Piece rook = new Rook(PieceColor.WHITE);
+        Piece pawn = new Pawn(PieceColor.BLACK);
+
+        board.placePiece(rook, "a1");
+        board.placePiece(pawn, "e5");
+
+        Board copiedBoard = board.copy();
+
+        assertSame(pawn, copiedBoard.getPieceAt("e5"));
+    }
+
+    @Test
+    void shouldAllowCopiedBoardToBeModifiedIndependently() {
+        Piece rook = new Rook(PieceColor.WHITE);
+        board.placePiece(rook, "a1");
+
+        Board copiedBoard = board.copy();
+        copiedBoard.removePiece("a1");
+
+        assertSame(rook, board.getPieceAt("a1"));
+    }
+
     @ParameterizedTest
     @CsvSource({
             "a7, 1, 0",

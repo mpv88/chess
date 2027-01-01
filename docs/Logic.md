@@ -20,3 +20,6 @@ Refactored Pawn.java, the logic shifted to exiting immediately when the move is 
 
 26.12.2026 - mattia
 ~~Introduced a small abstract `SlidingPiece` class to centralise the movement algorithm shared by Rook, Bishop and Queen. This reduces code duplication and improves maintainability while preserving the specific movement directions defined by each concrete piece. No additional tests were necessary, as the existing unit tests for the three concrete pieces and the property-based movement tests already cover the shared behaviour and continue to pass after the refactoring.~~
+
+01.01.2027 - mattia
+~~Performed mutation testing with PIT, achieving 97% mutation coverage. Added Pawn attack-detection tests to eliminate a surviving mutant, while retaining the King and Knight survivors as equivalent mutants, since their mutations do not change the set of possible moves.~~
