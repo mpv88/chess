@@ -14,7 +14,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-public class GameTest {
+class GameTest {
+
+    private final AttackDetector attackDetector = new AttackDetector();
 
     @Test
     void shouldHaveABoardWhenCreated() {
@@ -302,56 +304,16 @@ public class GameTest {
     }
 
     @Test
-    void shouldNotBeInCheckAtStartOfGame() {
-        Game game = new Game();
-
-        assertFalse(game.isKingInCheck(PieceColor.WHITE));
-        assertFalse(game.isKingInCheck(PieceColor.BLACK));
-    }
-
-    @Test
-    void shouldDetectSquaresUnderAttackCorrectly() {
-        Game game = new Game();
-
-        // White pawns on c2, d2, e2, f2, g2 attack diagonally onto rank 3
-        assertTrue(game.isSquareUnderAttack("d3", PieceColor.WHITE));
-        assertTrue(game.isSquareUnderAttack("e3", PieceColor.WHITE));
-        assertTrue(game.isSquareUnderAttack("f3", PieceColor.WHITE));
-
-        // No White piece attacks rank 4 from the starting position
-        assertFalse(game.isSquareUnderAttack("e4", PieceColor.WHITE));
-
-        // Black knight on b8 attacks a6 and c6
-        assertTrue(game.isSquareUnderAttack("a6", PieceColor.BLACK));
-        assertTrue(game.isSquareUnderAttack("c6", PieceColor.BLACK));
-    }
-
-    @Test
-    void shouldDetectWhenKingIsInCheck() {
-        Game game = new Game();
-
-        game.move("f2", "f3");
-        game.move("e7", "e5");
-        game.move("g2", "g4");
-        game.move("d8", "h4");
-
-        assertTrue(game.isKingInCheck(PieceColor.WHITE));
-        assertFalse(game.isKingInCheck(PieceColor.BLACK));
-    }
-
-    @Test
     void shouldRejectMoveThatLeavesKingInCheck() {
         Game game = new Game();
 
-        // Set up a pin: Black bishop on b4 pins White knight on c3 to King on e1
         game.move("d2", "d3");
         game.move("e7", "e5");
         game.move("b1", "c3");
         game.move("f8", "b4");
 
-        assertFalse(game.isKingInCheck(PieceColor.WHITE));
+        assertFalse(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
 
-        // Moving the pinned knight would expose the King to the bishop
         assertThrows(IllegalArgumentException.class, () -> game.move("c3", "d5"));
         assertEquals(PieceColor.WHITE, game.getCurrentTurn());
         assertNotNull(game.getBoard().getPieceAt("c3"));
@@ -367,12 +329,11 @@ public class GameTest {
         game.move("f2", "f4");
         game.move("d8", "h4");
 
-        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+        assertTrue(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
 
-        // King steps off the h4–e1 diagonal to a safe square
         game.move("e1", "e2");
 
-        assertFalse(game.isKingInCheck(PieceColor.WHITE));
+        assertFalse(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
         assertEquals(PieceColor.BLACK, game.getCurrentTurn());
         assertNull(game.getBoard().getPieceAt("e1"));
         assertEquals(PieceType.KING, game.getBoard().getPieceAt("e2").getType());
@@ -387,12 +348,11 @@ public class GameTest {
         game.move("f2", "f4");
         game.move("d8", "h4");
 
-        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+        assertTrue(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
 
-        // Pawn on g2 moves to g3 to block the queen's attack
         game.move("g2", "g3");
 
-        assertFalse(game.isKingInCheck(PieceColor.WHITE));
+        assertFalse(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
         assertEquals(PieceColor.BLACK, game.getCurrentTurn());
         assertEquals(PieceType.PAWN, game.getBoard().getPieceAt("g3").getType());
     }
@@ -407,12 +367,11 @@ public class GameTest {
         game.move("d7", "d6");
         game.move("c4", "f7");
 
-        assertTrue(game.isKingInCheck(PieceColor.BLACK));
+        assertTrue(attackDetector.isKingInCheck(game.getBoard(), PieceColor.BLACK));
 
-        // Black King captures the undefended checking bishop
         game.move("e8", "f7");
 
-        assertFalse(game.isKingInCheck(PieceColor.BLACK));
+        assertFalse(attackDetector.isKingInCheck(game.getBoard(), PieceColor.BLACK));
         assertEquals(PieceColor.WHITE, game.getCurrentTurn());
         assertEquals(PieceColor.BLACK, game.getBoard().getPieceAt("f7").getColor());
         assertEquals(PieceType.KING, game.getBoard().getPieceAt("f7").getType());
@@ -427,11 +386,10 @@ public class GameTest {
         game.move("f2", "f4");
         game.move("d8", "h4");
 
-        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+        assertTrue(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
 
-        // Unrelated pawn move leaves the King in check
         assertThrows(IllegalArgumentException.class, () -> game.move("a2", "a3"));
-        assertTrue(game.isKingInCheck(PieceColor.WHITE));
+        assertTrue(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
         assertEquals(PieceColor.WHITE, game.getCurrentTurn());
         assertNotNull(game.getBoard().getPieceAt("a2"));
         assertNull(game.getBoard().getPieceAt("a3"));
@@ -443,7 +401,6 @@ public class GameTest {
         String originalBoard = game.getBoard().toString();
         PieceColor originalTurn = game.getCurrentTurn();
 
-        // Empty square, opponent piece, and illegal geometry
         assertThrows(IllegalArgumentException.class, () -> game.move("e4", "e5"));
         assertThrows(IllegalArgumentException.class, () -> game.move("e7", "e5"));
         assertThrows(IllegalArgumentException.class, () -> game.move("a2", "a5"));
@@ -456,7 +413,6 @@ public class GameTest {
     void shouldRestoreCapturedPieceWhenCaptureLeavesKingInCheck() {
         Game game = new Game();
 
-        // Clear the e5 pawn with e5xd4, then pin White's e4 pawn to King e1 with Queen e7
         game.move("e2", "e4");
         game.move("e7", "e5");
         game.move("d2", "d4");
@@ -469,28 +425,12 @@ public class GameTest {
         String boardBefore = game.getBoard().toString();
         PieceColor turnBefore = game.getCurrentTurn();
 
-        // e4->f5 is a valid diagonal capture, but it opens the e-file to the Black queen on e7
         assertThrows(IllegalArgumentException.class, () -> game.move("e4", "f5"));
 
         assertEquals(boardBefore, game.getBoard().toString());
         assertEquals(turnBefore, game.getCurrentTurn());
         assertEquals(PieceColor.BLACK, game.getBoard().getPieceAt("f5").getColor());
         assertEquals(PieceType.PAWN, game.getBoard().getPieceAt("f5").getType());
-    }
-
-    @Test
-    void shouldNotMutateStateWhenEvaluatingCheckOrAttackedSquares() {
-        Game game = new Game();
-        String originalBoard = game.getBoard().toString();
-        PieceColor originalTurn = game.getCurrentTurn();
-
-        game.isKingInCheck(PieceColor.WHITE);
-        game.isKingInCheck(PieceColor.BLACK);
-        game.isSquareUnderAttack("e3", PieceColor.WHITE);
-        game.isSquareUnderAttack("c6", PieceColor.BLACK);
-
-        assertEquals(originalBoard, game.getBoard().toString());
-        assertEquals(originalTurn, game.getCurrentTurn());
     }
 
     @Test
@@ -516,23 +456,18 @@ public class GameTest {
 
             game.move(from, to);
 
-            // 1. Turn alternates strictly
             assertNotEquals(turnBefore, game.getCurrentTurn());
 
-            // 2. Origin is empty, destination holds the moved piece
             assertNull(game.getBoard().getPieceAt(from));
             assertSame(movingPiece, game.getBoard().getPieceAt(to));
 
-            // 3. Piece count drops by 1 on capture, otherwise stays unchanged
             int expectedCount = wasCapture ? piecesBefore - 1 : piecesBefore;
             assertEquals(expectedCount, countAllPieces(game.getBoard()));
 
-            // 4. Exactly one King of each color remains on the board
             assertEquals(1, countPieces(game.getBoard(), PieceType.KING, PieceColor.WHITE));
             assertEquals(1, countPieces(game.getBoard(), PieceType.KING, PieceColor.BLACK));
 
-            // 5. The player who just moved cannot be in check
-            assertFalse(game.isKingInCheck(turnBefore));
+            assertFalse(attackDetector.isKingInCheck(game.getBoard(), turnBefore));
         }
     }
 

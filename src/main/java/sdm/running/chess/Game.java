@@ -1,10 +1,9 @@
 package sdm.running.chess;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Game {
 
     private final Board board;
+    private final AttackDetector attackDetector = new AttackDetector();
     private PieceColor currentTurn = PieceColor.WHITE;
 
     private static final PieceType[] backRank = {
@@ -87,7 +86,7 @@ public class Game {
 
     private boolean wouldLeaveKingInCheck(String from, String to, Piece piece) {
         Piece captured = applyMove(from, to, piece);
-        boolean inCheck = isKingInCheck(currentTurn);
+        boolean inCheck = attackDetector.isKingInCheck(board, currentTurn);
         undoMove(from, to, piece, captured);
         return inCheck;
     }
@@ -107,45 +106,7 @@ public class Game {
         }
     }
 
-    public boolean isKingInCheck(PieceColor color) {
-        String kingSquare = findKingSquare(color);
-        return isSquareUnderAttack(kingSquare, oppositeColor(color));
-    }
-
-    public boolean isSquareUnderAttack(String targetSquare, PieceColor attackingColor) {
-        for (String from : getSquaresOccupiedBy(attackingColor)) {
-            Piece piece = board.getPieceAt(from);
-            if (piece.canAttack(board, from, targetSquare)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private String findKingSquare(PieceColor color) {
-        for (String square : getSquaresOccupiedBy(color)) {
-            if (board.getPieceAt(square).getType() == PieceType.KING) {
-                return square;
-            }
-        }
-        throw new IllegalStateException("King not found for color: " + color);
-    }
-
     private PieceColor oppositeColor(PieceColor color) {
-        return (color == PieceColor.WHITE) ? PieceColor.BLACK : PieceColor.WHITE;
-    }
-
-    private List<String> getSquaresOccupiedBy(PieceColor color) {
-        List<String> squares = new ArrayList<>();
-        for (int row = 0; row < board.getRowCount(); row++) {
-            for (int col = 0; col < board.getColumnCount(); col++) {
-                String square = board.getSquareName(row, col);
-                Piece piece = board.getPieceAt(square);
-                if (piece != null && piece.getColor() == color) {
-                    squares.add(square);
-                }
-            }
-        }
-        return squares;
+        return color == PieceColor.WHITE ? PieceColor.BLACK : PieceColor.WHITE;
     }
 }
