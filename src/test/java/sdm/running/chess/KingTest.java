@@ -143,6 +143,38 @@ class KingTest {
     }
 
     @Test
+    void shouldNotAttackSquareTwoRowsAway() {
+        King king = new King(PieceColor.WHITE);
+        board.placePiece(king, "e5");
+
+        assertEquals(false, king.canAttack(board, "e5", "e7"));
+    }
+
+    @Test
+    void shouldNotAttackSquareTwoColumnsAway() {
+        King king = new King(PieceColor.WHITE);
+        board.placePiece(king, "e5");
+
+        assertEquals(false, king.canAttack(board, "e5", "g5"));
+    }
+
+    @Test
+    void shouldNotAttackSquareWithMultipleRowAndColumnDisplacement() {
+        King king = new King(PieceColor.WHITE);
+        board.placePiece(king, "e5");
+
+        assertEquals(false, king.canAttack(board, "e5", "g7"));
+    }
+
+    @Test
+    void shouldNotAttackItsOwnSquare() {
+        King king = new King(PieceColor.WHITE);
+        board.placePiece(king, "e5");
+
+        assertEquals(false, king.canAttack(board, "e5", "e5"));
+    }
+
+    @Test
     void shouldNotModifyBoardWhenCalculatingPossibleMoves() {
         King king = new King(PieceColor.WHITE);
         board.placePiece(king, "e5");

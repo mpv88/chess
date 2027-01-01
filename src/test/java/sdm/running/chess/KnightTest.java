@@ -168,6 +168,14 @@ class KnightTest {
     }
 
     @Test
+    void shouldNotAttackSquareWithInvalidKnightDisplacement() {
+        Knight knight = new Knight(PieceColor.WHITE);
+        board.placePiece(knight, "e5");
+
+        assertEquals(false, knight.canAttack(board, "e5", "g7"));
+    }
+
+    @Test
     void shouldNotModifyBoardWhenCalculatingPossibleMoves() {
         Knight knight = new Knight(PieceColor.BLACK);
         board.placePiece(knight, "d4");

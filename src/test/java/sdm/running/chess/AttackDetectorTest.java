@@ -7,6 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AttackDetectorTest {
 
@@ -83,5 +84,15 @@ class AttackDetectorTest {
         attackDetector.isSquareAttacked(board, "c6", PieceColor.BLACK);
 
         assertEquals(originalBoard, board.toString());
+    }
+
+    @Test
+    void shouldThrowExceptionWhenKingIsNotFound() {
+        Board board = new Board();
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> attackDetector.isKingInCheck(board, PieceColor.WHITE)
+        );
     }
 }

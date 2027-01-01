@@ -68,12 +68,18 @@
    - [DONE] Retain piece-specific movement directions in the concrete sliding piece classes.
 
 ## Phase 4: Legal moves and chess rules
-   - [DOING] Introduce a `Move` representation for requested moves, including promotion choices where applicable, and establish separate validation and execution steps so that only validated moves modify the actual game state (AC4.1–AC4.6).
-   - [DOING] Implement move validation, ensuring that moves originate from the player's own pieces, follow the respective piece movement rules and cannot capture friendly pieces (AC3.1, AC4.1).
-   - [DOING] Implement attack detection and King-safety validation, using Board copying to evaluate hypothetical moves without modifying the actual game state, and ensuring that moves resolve an existing check (AC4.2, AC4.3).
-   - [TODO] Implement Pawn promotion, allowing the player to select a Queen, Rook, Bishop or Knight (AC4.4).
-   - [TODO] Implement castling, enforcing its movement conditions and King-safety restrictions (AC4.5).
-   - [TODO] Implement en passant captures, enforcing the conditions under which they are permitted (AC4.6).
+- [DONE] Introduce a `Move` representation and separate move validation from execution, ensuring that only validated moves modify the actual game state (AC4.1–AC4.3).
+- [DONE] Implement move validation, ensuring that moves originate from the player's own pieces, follow the respective piece movement rules and cannot capture friendly pieces (AC3.1, AC4.1).
+- [DONE] Implement attack detection and King-safety validation, using board copying to evaluate hypothetical moves without modifying the actual game state and ensuring that moves resolve an existing check (AC4.2, AC4.3).
+- [TODO] Implement Pawn promotion, allowing the player to select a Queen, Rook, Bishop or Knight (AC4.4).
+- [TODO] Implement castling, enforcing its movement conditions and King-safety restrictions (AC4.5).
+- [TODO] Implement en passant captures, enforcing the conditions under which they are permitted (AC4.6).
+
+## Phase 5: Game progression and outcome
+- [DONE] Manage turn order, ensuring that players alternate turns and that a turn changes only after a successful move (AC5.1).
+- [TODO] Detect checkmate when the current player is in check and has no legal moves available (AC5.2).
+- [TODO] End the game after checkmate and declare the winning player (AC5.3).
+- [TODO] Detect stalemate and other applicable draw conditions (AC5.4).
 
 # 3. Test coverage
 
@@ -162,7 +168,7 @@
 - ~~Knight movement is independent of intermediate square occupancy.~~
 - ~~Pawn movement respects direction, starting position and occupancy rules.~~
 
-## Phase 4: Legal moves and chess rules 
+## Phase 4: Legal moves and chess rules
 
 ### Move validation and King safety (AC4.1, AC4.2, AC4.3)
 - ~~Move validation, including piece ownership and restrictions on capturing friendly pieces.~~
@@ -178,6 +184,20 @@
 - Pawn promotion and the available promotion choices.
 - Castling eligibility, restrictions and resulting board positions.
 - En passant eligibility, restrictions and resulting board positions.
+
+## Phase 5: Game progression and outcome
+
+### Turn management (AC5.1)
+- ~~Alternation of turns after successful moves.~~
+- ~~Preservation of the current turn after rejected moves.~~
+
+### Checkmate and game termination (AC5.2, AC5.3)
+- Detection of checkmate when the current player has no legal moves available.
+- Game termination and declaration of the winning player after checkmate.
+
+### Draw conditions (AC5.4)
+- Detection of stalemate.
+- Detection of other applicable draw conditions.
 
 ---
 

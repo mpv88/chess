@@ -42,7 +42,7 @@ The application must validate requested moves against the rules of chess, preven
 ## 5. Game Progression and Outcome
 The application must manage the progression of a chess game, enforcing turn order and correctly identifying its possible outcomes.
 
-- [PLANNED] AC5.1: Players must alternate turns, and a turn changes only after a successful move.
+- [DONE] AC5.1: Players must alternate turns, and a turn changes only after a successful move.
 - [PLANNED] AC5.2: The application recognizes when a King is in check and detects checkmate when the player is in check and has no legal moves available.
 - [PLANNED] AC5.3: The game ends after checkmate, and the application declares the winning player.
 - [PLANNED] AC5.4: The application recognizes stalemate and other applicable draw conditions.
