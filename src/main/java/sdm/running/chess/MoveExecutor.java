@@ -9,6 +9,13 @@ public class MoveExecutor {
 
         board.removePiece(move.from());
         board.removePiece(move.to());
+
+        if (move.promotion().isPresent()) {
+            piece = pieceFactory.createPiece(
+                    move.promotion().get(),
+                    piece.getColor());
+        }
+
         board.placePiece(piece, move.to());
     }
 }

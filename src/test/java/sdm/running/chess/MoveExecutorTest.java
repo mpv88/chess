@@ -2,10 +2,14 @@ package sdm.running.chess;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 class MoveExecutorTest {
@@ -85,5 +89,79 @@ class MoveExecutorTest {
                 ));
 
         assertEquals(bishop, board.getPieceAt(Square.fromNotation("h8")));
+    }
+
+    private record PromotionScenario(
+            PieceColor color,
+            String from,
+            String to,
+            PieceType promotion,
+            Class<? extends Piece> expectedClass) {
+    }
+
+    static Stream<PromotionScenario> providePromotionScenarios() {
+        return Stream.of(
+                PieceColor.WHITE,
+                PieceColor.BLACK
+        ).flatMap(color -> Stream.of(
+                new PromotionScenario(
+                        color, "a7", "a8",
+                        PieceType.QUEEN, Queen.class),
+                new PromotionScenario(
+                        color, "a7", "a8",
+                        PieceType.ROOK, Rook.class),
+                new PromotionScenario(
+                        color, "a7", "a8",
+                        PieceType.BISHOP, Bishop.class),
+                new PromotionScenario(
+                        color, "a7", "a8",
+                        PieceType.KNIGHT, Knight.class)
+        ).map(scenario -> color == PieceColor.WHITE
+                ? scenario
+                : new PromotionScenario(
+                color, "a2", "a1",
+                scenario.promotion(), scenario.expectedClass())));
+    }
+
+    @ParameterizedTest
+    @MethodSource("providePromotionScenarios")
+    void shouldCreateSelectedPromotionPiece(PromotionScenario scenario) {
+        executePromotion(scenario);
+
+        assertInstanceOf(
+                scenario.expectedClass(),
+                board.getPieceAt(Square.fromNotation(scenario.to())));
+    }
+
+    @ParameterizedTest
+    @MethodSource("providePromotionScenarios")
+    void shouldPreservePawnColorAfterPromotion(PromotionScenario scenario) {
+        executePromotion(scenario);
+
+        assertEquals(
+                scenario.color(),
+                board.getPieceAt(Square.fromNotation(scenario.to())).getColor());
+    }
+
+    @ParameterizedTest
+    @MethodSource("providePromotionScenarios")
+    void shouldRemovePawnFromSourceSquareAfterPromotion(PromotionScenario scenario) {
+        executePromotion(scenario);
+
+        assertNull(board.getPieceAt(Square.fromNotation(scenario.from())));
+    }
+
+    private void executePromotion(PromotionScenario scenario) {
+        board.placePiece(
+                new Pawn(scenario.color()),
+                Square.fromNotation(scenario.from()));
+
+        moveExecutor.execute(
+                board,
+                new Move(
+                        Square.fromNotation(scenario.from()),
+                        Square.fromNotation(scenario.to()),
+                        Optional.of(scenario.promotion())
+                ));
     }
 }

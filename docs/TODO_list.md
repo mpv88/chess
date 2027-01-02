@@ -71,7 +71,7 @@
 - [DONE] Introduce a `Move` representation and separate move validation from execution, ensuring that only validated moves modify the actual game state (AC4.1–AC4.3).
 - [DONE] Implement move validation, ensuring that moves originate from the player's own pieces, follow the respective piece movement rules and cannot capture friendly pieces (AC3.1, AC4.1).
 - [DONE] Implement attack detection and King-safety validation, using board copying to evaluate hypothetical moves without modifying the actual game state and ensuring that moves resolve an existing check (AC4.2, AC4.3).
-- [DOING] Implement Pawn promotion, including validation of the player's promotion choice and replacement of the Pawn with the selected piece (AC4.4).
+- [DONE] Implement Pawn promotion, including validation of the player's promotion choice and replacement of the Pawn with the selected piece (AC4.4).
 - [DOING] Implement castling, enforcing its movement conditions and King-safety restrictions (AC4.5).
 - [DOING] Implement en passant captures, enforcing the conditions under which they are permitted (AC4.6).
 
@@ -183,7 +183,7 @@
 - ~~Move-validation and King-safety logic assessed through mutation testing.~~
 
 ### Special chess moves (AC4.4, AC4.5, AC4.6)
-- Pawn promotion, including the available promotion choices, validation and resulting board state.
+- ~~Pawn promotion, including the available promotion choices, validation and resulting board state.~~
 - Castling eligibility, restrictions and resulting board positions.
 - En passant eligibility, restrictions and resulting board positions.
 

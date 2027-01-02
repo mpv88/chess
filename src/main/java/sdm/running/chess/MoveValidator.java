@@ -21,6 +21,8 @@ public class MoveValidator {
                     "Illegal move from " + move.from() + " to " + move.to());
         }
 
+        validatePromotion(piece, move);
+
         Board hypotheticalBoard = board.copy();
         moveExecutor.execute(hypotheticalBoard, move);
 
@@ -28,6 +30,46 @@ public class MoveValidator {
             throw new IllegalArgumentException(
                     "Move from " + move.from() + " to " + move.to()
                             + " leaves the king in check");
+        }
+    }
+
+    private void validatePromotion(Piece piece, Move move) {
+        if (!(piece instanceof Pawn)) {
+            rejectPromotionIfSpecified(move);
+            return;
+        }
+
+        boolean reachesFinalRank = piece.getColor() == PieceColor.WHITE
+                ? move.to().row() == 0
+                : move.to().row() == 7;
+
+        if (!reachesFinalRank) {
+            rejectPromotionIfSpecified(move);
+            return;
+        }
+
+        if (move.promotion().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Pawn promotion choice is required");
+        }
+
+        PieceType promotion = move.promotion().get();
+
+        boolean validPromotion = switch (promotion) {
+            case QUEEN, ROOK, BISHOP, KNIGHT -> true;
+            default -> false;
+        };
+
+        if (!validPromotion) {
+            throw new IllegalArgumentException(
+                    "Invalid promotion choice: " + promotion);
+        }
+    }
+
+    private void rejectPromotionIfSpecified(Move move) {
+        if (move.promotion().isPresent()) {
+            throw new IllegalArgumentException(
+                    "Promotion is not applicable to this move");
         }
     }
 }
