@@ -3,6 +3,8 @@ package sdm.running.chess;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -26,7 +28,8 @@ class MoveValidatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("a3"), Square.fromNotation("a4"), null),
+                        new Move(Square.fromNotation("a3"), Square.fromNotation("a4"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -37,7 +40,8 @@ class MoveValidatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("a8"), Square.fromNotation("a7"), null),
+                        new Move(Square.fromNotation("a8"), Square.fromNotation("a7"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -49,7 +53,8 @@ class MoveValidatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("a1"), Square.fromNotation("a2"), null),
+                        new Move(Square.fromNotation("a1"), Square.fromNotation("a2"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -60,7 +65,8 @@ class MoveValidatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("a1"), Square.fromNotation("b3"), null),
+                        new Move(Square.fromNotation("a1"), Square.fromNotation("b3"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -71,7 +77,8 @@ class MoveValidatorTest {
         assertDoesNotThrow(
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("a1"), Square.fromNotation("a4"), null),
+                        new Move(Square.fromNotation("a1"), Square.fromNotation("a4"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -83,7 +90,8 @@ class MoveValidatorTest {
         assertDoesNotThrow(
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("a1"), Square.fromNotation("a4"), null),
+                        new Move(Square.fromNotation("a1"), Square.fromNotation("a4"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -95,7 +103,8 @@ class MoveValidatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("e2"), Square.fromNotation("d2"), null),
+                        new Move(Square.fromNotation("e2"), Square.fromNotation("d2"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -106,7 +115,8 @@ class MoveValidatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("e1"), Square.fromNotation("e2"), null),
+                        new Move(Square.fromNotation("e1"), Square.fromNotation("e2"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -117,7 +127,8 @@ class MoveValidatorTest {
         assertDoesNotThrow(
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("e1"), Square.fromNotation("f1"), null),
+                        new Move(Square.fromNotation("e1"), Square.fromNotation("f1"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -129,7 +140,8 @@ class MoveValidatorTest {
         assertDoesNotThrow(
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("a4"), Square.fromNotation("e4"), null),
+                        new Move(Square.fromNotation("a4"), Square.fromNotation("e4"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -141,7 +153,8 @@ class MoveValidatorTest {
         assertDoesNotThrow(
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("b5"), Square.fromNotation("e8"), null),
+                        new Move(Square.fromNotation("b5"), Square.fromNotation("e8"),
+                                Optional.empty()),
                         PieceColor.WHITE));
     }
 
@@ -152,7 +165,8 @@ class MoveValidatorTest {
 
         moveValidator.validate(
                 board,
-                new Move(Square.fromNotation("a1"), Square.fromNotation("a4"), null),
+                new Move(Square.fromNotation("a1"), Square.fromNotation("a4"),
+                        Optional.empty()),
                 PieceColor.WHITE);
 
         assertEquals(originalBoard, board.toString());
@@ -167,7 +181,8 @@ class MoveValidatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
                         board,
-                        new Move(Square.fromNotation("e2"), Square.fromNotation("d2"), null),
+                        new Move(Square.fromNotation("e2"), Square.fromNotation("d2"),
+                                Optional.empty()),
                         PieceColor.WHITE));
 
         assertEquals(originalBoard, board.toString());

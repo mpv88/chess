@@ -5,6 +5,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -140,7 +142,11 @@ class GameTest {
     void shouldSwitchTurnAfterValidWhiteMove() {
         Game game = new Game();
 
-        game.move(Square.fromNotation("e2"), Square.fromNotation("e4"));
+        game.move(new Move(
+                Square.fromNotation("e2"),
+                Square.fromNotation("e4"),
+                Optional.empty()
+        ));
 
         assertEquals(PieceColor.BLACK, game.getCurrentTurn());
         assertNull(game.getBoard().getPieceAt(Square.fromNotation("e2")));
@@ -151,8 +157,16 @@ class GameTest {
     void shouldAllowBlackToMoveAfterWhiteTurn() {
         Game game = new Game();
 
-        game.move(Square.fromNotation("e2"), Square.fromNotation("e4"));
-        game.move(Square.fromNotation("e7"), Square.fromNotation("e5"));
+        game.move(new Move(
+                Square.fromNotation("e2"),
+                Square.fromNotation("e4"),
+                Optional.empty()
+        ));
+        game.move(new Move(
+                Square.fromNotation("e7"),
+                Square.fromNotation("e5"),
+                Optional.empty()
+        ));
 
         assertEquals(PieceColor.WHITE, game.getCurrentTurn());
         assertNull(game.getBoard().getPieceAt(Square.fromNotation("e7")));
@@ -163,9 +177,21 @@ class GameTest {
     void shouldExecuteCaptureAndSwitchTurn() {
         Game game = new Game();
 
-        game.move(Square.fromNotation("e2"), Square.fromNotation("e4"));
-        game.move(Square.fromNotation("d7"), Square.fromNotation("d5"));
-        game.move(Square.fromNotation("e4"), Square.fromNotation("d5"));
+        game.move(new Move(
+                Square.fromNotation("e2"),
+                Square.fromNotation("e4"),
+                Optional.empty()
+        ));
+        game.move(new Move(
+                Square.fromNotation("d7"),
+                Square.fromNotation("d5"),
+                Optional.empty()
+        ));
+        game.move(new Move(
+                Square.fromNotation("e4"),
+                Square.fromNotation("d5"),
+                Optional.empty()
+        ));
 
         assertEquals(PieceColor.BLACK, game.getCurrentTurn());
         assertNull(game.getBoard().getPieceAt(Square.fromNotation("e4")));
@@ -187,9 +213,11 @@ class GameTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> game.move(
+                () -> game.move(new Move(
                         Square.fromNotation("a2"),
-                        Square.fromNotation("a5"))
+                        Square.fromNotation("a5"),
+                        Optional.empty()
+                ))
         );
 
         assertEquals(originalBoard, game.getBoard().toString());
@@ -217,7 +245,7 @@ class GameTest {
             Piece movingPiece = game.getBoard().getPieceAt(from);
             boolean wasCapture = game.getBoard().getPieceAt(to) != null;
 
-            game.move(from, to);
+            game.move(new Move(from, to, Optional.empty()));
 
             assertNotEquals(turnBefore, game.getCurrentTurn());
             assertNull(game.getBoard().getPieceAt(from));

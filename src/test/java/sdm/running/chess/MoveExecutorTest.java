@@ -3,6 +3,8 @@ package sdm.running.chess;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -24,7 +26,11 @@ class MoveExecutorTest {
 
         moveExecutor.execute(
                 board,
-                new Move(Square.fromNotation("a1"), Square.fromNotation("a4"), null));
+                new Move(
+                        Square.fromNotation("a1"),
+                        Square.fromNotation("a4"),
+                        Optional.empty()
+                ));
 
         assertEquals(rook, board.getPieceAt(Square.fromNotation("a4")));
     }
@@ -36,7 +42,11 @@ class MoveExecutorTest {
 
         moveExecutor.execute(
                 board,
-                new Move(Square.fromNotation("a1"), Square.fromNotation("a4"), null));
+                new Move(
+                        Square.fromNotation("a1"),
+                        Square.fromNotation("a4"),
+                        Optional.empty()
+                ));
 
         assertNull(board.getPieceAt(Square.fromNotation("a1")));
     }
@@ -50,7 +60,11 @@ class MoveExecutorTest {
 
         moveExecutor.execute(
                 board,
-                new Move(Square.fromNotation("a1"), Square.fromNotation("a4"), null));
+                new Move(
+                        Square.fromNotation("a1"),
+                        Square.fromNotation("a4"),
+                        Optional.empty()
+                ));
 
         assertEquals(rook, board.getPieceAt(Square.fromNotation("a4")));
     }
@@ -64,7 +78,11 @@ class MoveExecutorTest {
 
         moveExecutor.execute(
                 board,
-                new Move(Square.fromNotation("a1"), Square.fromNotation("a4"), null));
+                new Move(
+                        Square.fromNotation("a1"),
+                        Square.fromNotation("a4"),
+                        Optional.empty()
+                ));
 
         assertEquals(bishop, board.getPieceAt(Square.fromNotation("h8")));
     }

@@ -71,15 +71,17 @@
 - [DONE] Introduce a `Move` representation and separate move validation from execution, ensuring that only validated moves modify the actual game state (AC4.1–AC4.3).
 - [DONE] Implement move validation, ensuring that moves originate from the player's own pieces, follow the respective piece movement rules and cannot capture friendly pieces (AC3.1, AC4.1).
 - [DONE] Implement attack detection and King-safety validation, using board copying to evaluate hypothetical moves without modifying the actual game state and ensuring that moves resolve an existing check (AC4.2, AC4.3).
-- [TODO] Implement Pawn promotion, allowing the player to select a Queen, Rook, Bishop or Knight (AC4.4).
-- [TODO] Implement castling, enforcing its movement conditions and King-safety restrictions (AC4.5).
-- [TODO] Implement en passant captures, enforcing the conditions under which they are permitted (AC4.6).
+- [DOING] Implement Pawn promotion, including validation of the player's promotion choice and replacement of the Pawn with the selected piece (AC4.4).
+- [DOING] Implement castling, enforcing its movement conditions and King-safety restrictions (AC4.5).
+- [DOING] Implement en passant captures, enforcing the conditions under which they are permitted (AC4.6).
 
 ## Phase 5: Game progression and outcome
 - [DONE] Manage turn order, ensuring that players alternate turns and that a turn changes only after a successful move (AC5.1).
 - [TODO] Detect checkmate when the current player is in check and has no legal moves available (AC5.2).
 - [TODO] End the game after checkmate and declare the winning player (AC5.3).
 - [TODO] Detect stalemate and other applicable draw conditions (AC5.4).
+
+---
 
 # 3. Test coverage
 
@@ -181,7 +183,7 @@
 - ~~Move-validation and King-safety logic assessed through mutation testing.~~
 
 ### Special chess moves (AC4.4, AC4.5, AC4.6)
-- Pawn promotion and the available promotion choices.
+- Pawn promotion, including the available promotion choices, validation and resulting board state.
 - Castling eligibility, restrictions and resulting board positions.
 - En passant eligibility, restrictions and resulting board positions.
 
@@ -198,12 +200,3 @@
 ### Draw conditions (AC5.4)
 - Detection of stalemate.
 - Detection of other applicable draw conditions.
-
----
-
-# Development notes
-- Acceptance criterion identifiers refer to `REQUIREMENTS.md`: set in advance, they should remain broadly stable.
-- Development objectives and corresponding test descriptions should be added incrementally as work progresses.
-- Test coverage entries describe behaviours verified by actual tests: should be updated alongside implementation.
-- A single development objective may require multiple tests, a single acceptance criterion may correspond to multiple development objectives.
-- Completed objectives and tests remain documented in this file.

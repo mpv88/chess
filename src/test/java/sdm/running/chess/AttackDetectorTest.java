@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -58,10 +60,14 @@ class AttackDetectorTest {
     void shouldDetectWhenWhiteKingIsInCheck() {
         Game game = new Game();
 
-        game.move(Square.fromNotation("f2"), Square.fromNotation("f3"));
-        game.move(Square.fromNotation("e7"), Square.fromNotation("e5"));
-        game.move(Square.fromNotation("g2"), Square.fromNotation("g4"));
-        game.move(Square.fromNotation("d8"), Square.fromNotation("h4"));
+        game.move(new Move(Square.fromNotation("f2"),
+                Square.fromNotation("f3"), Optional.empty()));
+        game.move(new Move(Square.fromNotation("e7"),
+                Square.fromNotation("e5"), Optional.empty()));
+        game.move(new Move(Square.fromNotation("g2"),
+                Square.fromNotation("g4"), Optional.empty()));
+        game.move(new Move(Square.fromNotation("d8"),
+                Square.fromNotation("h4"), Optional.empty()));
 
         assertTrue(attackDetector.isKingInCheck(game.getBoard(), PieceColor.WHITE));
     }
@@ -70,10 +76,14 @@ class AttackDetectorTest {
     void shouldNotDetectBlackKingInCheckInFoolsMatePosition() {
         Game game = new Game();
 
-        game.move(Square.fromNotation("f2"), Square.fromNotation("f3"));
-        game.move(Square.fromNotation("e7"), Square.fromNotation("e5"));
-        game.move(Square.fromNotation("g2"), Square.fromNotation("g4"));
-        game.move(Square.fromNotation("d8"), Square.fromNotation("h4"));
+        game.move(new Move(Square.fromNotation("f2"),
+                Square.fromNotation("f3"), Optional.empty()));
+        game.move(new Move(Square.fromNotation("e7"),
+                Square.fromNotation("e5"), Optional.empty()));
+        game.move(new Move(Square.fromNotation("g2"),
+                Square.fromNotation("g4"), Optional.empty()));
+        game.move(new Move(Square.fromNotation("d8"),
+                Square.fromNotation("h4"), Optional.empty()));
 
         assertFalse(attackDetector.isKingInCheck(game.getBoard(), PieceColor.BLACK));
     }

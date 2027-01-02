@@ -67,9 +67,7 @@ public class Game {
         return currentTurn;
     }
 
-    public void move(Square from, Square to) {
-        Move move = new Move(from, to, null);
-
+    public void move(Move move) {
         moveValidator.validate(board, move, currentTurn);
         moveExecutor.execute(board, move);
 

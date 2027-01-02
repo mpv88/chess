@@ -2,8 +2,10 @@ package sdm.running.chess;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class MoveTest {
 
@@ -12,7 +14,7 @@ class MoveTest {
         Move move = new Move(
                 Square.fromNotation("e2"),
                 Square.fromNotation("e4"),
-                null
+                Optional.empty()
         );
 
         assertEquals(Square.fromNotation("e2"), move.from());
@@ -23,7 +25,7 @@ class MoveTest {
         Move move = new Move(
                 Square.fromNotation("e2"),
                 Square.fromNotation("e4"),
-                null
+                Optional.empty()
         );
 
         assertEquals(Square.fromNotation("e4"), move.to());
@@ -34,10 +36,10 @@ class MoveTest {
         Move move = new Move(
                 Square.fromNotation("e2"),
                 Square.fromNotation("e4"),
-                null
+                Optional.empty()
         );
 
-        assertNull(move.promotion());
+        assertEquals(Optional.empty(), move.promotion());
     }
 
     @Test
@@ -45,10 +47,20 @@ class MoveTest {
         Move move = new Move(
                 Square.fromNotation("e7"),
                 Square.fromNotation("e8"),
-                PieceType.QUEEN
+                Optional.of(PieceType.QUEEN)
         );
 
-        assertEquals(PieceType.QUEEN, move.promotion());
+        assertEquals(Optional.of(PieceType.QUEEN), move.promotion());
+    }
+
+    @Test
+    void shouldRejectNullPromotionOptional() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Move(
+                        Square.fromNotation("e2"),
+                        Square.fromNotation("e4"),
+                        null
+                ));
     }
 
     @Test
@@ -56,12 +68,12 @@ class MoveTest {
         Move move1 = new Move(
                 Square.fromNotation("e2"),
                 Square.fromNotation("e4"),
-                null
+                Optional.empty()
         );
         Move move2 = new Move(
                 Square.fromNotation("e2"),
                 Square.fromNotation("e4"),
-                null
+                Optional.empty()
         );
 
         assertEquals(move1, move2);
