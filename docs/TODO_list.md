@@ -74,15 +74,13 @@
 - [DONE] Implement Pawn promotion, including validation of the player's promotion choice and replacement of the Pawn with the selected piece (AC4.4).
 - [DONE] Introduce `GameState` to centralise the Board, current turn and chronological move history. Adapt `Game`, `MoveValidator` and `MoveExecutor` to operate on the complete game state, and ensure hypothetical validation uses an independent copy.
 - [DONE] Implement kingside and queenside castling for both players, including King and Rook movement-history restrictions, path clearance, King-safety validation and execution of both piece movements (AC4.5).
-- [DOING] Implement en passant captures, including eligibility validation, removal of the captured Pawn and King-safety validation (AC4.6).
+- [DONE] Implement en passant captures, including eligibility validation, removal of the captured Pawn, promotion-choice rejection and King-safety validation (AC4.6).
 
 ## Phase 5: Game progression and outcome
 - [DONE] Manage turn order, ensuring that players alternate turns and that a turn changes only after a successful move (AC5.1).
 - [TODO] Detect checkmate when the current player is in check and has no legal moves available (AC5.2).
 - [TODO] End the game after checkmate and declare the winning player (AC5.3).
 - [TODO] Detect stalemate and other applicable draw conditions (AC5.4).
-
----
 
 ---
 
@@ -208,20 +206,23 @@
 - ~~Acceptance of a normal King move from a transit square, ensuring it is not misidentified as castling.~~
 
 **En passant (AC4.6)**
-- Successful en passant captures for White and Black.
-- Correct relocation of the capturing Pawn and removal of the captured Pawn from its original square.
-- Rejection when the opposing Pawn has not just advanced two squares.
-- Rejection when the opposing Pawn advanced only one square.
+- ~~Successful en passant captures for White and Black.~~
+- ~~Correct relocation of the capturing Pawn, including emptying its original square, and removal of the captured Pawn from its original square.~~
+- ~~Correct turn switching and move-history recording after a successful capture.~~
+- ~~Rejection when the opposing Pawn has not just advanced two squares.~~
+- ~~Rejection when the opposing Pawn advanced only one square.~~
 - Rejection when the opposing Pawn advanced two squares from a square other than its starting position.
-- Rejection when the capturing Pawn is not on the required rank.
-- Rejection when the capturing Pawn is not adjacent to the opposing Pawn.
-- Rejection when another move has occurred since the opposing Pawn's two-square advance.
-- Rejection when the destination square is occupied.
-- Rejection when en passant would leave the capturing player's King in check.
-- Acceptance when en passant resolves an existing check.
+- ~~Rejection when the capturing Pawn is not on the required rank.~~
+- ~~Rejection when the capturing Pawn is not adjacent to the opposing Pawn.~~
+- ~~Rejection when another move has occurred since the opposing Pawn's two-square advance.~~
+- ~~Rejection when the destination square is occupied.~~
+- ~~Rejection when a piece other than a Pawn attempts an en passant capture.~~
+- ~~Rejection when en passant is requested with a promotion choice.~~
+- ~~Rejection when en passant would leave the capturing player's King in check.~~
+- ~~Acceptance when en passant resolves an existing check.~~
+- ~~Acceptance of an ordinary diagonal Pawn capture without treating it as en passant.~~
 
 ## Phase 5: Game progression and outcome
-
 ### Turn management (AC5.1)
 - ~~Alternation of turns after successful moves.~~
 - ~~Preservation of the current turn after rejected moves.~~

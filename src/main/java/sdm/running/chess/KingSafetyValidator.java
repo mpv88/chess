@@ -3,7 +3,15 @@ package sdm.running.chess;
 public class KingSafetyValidator {
 
     private final AttackDetector attackDetector = new AttackDetector();
-    private final MoveExecutor moveExecutor = new MoveExecutor();
+    private final MoveExecutor moveExecutor;
+
+    public KingSafetyValidator() {
+        this(new MoveExecutor());
+    }
+
+    public KingSafetyValidator(MoveExecutor moveExecutor) {
+        this.moveExecutor = moveExecutor;
+    }
 
     public void validate(
             GameState gameState,

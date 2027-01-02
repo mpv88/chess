@@ -3,6 +3,15 @@ package sdm.running.chess;
 public class MoveExecutor {
 
     private final PieceFactory pieceFactory = new PieceFactory();
+    private final EnPassantValidator enPassantValidator;
+
+    public MoveExecutor() {
+        this(new EnPassantValidator());
+    }
+
+    public MoveExecutor(EnPassantValidator enPassantValidator) {
+        this.enPassantValidator = enPassantValidator;
+    }
 
     public void execute(GameState gameState, Move move) {
         Board board = gameState.getBoard();
@@ -10,6 +19,11 @@ public class MoveExecutor {
 
         if (isCastlingMove(piece, move)) {
             executeCastling(board, move);
+            return;
+        }
+
+        if (enPassantValidator.isEnPassantMove(gameState, move)) {
+            executeEnPassant(board, move);
             return;
         }
 
@@ -23,6 +37,17 @@ public class MoveExecutor {
         }
 
         board.placePiece(piece, move.to());
+    }
+
+    private void executeEnPassant(Board board, Move move) {
+        Square capturedPawnSquare = new Square(
+                move.from().row(),
+                move.to().column());
+
+        Piece capturingPawn = board.removePiece(move.from());
+        board.removePiece(capturedPawnSquare);
+
+        board.placePiece(capturingPawn, move.to());
     }
 
     private boolean isCastlingMove(Piece piece, Move move) {

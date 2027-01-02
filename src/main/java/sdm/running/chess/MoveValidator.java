@@ -5,10 +5,26 @@ public class MoveValidator {
     private final PromotionValidator promotionValidator;
     private final CastlingValidator castlingValidator;
     private final KingSafetyValidator kingSafetyValidator;
+    private final EnPassantValidator enPassantValidator;
 
     public MoveValidator() {
+        this(new EnPassantValidator());
+    }
+
+    private MoveValidator(EnPassantValidator enPassantValidator) {
+        this(
+                enPassantValidator,
+                new KingSafetyValidator(
+                        new MoveExecutor(enPassantValidator)));
+    }
+
+    public MoveValidator(
+            EnPassantValidator enPassantValidator,
+            KingSafetyValidator kingSafetyValidator) {
+
+        this.enPassantValidator = enPassantValidator;
+        this.kingSafetyValidator = kingSafetyValidator;
         this.promotionValidator = new PromotionValidator();
-        this.kingSafetyValidator = new KingSafetyValidator();
         this.castlingValidator = new CastlingValidator(kingSafetyValidator);
     }
 
@@ -29,6 +45,13 @@ public class MoveValidator {
         if (castlingValidator.isCastlingMove(piece, move)) {
             promotionValidator.validateNotRequested(move);
             castlingValidator.validate(gameState, move, piece);
+            return;
+        }
+
+        if (enPassantValidator.isEnPassantMove(gameState, move)) {
+            enPassantValidator.validate(gameState, move);
+            promotionValidator.validate(piece, move);
+            kingSafetyValidator.validate(gameState, move, currentTurn);
             return;
         }
 

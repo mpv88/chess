@@ -15,11 +15,22 @@ public class Game {
 
     private final GameState gameState;
     private final PieceFactory pieceFactory = new PieceFactory();
-    private final MoveValidator moveValidator = new MoveValidator();
-    private final MoveExecutor moveExecutor = new MoveExecutor();
+    private final EnPassantValidator enPassantValidator;
+    private final MoveExecutor moveExecutor;
+    private final MoveValidator moveValidator;
 
     public Game() {
         this.gameState = new GameState();
+
+        this.enPassantValidator = new EnPassantValidator();
+        this.moveExecutor = new MoveExecutor(enPassantValidator);
+
+        KingSafetyValidator kingSafetyValidator =
+                new KingSafetyValidator(moveExecutor);
+
+        this.moveValidator = new MoveValidator(
+                enPassantValidator,
+                kingSafetyValidator);
 
         initializeBackRank(PieceColor.WHITE);
         initializePawnRank(PieceColor.WHITE);

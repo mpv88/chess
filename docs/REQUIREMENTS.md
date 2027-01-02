@@ -30,7 +30,6 @@ Each piece must follow its corresponding movement rules, including captures and 
 - [DONE] AC3.5: Pawns support their initial two-square advance and diagonal captures.
 
 ## 4. Legal Moves and Chess Rules
-
 The application must validate requested moves against the rules of chess, preventing illegal moves and ensuring that the player's King remains safe.
 
 - [DONE] AC4.1: A requested move must originate from a piece belonging to the player making the move, and cannot capture a piece of the same colour.
@@ -38,10 +37,9 @@ The application must validate requested moves against the rules of chess, preven
 - [DONE] AC4.3: When a King is in check, any legal move must resolve the check.
 - [DONE] AC4.4: When a Pawn reaches the opponent's final rank, it must be promoted to a piece selected by the player: Queen, Rook, Bishop or Knight.
 - [DONE] AC4.5: The application correctly supports kingside and queenside castling for both players, enforcing the King and Rook movement-history restrictions, path-clearance requirements and all King-safety restrictions.
-- [DOING] AC4.6: The application correctly supports en passant captures, enforcing the conditions under which they are permitted.
+- [DONE] AC4.6: The application correctly supports en passant captures, enforcing the conditions under which they are permitted.
 
 ## 5. Game Progression and Outcome
-
 The application must manage the progression of a chess game, enforcing turn order and correctly identifying its possible outcomes.
 
 - [DONE] AC5.1: Players must alternate turns, and a turn changes only after a successful move.
