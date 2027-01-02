@@ -13,14 +13,14 @@ public class Game {
             PieceType.ROOK
     };
 
-    private final Board board;
+    private final GameState gameState;
     private final PieceFactory pieceFactory = new PieceFactory();
     private final MoveValidator moveValidator = new MoveValidator();
     private final MoveExecutor moveExecutor = new MoveExecutor();
-    private PieceColor currentTurn = PieceColor.WHITE;
 
     public Game() {
-        this.board = new Board();
+        this.gameState = new GameState();
+
         initializeBackRank(PieceColor.WHITE);
         initializePawnRank(PieceColor.WHITE);
         initializeBackRank(PieceColor.BLACK);
@@ -28,43 +28,43 @@ public class Game {
     }
 
     public Board getBoard() {
-        return board;
+        return gameState.getBoard();
+    }
+
+    public PieceColor getCurrentTurn() {
+        return gameState.getCurrentTurn();
+    }
+
+    public void move(Move move) {
+        moveValidator.validate(gameState, move);
+        moveExecutor.execute(gameState, move);
+
+        gameState.recordMove(move);
+        gameState.switchTurn();
     }
 
     private void initializeBackRank(PieceColor color) {
         int row = color == PieceColor.WHITE
-                ? board.getRowCount() - 1
+                ? gameState.getBoard().getRowCount() - 1
                 : 0;
 
         for (int column = 0; column < BACK_RANK.length; column++) {
             Piece piece = pieceFactory.createPiece(BACK_RANK[column], color);
-            board.placePiece(piece, new Square(row, column));
+            gameState.getBoard().placePiece(piece, new Square(row, column));
         }
     }
 
     private void initializePawnRank(PieceColor color) {
         int row = color == PieceColor.WHITE
-                ? board.getRowCount() - 2
+                ? gameState.getBoard().getRowCount() - 2
                 : 1;
 
-        for (int column = 0; column < board.getColumnCount(); column++) {
+        for (int column = 0;
+             column < gameState.getBoard().getColumnCount();
+             column++) {
+
             Piece pawn = pieceFactory.createPiece(PieceType.PAWN, color);
-            board.placePiece(pawn, new Square(row, column));
+            gameState.getBoard().placePiece(pawn, new Square(row, column));
         }
-    }
-
-    public PieceColor getCurrentTurn() {
-        return currentTurn;
-    }
-
-    public void move(Move move) {
-        moveValidator.validate(board, move, currentTurn);
-        moveExecutor.execute(board, move);
-
-        currentTurn = oppositeColor(currentTurn);
-    }
-
-    private PieceColor oppositeColor(PieceColor color) {
-        return color == PieceColor.WHITE ? PieceColor.BLACK : PieceColor.WHITE;
     }
 }

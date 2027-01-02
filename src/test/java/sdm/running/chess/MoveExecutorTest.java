@@ -14,12 +14,14 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 class MoveExecutorTest {
 
+    private GameState gameState;
     private Board board;
     private MoveExecutor moveExecutor;
 
     @BeforeEach
     void setUp() {
-        board = new Board();
+        gameState = new GameState();
+        board = gameState.getBoard();
         moveExecutor = new MoveExecutor();
     }
 
@@ -29,7 +31,7 @@ class MoveExecutorTest {
         board.placePiece(rook, Square.fromNotation("a1"));
 
         moveExecutor.execute(
-                board,
+                gameState,
                 new Move(
                         Square.fromNotation("a1"),
                         Square.fromNotation("a4"),
@@ -45,7 +47,7 @@ class MoveExecutorTest {
         board.placePiece(rook, Square.fromNotation("a1"));
 
         moveExecutor.execute(
-                board,
+                gameState,
                 new Move(
                         Square.fromNotation("a1"),
                         Square.fromNotation("a4"),
@@ -63,7 +65,7 @@ class MoveExecutorTest {
         board.placePiece(opponent, Square.fromNotation("a4"));
 
         moveExecutor.execute(
-                board,
+                gameState,
                 new Move(
                         Square.fromNotation("a1"),
                         Square.fromNotation("a4"),
@@ -81,7 +83,7 @@ class MoveExecutorTest {
         board.placePiece(bishop, Square.fromNotation("h8"));
 
         moveExecutor.execute(
-                board,
+                gameState,
                 new Move(
                         Square.fromNotation("a1"),
                         Square.fromNotation("a4"),
@@ -157,7 +159,7 @@ class MoveExecutorTest {
                 Square.fromNotation(scenario.from()));
 
         moveExecutor.execute(
-                board,
+                gameState,
                 new Move(
                         Square.fromNotation(scenario.from()),
                         Square.fromNotation(scenario.to()),

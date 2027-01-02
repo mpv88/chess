@@ -4,7 +4,8 @@ public class MoveExecutor {
 
     private final PieceFactory pieceFactory = new PieceFactory();
 
-    public void execute(Board board, Move move) {
+    public void execute(GameState gameState, Move move) {
+        Board board = gameState.getBoard();
         Piece piece = board.getPieceAt(move.from());
 
         board.removePiece(move.from());

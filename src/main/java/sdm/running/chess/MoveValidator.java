@@ -5,7 +5,10 @@ public class MoveValidator {
     private final AttackDetector attackDetector = new AttackDetector();
     private final MoveExecutor moveExecutor = new MoveExecutor();
 
-    public void validate(Board board, Move move, PieceColor currentTurn) {
+    public void validate(GameState gameState, Move move) {
+        Board board = gameState.getBoard();
+        PieceColor currentTurn = gameState.getCurrentTurn();
+
         Piece piece = board.getPieceAt(move.from());
 
         if (piece == null) {
@@ -23,10 +26,13 @@ public class MoveValidator {
 
         validatePromotion(piece, move);
 
-        Board hypotheticalBoard = board.copy();
-        moveExecutor.execute(hypotheticalBoard, move);
+        GameState hypotheticalState = gameState.copy();
+        moveExecutor.execute(hypotheticalState, move);
 
-        if (attackDetector.isKingInCheck(hypotheticalBoard, currentTurn)) {
+        if (attackDetector.isKingInCheck(
+                hypotheticalState.getBoard(),
+                currentTurn)) {
+
             throw new IllegalArgumentException(
                     "Move from " + move.from() + " to " + move.to()
                             + " leaves the king in check");

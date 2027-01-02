@@ -15,12 +15,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class MoveValidatorTest {
 
+    private GameState gameState;
     private Board board;
     private MoveValidator moveValidator;
 
     @BeforeEach
     void setUp() {
-        board = new Board();
+        gameState = new GameState();
+        board = gameState.getBoard();
         moveValidator = new MoveValidator();
 
         board.placePiece(new King(PieceColor.WHITE), Square.fromNotation("e1"));
@@ -31,10 +33,9 @@ class MoveValidatorTest {
     void shouldRejectMoveFromEmptySquare() {
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("a3"), Square.fromNotation("a4"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -43,10 +44,9 @@ class MoveValidatorTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("a8"), Square.fromNotation("a7"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -56,10 +56,9 @@ class MoveValidatorTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("a1"), Square.fromNotation("a2"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -68,10 +67,9 @@ class MoveValidatorTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("a1"), Square.fromNotation("b3"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -80,10 +78,9 @@ class MoveValidatorTest {
 
         assertDoesNotThrow(
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("a1"), Square.fromNotation("a4"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -93,10 +90,9 @@ class MoveValidatorTest {
 
         assertDoesNotThrow(
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("a1"), Square.fromNotation("a4"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -106,10 +102,9 @@ class MoveValidatorTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("e2"), Square.fromNotation("d2"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -118,10 +113,9 @@ class MoveValidatorTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("e1"), Square.fromNotation("e2"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -130,10 +124,9 @@ class MoveValidatorTest {
 
         assertDoesNotThrow(
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("e1"), Square.fromNotation("f1"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -143,10 +136,9 @@ class MoveValidatorTest {
 
         assertDoesNotThrow(
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("a4"), Square.fromNotation("e4"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -156,10 +148,9 @@ class MoveValidatorTest {
 
         assertDoesNotThrow(
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("b5"), Square.fromNotation("e8"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
     }
 
     @Test
@@ -168,10 +159,9 @@ class MoveValidatorTest {
         String originalBoard = board.toString();
 
         moveValidator.validate(
-                board,
+                gameState,
                 new Move(Square.fromNotation("a1"), Square.fromNotation("a4"),
-                        Optional.empty()),
-                PieceColor.WHITE);
+                        Optional.empty()));
 
         assertEquals(originalBoard, board.toString());
     }
@@ -184,10 +174,9 @@ class MoveValidatorTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> moveValidator.validate(
-                        board,
+                        gameState,
                         new Move(Square.fromNotation("e2"), Square.fromNotation("d2"),
-                                Optional.empty()),
-                        PieceColor.WHITE));
+                                Optional.empty())));
 
         assertEquals(originalBoard, board.toString());
     }
@@ -197,6 +186,10 @@ class MoveValidatorTest {
     void shouldAcceptValidPromotionChoices(
             PieceColor color, String from, String to, PieceType promotion) {
 
+        if (color == PieceColor.BLACK) {
+            gameState.switchTurn();
+        }
+
         board.placePiece(new Pawn(color), Square.fromNotation(from));
 
         Move move = new Move(
@@ -205,7 +198,7 @@ class MoveValidatorTest {
                 Optional.of(promotion));
 
         assertDoesNotThrow(() ->
-                moveValidator.validate(board, move, color));
+                moveValidator.validate(gameState, move));
     }
 
     static Stream<Arguments> provideValidPromotionScenarios() {
@@ -228,6 +221,10 @@ class MoveValidatorTest {
             PieceColor color, String from, String to,
             Optional<PieceType> promotion) {
 
+        if (color == PieceColor.BLACK) {
+            gameState.switchTurn();
+        }
+
         board.placePiece(new Pawn(color), Square.fromNotation(from));
 
         Move move = new Move(
@@ -236,7 +233,7 @@ class MoveValidatorTest {
                 promotion);
 
         assertThrows(IllegalArgumentException.class, () ->
-                moveValidator.validate(board, move, color));
+                moveValidator.validate(gameState, move));
     }
 
     static Stream<Arguments> provideInvalidPromotionScenarios() {
@@ -262,7 +259,7 @@ class MoveValidatorTest {
                 Optional.of(PieceType.QUEEN));
 
         assertThrows(IllegalArgumentException.class, () ->
-                moveValidator.validate(board, move, PieceColor.WHITE));
+                moveValidator.validate(gameState, move));
     }
 
     @Test
@@ -275,6 +272,74 @@ class MoveValidatorTest {
                 Optional.of(PieceType.QUEEN));
 
         assertThrows(IllegalArgumentException.class, () ->
-                moveValidator.validate(board, move, PieceColor.WHITE));
+                moveValidator.validate(gameState, move));
+    }
+
+    @Test
+    void shouldPreserveCurrentTurnAfterSuccessfulValidation() {
+        board.placePiece(new Rook(PieceColor.WHITE), Square.fromNotation("a1"));
+
+        PieceColor originalTurn = gameState.getCurrentTurn();
+
+        moveValidator.validate(
+                gameState,
+                new Move(Square.fromNotation("a1"), Square.fromNotation("a4"),
+                        Optional.empty()));
+
+        assertEquals(originalTurn, gameState.getCurrentTurn());
+    }
+
+    @Test
+    void shouldPreserveMoveHistoryAfterSuccessfulValidation() {
+        board.placePiece(new Rook(PieceColor.WHITE), Square.fromNotation("a1"));
+
+        Move previousMove = new Move(
+                Square.fromNotation("e2"),
+                Square.fromNotation("e4"),
+                Optional.empty());
+
+        gameState.recordMove(previousMove);
+
+        moveValidator.validate(
+                gameState,
+                new Move(Square.fromNotation("a1"), Square.fromNotation("a4"),
+                        Optional.empty()));
+
+        assertEquals(java.util.List.of(previousMove), gameState.getMoveHistory());
+    }
+
+    @Test
+    void shouldPreserveCurrentTurnAfterRejectedValidation() {
+        board.placePiece(new Rook(PieceColor.WHITE), Square.fromNotation("a1"));
+
+        PieceColor originalTurn = gameState.getCurrentTurn();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                moveValidator.validate(
+                        gameState,
+                        new Move(Square.fromNotation("a1"), Square.fromNotation("b3"),
+                                Optional.empty())));
+
+        assertEquals(originalTurn, gameState.getCurrentTurn());
+    }
+
+    @Test
+    void shouldPreserveMoveHistoryAfterRejectedValidation() {
+        board.placePiece(new Rook(PieceColor.WHITE), Square.fromNotation("a1"));
+
+        Move previousMove = new Move(
+                Square.fromNotation("e2"),
+                Square.fromNotation("e4"),
+                Optional.empty());
+
+        gameState.recordMove(previousMove);
+
+        assertThrows(IllegalArgumentException.class, () ->
+                moveValidator.validate(
+                        gameState,
+                        new Move(Square.fromNotation("a1"), Square.fromNotation("b3"),
+                                Optional.empty())));
+
+        assertEquals(java.util.List.of(previousMove), gameState.getMoveHistory());
     }
 }
