@@ -2,6 +2,8 @@ package sdm.running.chess;
 
 public class MoveExecutor {
 
+    private final PieceFactory pieceFactory = new PieceFactory();
+
     public void execute(Board board, Move move) {
         Piece piece = board.getPieceAt(move.from());
 

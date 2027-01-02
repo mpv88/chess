@@ -14,6 +14,7 @@ public class Game {
     };
 
     private final Board board;
+    private final PieceFactory pieceFactory = new PieceFactory();
     private final MoveValidator moveValidator = new MoveValidator();
     private final MoveExecutor moveExecutor = new MoveExecutor();
     private PieceColor currentTurn = PieceColor.WHITE;
@@ -36,7 +37,7 @@ public class Game {
                 : 0;
 
         for (int column = 0; column < BACK_RANK.length; column++) {
-            Piece piece = createPiece(BACK_RANK[column], color);
+            Piece piece = pieceFactory.createPiece(BACK_RANK[column], color);
             board.placePiece(piece, new Square(row, column));
         }
     }
@@ -47,20 +48,9 @@ public class Game {
                 : 1;
 
         for (int column = 0; column < board.getColumnCount(); column++) {
-            Piece pawn = createPiece(PieceType.PAWN, color);
+            Piece pawn = pieceFactory.createPiece(PieceType.PAWN, color);
             board.placePiece(pawn, new Square(row, column));
         }
-    }
-
-    private Piece createPiece(PieceType type, PieceColor color) {
-        return switch (type) {
-            case ROOK -> new Rook(color);
-            case KNIGHT -> new Knight(color);
-            case BISHOP -> new Bishop(color);
-            case QUEEN -> new Queen(color);
-            case KING -> new King(color);
-            case PAWN -> new Pawn(color);
-        };
     }
 
     public PieceColor getCurrentTurn() {

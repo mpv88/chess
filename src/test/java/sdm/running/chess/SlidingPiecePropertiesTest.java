@@ -9,6 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class SlidingPiecePropertiesTest {
 
+    private final PieceFactory pieceFactory = new PieceFactory();
+
     @Property
     void slidingPiecesCannotMoveBeyondBlockers(
             @ForAll("slidingPieceTypes") PieceType pieceType,
@@ -19,7 +21,7 @@ class SlidingPiecePropertiesTest {
 
         Board board = new Board();
 
-        Piece piece = createPiece(pieceType, color);
+        Piece piece = pieceFactory.createPiece(pieceType, color);
 
         // Set a central starting position
         int row = board.getRowCount() / 2;
@@ -118,17 +120,6 @@ class SlidingPiecePropertiesTest {
             default -> throw new IllegalArgumentException(
                     "Not a sliding piece: " + pieceType
             );
-        };
-    }
-
-    private Piece createPiece(PieceType type, PieceColor color) {
-        return switch (type) {
-            case ROOK -> new Rook(color);
-            case KNIGHT -> new Knight(color);
-            case BISHOP -> new Bishop(color);
-            case QUEEN -> new Queen(color);
-            case KING -> new King(color);
-            case PAWN -> new Pawn(color);
         };
     }
 }

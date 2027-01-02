@@ -10,6 +10,8 @@ class PiecePropertiesTest {
 
     private static final int MAX_ADDITIONAL_OCCUPIED_SQUARES = 20;
 
+    private final PieceFactory pieceFactory = new PieceFactory();
+
     @Property
     void allPossibleMovesAreWithinBoardBounds(
             @ForAll PieceType pieceType,
@@ -19,7 +21,7 @@ class PiecePropertiesTest {
 
         Board board = new Board();
 
-        Piece piece = createPiece(pieceType, color);
+        Piece piece = pieceFactory.createPiece(pieceType, color);
         Square position = new Square(row, col);
 
         Assertions.assertTrue(
@@ -41,7 +43,7 @@ class PiecePropertiesTest {
 
         Board board = new Board();
 
-        Piece piece = createPiece(pieceType, color);
+        Piece piece = pieceFactory.createPiece(pieceType, color);
         Square position = new Square(row, col);
 
         int startingIndex = row * board.getColumnCount() + col;
@@ -93,7 +95,7 @@ class PiecePropertiesTest {
 
         Board board = new Board();
 
-        Piece piece = createPiece(pieceType, color);
+        Piece piece = pieceFactory.createPiece(pieceType, color);
         Square position = new Square(row, col);
 
         // Diagonal pawn captures
@@ -222,16 +224,5 @@ class PiecePropertiesTest {
         boolean diagonalCapture = rowDifference == direction && absCol == 1;
 
         return singleForwardMove || doubleForwardMove || diagonalCapture;
-    }
-
-    private Piece createPiece(PieceType type, PieceColor color) {
-        return switch (type) {
-            case ROOK -> new Rook(color);
-            case KNIGHT -> new Knight(color);
-            case BISHOP -> new Bishop(color);
-            case QUEEN -> new Queen(color);
-            case KING -> new King(color);
-            case PAWN -> new Pawn(color);
-        };
     }
 }
