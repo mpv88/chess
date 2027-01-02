@@ -40,21 +40,29 @@ The application must validate requested moves against the rules of chess, preven
 - [DONE] AC4.6: The application correctly supports en passant captures, enforcing the conditions under which they are permitted.
 
 ## 5. Game Progression and Outcome
-The application must manage the progression of a chess game, enforcing turn order and correctly identifying its possible outcomes.
+The application must manage the progression of a chess game, enforce turn order and correctly identify and handle its possible outcomes.
 
 - [DONE] AC5.1: Players must alternate turns, and a turn changes only after a successful move.
-- [PLANNED] AC5.2: The application recognizes when a King is in check and detects checkmate when the player is in check and has no legal moves available.
-- [PLANNED] AC5.3: The game ends after checkmate, and the application declares the winning player.
-- [PLANNED] AC5.4: The application recognizes stalemate and other applicable draw conditions.
+- [PLANNED] AC5.2: The application recognises when a King is in check and detects checkmate when the player is in check and has no legal moves available.
+- [PLANNED] AC5.3: The game ends after checkmate, declares the winning player and rejects any subsequent moves.
+- [PLANNED] AC5.4: The application recognises draw conditions, including stalemate, dead positions, repeated positions and the fifty-move and seventy-five-move rules, distinguishing between conditions that allow a player to claim a draw and those that end the game automatically.
 
-## 6. Future Extensions
+## 6. Players and Command-line Gameplay
+The application must support matches involving human and computer players and provide a command-line interface through which users can start, play and follow a chess match.
+
+- [PLANNED] AC6.1: The application supports human and computer players, allowing matches to be configured as Human vs Human or Human vs Computer.
+- [PLANNED] AC6.2: The application supports computer-controlled opponents capable of selecting and executing legal moves, initially using random move selection.
+- [PLANNED] AC6.3: The application provides a command-line interface for playing and managing matches, displaying the board and game information, accepting human moves, communicating invalid moves and presenting game outcomes.
+- [PLANNED] AC6.4: The application provides access to the move history of a match, allowing players to review the moves played.
+
+## 7. Future Extensions
 The following are possible ideas for future development, not commitments. Their implementation will depend on the time available and the priorities established during development.
 
-- Graphical user interface (GUI).
-- Different gameplay modes: Human vs Human and Human vs Computer, with selectable computer difficulty (random legal moves or Stockfish).
+- Graphical user interface (GUI), reusing the existing game logic and player model.
+- Integration with Stockfish to provide a stronger computer opponent and selectable difficulty levels.
+- Exporting match history in standard formats such as PGN, and saving and loading matches, including the board position and move history.
 - Timed matches, allowing players to select their available time before the game starts (e.g. 15 or 30 minutes per player).
-- Move history and match logging.
-- Loading a match from a previously saved board snapshot.
+- Draw offers and claims, allowing players to propose or claim a draw during a match.
 - Network-based multiplayer and server-side game management.
 
 ---

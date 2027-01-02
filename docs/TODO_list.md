@@ -79,8 +79,11 @@
 ## Phase 5: Game progression and outcome
 - [DONE] Manage turn order, ensuring that players alternate turns and that a turn changes only after a successful move (AC5.1).
 - [TODO] Detect checkmate when the current player is in check and has no legal moves available (AC5.2).
-- [TODO] End the game after checkmate and declare the winning player (AC5.3).
-- [TODO] Detect stalemate and other applicable draw conditions (AC5.4).
+- [TODO] Represent the outcome of a game, including its termination status and winning player when applicable (AC5.3, AC5.4).
+- [TODO] End the game after checkmate or an automatic draw, and reject any subsequent moves (AC5.3, AC5.4).
+- [TODO] Detect stalemate and dead positions as automatic draw conditions (AC5.4).
+- [TODO] Detect threefold and fivefold repetition by evaluating the relevant position history (AC5.4).
+- [TODO] Detect the fifty-move and seventy-five-move conditions using the move history, distinguishing claimable draws from automatic termination (AC5.4).
 
 ---
 
@@ -228,9 +231,17 @@
 - ~~Preservation of the current turn after rejected moves.~~
 
 ### Checkmate and game termination (AC5.2, AC5.3)
-- Detection of checkmate when the current player has no legal moves available.
-- Game termination and declaration of the winning player after checkmate.
+- Detection of checkmate when the current player is in check and has no legal moves available.
+- Distinction between checkmate and positions where the King is in check but a legal move exists.
+- Declaration of the correct winning player after checkmate.
+- Rejection of further moves after the game has ended.
 
 ### Draw conditions (AC5.4)
-- Detection of stalemate.
-- Detection of other applicable draw conditions.
+- Detection of stalemate when the current player has no legal moves and is not in check.
+- Detection of dead positions where checkmate is impossible.
+- Detection of threefold repetition as a claimable draw condition.
+- Automatic termination after fivefold repetition.
+- Detection of the fifty-move rule as a claimable draw condition.
+- Automatic termination under the seventy-five-move rule, including the checkmate exception.
+- Distinction between claimable and automatic draw conditions.
+- Rejection of further moves after an automatic draw.
