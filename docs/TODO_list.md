@@ -72,14 +72,17 @@
 - [DONE] Implement move validation, ensuring that moves originate from the player's own pieces, follow the respective piece movement rules and cannot capture friendly pieces (AC3.1, AC4.1).
 - [DONE] Implement attack detection and King-safety validation, using board copying to evaluate hypothetical moves without modifying the actual game state and ensuring that moves resolve an existing check (AC4.2, AC4.3).
 - [DONE] Implement Pawn promotion, including validation of the player's promotion choice and replacement of the Pawn with the selected piece (AC4.4).
-- [DOING] Implement castling, enforcing its movement conditions and King-safety restrictions (AC4.5).
-- [DOING] Implement en passant captures, enforcing the conditions under which they are permitted (AC4.6).
+- [DONE] Introduce `GameState` to centralise the Board, current turn and chronological move history. Adapt `Game`, `MoveValidator` and `MoveExecutor` to operate on the complete game state, and ensure hypothetical validation uses an independent copy.
+- [DONE] Implement kingside and queenside castling for both players, including King and Rook movement-history restrictions, path clearance, King-safety validation and execution of both piece movements (AC4.5).
+- [TODO] Implement en passant captures, enforcing the conditions under which they are permitted (AC4.6).
 
 ## Phase 5: Game progression and outcome
 - [DONE] Manage turn order, ensuring that players alternate turns and that a turn changes only after a successful move (AC5.1).
 - [TODO] Detect checkmate when the current player is in check and has no legal moves available (AC5.2).
 - [TODO] End the game after checkmate and declare the winning player (AC5.3).
 - [TODO] Detect stalemate and other applicable draw conditions (AC5.4).
+
+---
 
 ---
 
@@ -177,14 +180,35 @@
 - ~~King safety, including attacked squares and moves that would leave the King in check.~~
 - ~~Resolution of check through King movement, capture of the attacking piece or blocking its attack.~~
 
-### Move-state integrity and validation robustness (AC4.1, AC4.2, AC4.3)
+### Game state and move integrity
+- ~~GameState ownership of the Board, current turn and chronological move history.~~
+- ~~Turn switching and move recording after successful execution.~~
+- ~~Independent GameState copying, including Board and move history.~~
 - ~~Preservation of the original game state when a move is rejected or evaluated hypothetically.~~
 - ~~General legal-move invariants, including King safety and consistency of the resulting board state.~~
 - ~~Move-validation and King-safety logic assessed through mutation testing.~~
 
 ### Special chess moves (AC4.4, AC4.5, AC4.6)
-- ~~Pawn promotion, including the available promotion choices, validation and resulting board state.~~
-- Castling eligibility, restrictions and resulting board positions.
+
+**Pawn promotion (AC4.4)**
+- ~~Promotion choices, including Queen, Rook, Bishop and Knight, for both players.~~
+- ~~Rejection of missing or invalid promotion choices and promotion before reaching the final rank.~~
+- ~~Correct replacement of the Pawn, preservation of its colour and turn progression.~~
+
+**Castling (AC4.5)**
+- ~~Successful kingside and queenside castling for both White and Black.~~
+- ~~Correct relocation of the King and Rook, including emptying their original squares and switching the turn.~~
+- ~~Rejection when the required Rook is missing.~~
+- ~~Rejection when any square between the King and Rook is occupied, including the queenside b-file square.~~
+- ~~Rejection when the King has moved and returned to its original square.~~
+- ~~Rejection when the relevant Rook has moved and returned to its original square.~~
+- ~~Rejection when the King is currently in check.~~
+- ~~Rejection when the King crosses an attacked square.~~
+- ~~Rejection when the King lands on an attacked square.~~
+- ~~Rejection when castling is requested with a promotion choice.~~
+- ~~Acceptance of a normal King move from a transit square, ensuring it is not misidentified as castling.~~
+
+**En passant (AC4.6)**
 - En passant eligibility, restrictions and resulting board positions.
 
 ## Phase 5: Game progression and outcome

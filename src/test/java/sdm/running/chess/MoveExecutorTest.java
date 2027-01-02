@@ -93,6 +93,27 @@ class MoveExecutorTest {
         assertEquals(bishop, board.getPieceAt(Square.fromNotation("h8")));
     }
 
+    @Test
+    void shouldNotMoveRookWhenKingMakesNormalMoveToCastlingDestination() {
+        Piece king = new King(PieceColor.WHITE);
+        Piece rook = new Rook(PieceColor.WHITE);
+
+        board.placePiece(king, Square.fromNotation("f1"));
+        board.placePiece(rook, Square.fromNotation("h1"));
+
+        moveExecutor.execute(
+                gameState,
+                new Move(
+                        Square.fromNotation("f1"),
+                        Square.fromNotation("g1"),
+                        Optional.empty()
+                ));
+
+        assertEquals(
+                rook,
+                board.getPieceAt(Square.fromNotation("h1")));
+    }
+
     private record PromotionScenario(
             PieceColor color,
             String from,
