@@ -38,7 +38,7 @@ The application must validate requested moves against the rules of chess, preven
 - [DONE] AC4.3: When a King is in check, any legal move must resolve the check.
 - [DONE] AC4.4: When a Pawn reaches the opponent's final rank, it must be promoted to a piece selected by the player: Queen, Rook, Bishop or Knight.
 - [DONE] AC4.5: The application correctly supports kingside and queenside castling for both players, enforcing the King and Rook movement-history restrictions, path-clearance requirements and all King-safety restrictions.
-- [PLANNED] AC4.6: The application correctly supports en passant captures, enforcing the conditions under which they are permitted.
+- [DOING] AC4.6: The application correctly supports en passant captures, enforcing the conditions under which they are permitted.
 
 ## 5. Game Progression and Outcome
 
